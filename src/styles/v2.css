@@ -424,3 +424,17 @@ html, body { overflow-x: clip; }
 
 /* Points de fin de phrase du titre : même couleur que le point du logo « consignes. » */
 .v2-dot { color: #b4562f; }
+
+/* Bulle « Suis les consignes, #@$%&! » posée en travers dans le haut de page, à droite des tuiles.
+   Elle apparaît une fois avec un petit rebond, puis reste. Sur mobile, elle passe au-dessus des tuiles. */
+.v2-hero-wrap { position: relative; }
+.v2-shout { position: absolute; top: -6px; left: calc(50% + 150px); z-index: 2; padding: 10px 16px; border-radius: 16px; background: #fff; border: 2px solid #b8322a; color: #b8322a; font-weight: 650; font-size: 19px; letter-spacing: -.01em; white-space: nowrap; transform: rotate(8deg); box-shadow: 4px 4px 0 #b8322a; opacity: 0; animation: v2-shout .6s cubic-bezier(.3, 1.6, .5, 1) 1.4s forwards; }
+.v2-shout b { font-weight: 700; }
+/* Petite pointe de bulle, vers les tuiles */
+.v2-shout::after { content: ''; position: absolute; left: 18px; bottom: -9px; width: 14px; height: 14px; background: #fff; border-right: 2px solid #b8322a; border-bottom: 2px solid #b8322a; transform: rotate(45deg); }
+@keyframes v2-shout { from { opacity: 0; transform: rotate(8deg) scale(.4); } to { opacity: 1; transform: rotate(8deg) scale(1); } }
+@media (max-width: 640px) {
+  .v2-shout { position: relative; display: inline-block; top: auto; left: auto; margin: 0 0 22px; font-size: 15px; transform: rotate(-4deg); animation-name: v2-shout-m; }
+  @keyframes v2-shout-m { from { opacity: 0; transform: rotate(-4deg) scale(.4); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .v2-shout { animation: none; opacity: 1; } }
