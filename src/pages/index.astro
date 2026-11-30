@@ -121,13 +121,18 @@ const frictions = [
           <span>Corrigée, elle oublie. Reprise, elle se trompe ailleurs. Et quelqu'un finit par tout relire.</span>
         </h2>
       </div>
-      <div class="v2-strip" role="list">
-        {frictions.map((f) => (
-          <article class="v2-strip-card" role="listitem">
-            <div class="v2-quote">« {f.q} »</div>
-            <p>{f.p}</p>
-          </article>
-        ))}
+      <!-- Bande qui défile seule de gauche à droite. Les cartes sont écrites deux
+           fois à la suite : quand la première série sort, la seconde a pris sa place,
+           et la boucle ne se voit pas. La copie est masquée aux lecteurs d'écran. -->
+      <div class="v2-marquee">
+        <div class="v2-marquee-track">
+          {[0, 1].map((copy) => frictions.map((f) => (
+            <article class="v2-strip-card" aria-hidden={copy === 1 ? 'true' : undefined}>
+              <div class="v2-quote">« {f.q} »</div>
+              <p>{f.p}</p>
+            </article>
+          )))}
+        </div>
       </div>
     </section>
 
@@ -196,8 +201,8 @@ const frictions = [
           pour qu'elles soient autonomes. »
         </p>
         <div class="v2-founder-who">
-          <img src="/photo-loick-portrait.jpg" alt="Loïck, fondateur de Skopo" width="56" height="56" loading="lazy" />
-          <div><strong>Loïck</strong><span>Fondateur de Skopo</span></div>
+          <img src="/photo-loick-portrait.jpg" alt="Loïck, Product Engineer de Skopo" width="56" height="56" loading="lazy" />
+          <div><strong>Loïck</strong><span>Product Engineer de Skopo</span></div>
         </div>
       </div>
     </section>

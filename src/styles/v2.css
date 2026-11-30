@@ -128,3 +128,16 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-copy { grid-column: 1 / -1; margin-top: 32px; color: rgba(255,255,255,.4); }
 .brand-light { color: #fff; }
 @media (max-width: 640px) { .v2-footer-inner { grid-template-columns: 1fr; } }
+
+/* Bande des frictions qui défile seule, de gauche à droite.
+   La piste contient deux fois les cartes ; on la fait glisser de -50 % à 0,
+   puis on recommence : la seconde moitié reprend exactement la place de la première. */
+.v2-marquee { overflow: hidden; padding-top: 48px; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.v2-marquee-track { display: flex; gap: 16px; width: max-content; animation: v2-slide 40s linear infinite; }
+.v2-marquee-track .v2-strip-card { flex: 0 0 360px; }
+.v2-marquee:hover .v2-marquee-track { animation-play-state: paused; } /* pause au survol pour lire */
+@keyframes v2-slide { from { transform: translateX(calc(-50% - 8px)); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .v2-marquee { overflow-x: auto; mask-image: none; }
+  .v2-marquee-track { animation: none; }
+}
