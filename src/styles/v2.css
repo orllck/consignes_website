@@ -309,7 +309,9 @@ html, body { overflow-x: clip; }
 .v2-badges .v2-badge-access .v2-badge-alt path, .v2-badges .v2-badge-access .v2-badge-alt circle { stroke: #b4562f; }
 
 /* Juron censuré façon BD sous la phrase du problème, avec un léger tremblement */
-.v2-statement .v2-grawlix { display: inline-block; margin-top: 14px; color: #b4562f; font-size: 1.15em; letter-spacing: .04em; transform: rotate(-3deg); }
+.v2-statement .v2-grawlix { display: inline-block; margin-top: 18px; color: #b8322a; font-size: .8em; letter-spacing: -.01em; transform: rotate(-2deg); }
+/* La phrase de l'équipe reste affichée ; seuls les symboles surgissent un par un */
+.v2-statement .v2-grawlix .v2-grawlix-say { display: inline; margin: 0; color: inherit; font-size: inherit; white-space: normal; }
 /* Chaque symbole surgit à son tour (petit rebond), reste affiché, puis tout disparaît et recommence */
 .v2-statement .v2-grawlix i { display: inline-block; font-style: normal; opacity: 0; animation: v2-pop 3.6s cubic-bezier(.3, 1.6, .5, 1) infinite; animation-delay: calc(var(--i) * .12s); }
 @keyframes v2-pop {
