@@ -10,6 +10,7 @@ import HeroVisual from '../components/HeroVisual.astro';
 import Tile from '../components/v2/Tile.astro';
 import MiniDoc from '../components/v2/MiniDoc.astro';
 import SecurityArt from '../components/v2/SecurityArt.astro';
+import TeamsMarquee from '../components/v2/TeamsMarquee.astro';
 import demo from '../data/demo-cas.json';
 import '../styles/v2.css';
 
@@ -109,7 +110,7 @@ const frictions = [
         <div id="demo" class="v2-frame">
           <UseCaseCarousel client:visible cases={demo.cas} />
         </div>
-        <p class="v2-teams">Pour les équipes <span>Comptabilité</span><span>Finance et RH</span><span>Juridique</span><span>Immobilier</span><span>Service client</span></p>
+        <TeamsMarquee />
       </div>
     </section>
 
