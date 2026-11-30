@@ -50,22 +50,14 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-frame .uc-tab { background: #fff; border-color: transparent; }
 .v2-frame .uc-tab.is-active { background: var(--ink); color: #fff; }
 .v2-frame .mq-app { box-shadow: 0 30px 60px -36px rgba(0,0,0,.4), 0 0 0 1px rgba(0,0,0,.06); }
-.v2-teams { margin-top: 36px; color: var(--v2-text-2); font-size: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; }
-.v2-teams span { color: var(--ink); font-weight: 600; font-size: 16px; }
 
 /* Grande phrase « problème » : noir puis gris */
 .v2-statement { font-size: clamp(30px, 4.2vw, 48px); max-width: 900px; }
 .v2-statement span { display: block; margin-top: 18px; color: #a39e95; }
 
-/* Bande défilante des frictions */
-.v2-strip { display: flex; gap: 16px; overflow-x: auto; padding: 48px clamp(16px, 4vw, 40px) 8px; scroll-snap-type: x mandatory; scroll-padding-inline: clamp(16px, 4vw, 40px); scrollbar-width: none; }
-.v2-strip::-webkit-scrollbar { display: none; }
 .v2-strip-card { flex: 0 0 min(360px, 82vw); scroll-snap-align: start; background: var(--v2-gray); border-radius: 24px; padding: 28px; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; }
 .v2-quote { font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
 .v2-strip-card p { color: var(--v2-text-2); margin: 20px 0 0; }
-/* Centrée quand tout tient à l'écran, défilable sinon (sans couper à gauche) */
-.v2-strip > :first-child { margin-left: auto; }
-.v2-strip > :last-child { margin-right: auto; }
 
 /* Grille de tuiles « un agent par tâche » */
 .v2-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 56px; }
@@ -153,22 +145,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 @media (max-width: 640px) { .v2-tiles { font-size: 48px; gap: 10px; } }
 
 /* Illustration en tête des tuiles de sécurité */
-.v2-card-art { background: var(--v2-gray); border-radius: 16px; padding: 14px 10px; margin-bottom: 18px; }
 
-/* Tuiles de sécurité au format « Short » : verticales (9:16), illustration en grand
-   en haut, texte en bas. Sur mobile, elles défilent côte à côte comme des vidéos courtes. */
-#securite .v2-grid4 { align-items: stretch; }
-#securite .v2-card { aspect-ratio: 9 / 16; display: flex; flex-direction: column; padding: 14px; border-radius: 26px; overflow: hidden; }
-#securite .v2-card-art { flex: 0 0 62%; display: grid; place-items: center; margin-bottom: 18px; border-radius: 18px; background: radial-gradient(120% 80% at 50% 30%, #fff 0%, var(--v2-gray) 70%); }
-/* Images générées (format vertical) : elles remplissent la zone d'illustration */
-#securite .v2-card-art { padding: 0; overflow: hidden; background: transparent; display: grid; place-items: center; }
-#securite .v2-card h3, #securite .v2-card p { padding: 0 8px; }
-#securite .v2-card p { margin-bottom: 8px; }
-@media (max-width: 960px) {
-  #securite .v2-grid4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; scrollbar-width: none; }
-  #securite .v2-grid4::-webkit-scrollbar { display: none; }
-  #securite .v2-card { flex: 0 0 min(260px, 72vw); scroll-snap-align: start; }
-}
 
 /* Badges d'engagement sous le bouton de l'en-tête (pas des certifications) */
 .v2-badges { list-style: none; padding: 0; margin: 28px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; max-width: 960px; }
@@ -182,8 +159,8 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 /* Tuiles de sécurité, mise en page finale (2026-11-30) : grille 2 x 2 de cartes
    horizontales, icône à gauche, titre et texte à droite. Remplace le format vertical. */
 #securite .v2-grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 920px; margin-left: auto; margin-right: auto; overflow: visible; }
-#securite .v2-card { aspect-ratio: auto; flex-direction: row; align-items: flex-start; gap: 20px; padding: 26px; border-radius: 22px; }
-#securite .v2-card-art { flex: none; margin: 0; background: none; }
+#securite .v2-card { display: flex; flex-direction: row; align-items: flex-start; gap: 20px; padding: 26px; border-radius: 22px; }
+#securite .v2-card-art { flex: none; }
 #securite .sec-icon { width: 56px; height: 56px; border-radius: 16px; }
 #securite .sec-icon svg { width: 28px; height: 28px; stroke-width: 1.8; }
 #securite .v2-card h3, #securite .v2-card p { padding: 0; }
@@ -217,13 +194,17 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-badge:hover .v2-tip, .v2-badge:focus .v2-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
 /* Thèmes au survol */
-.v2-badge-rgpd:hover, .v2-badge-rgpd:focus { background: #1f3b73; color: #fff; }
-.v2-badge-mistral:hover, .v2-badge-mistral:focus { background: linear-gradient(90deg, #e10500, #fa500f, #ff8205, #ffaf00); color: #fff; }
-.v2-badge-europe:hover, .v2-badge-europe:focus { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23FFCC00'%3E%3Ccircle cx='35.0' cy='20.0' r='2.6'/%3E%3Ccircle cx='33.0' cy='27.5' r='2.6'/%3E%3Ccircle cx='27.5' cy='33.0' r='2.6'/%3E%3Ccircle cx='20.0' cy='35.0' r='2.6'/%3E%3Ccircle cx='12.5' cy='33.0' r='2.6'/%3E%3Ccircle cx='7.0' cy='27.5' r='2.6'/%3E%3Ccircle cx='5.0' cy='20.0' r='2.6'/%3E%3Ccircle cx='7.0' cy='12.5' r='2.6'/%3E%3Ccircle cx='12.5' cy='7.0' r='2.6'/%3E%3Ccircle cx='20.0' cy='5.0' r='2.6'/%3E%3Ccircle cx='27.5' cy='7.0' r='2.6'/%3E%3Ccircle cx='33.0' cy='12.5' r='2.6'/%3E%3C/g%3E%3C/svg%3E") left 8px center / 22px 22px no-repeat, #003399; color: #fff; }
+.v2-badges .v2-badge-rgpd:hover, .v2-badges .v2-badge-rgpd:focus { background: #1f3b73; color: #fff; }
+.v2-badges .v2-badge-mistral:hover, .v2-badges .v2-badge-mistral:focus { background: linear-gradient(90deg, #e10500, #fa500f, #ff8205, #ffaf00); color: #fff; }
+.v2-badges .v2-badge-europe:hover, .v2-badges .v2-badge-europe:focus { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23FFCC00'%3E%3Ccircle cx='35.0' cy='20.0' r='2.6'/%3E%3Ccircle cx='33.0' cy='27.5' r='2.6'/%3E%3Ccircle cx='27.5' cy='33.0' r='2.6'/%3E%3Ccircle cx='20.0' cy='35.0' r='2.6'/%3E%3Ccircle cx='12.5' cy='33.0' r='2.6'/%3E%3Ccircle cx='7.0' cy='27.5' r='2.6'/%3E%3Ccircle cx='5.0' cy='20.0' r='2.6'/%3E%3Ccircle cx='7.0' cy='12.5' r='2.6'/%3E%3Ccircle cx='12.5' cy='7.0' r='2.6'/%3E%3Ccircle cx='20.0' cy='5.0' r='2.6'/%3E%3Ccircle cx='27.5' cy='7.0' r='2.6'/%3E%3Ccircle cx='33.0' cy='12.5' r='2.6'/%3E%3C/g%3E%3C/svg%3E") left 8px center / 22px 22px no-repeat, #003399; color: #fff; }
 /* Drapeau européen : le cercle d'étoiles prend la place du bouclier */
 .v2-badge-europe:hover svg, .v2-badge-europe:focus svg { opacity: 0; }
-.v2-badge-access:hover, .v2-badge-access:focus { background: #b4562f; color: #fff; }
-.v2-badge:hover svg path, .v2-badge:focus svg path { stroke: #fff; }
+.v2-badges .v2-badge-access:hover, .v2-badges .v2-badge-access:focus { background: #b4562f; color: #fff; }
+.v2-badge svg { transition: width .2s, opacity .2s, margin .2s; }
+/* Au survol, le bouclier vert disparaît (la couleur du badge prend le relais) */
+.v2-badges .v2-badge:hover svg, .v2-badges .v2-badge:focus svg { opacity: 0; width: 0; margin-right: -8px; }
+/* Sauf pour l'Europe : sa place reste libre pour le cercle d'étoiles */
+.v2-badges .v2-badge-europe:hover svg, .v2-badges .v2-badge-europe:focus svg { width: 16px; margin-right: 0; }
 
 /* Liens de contact à côté du nom de Loïck */
 .v2-social { display: flex; gap: 8px; margin-left: 8px; }
@@ -283,8 +264,12 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-hero .v2-ctas { margin-top: 40px; }
 /* Engagements plus discrets : pas de fond au repos, texte gris, la couleur revient au survol */
 .v2-hero .v2-badges { margin-top: 22px; gap: 4px 6px; }
-.v2-hero .v2-badges li { background: transparent; color: #8a857c; font-weight: 500; font-size: 13px; padding: 6px 12px 6px 8px; }
+.v2-hero .v2-badges li:not(:hover):not(:focus) { background: transparent; color: #8a857c; font-weight: 500; font-size: 13px; padding: 6px 12px 6px 8px; }
 .v2-hero .v2-badges svg { width: 16px; height: 16px; }
 /* Grand espace avant les équipes métier, qui introduisent la démo */
 .v2-hero .tm { margin-top: clamp(72px, 9vw, 112px); }
 .v2-hero .v2-frame { margin-top: clamp(40px, 5vw, 56px); }
+
+/* Les encarts cachés des badges ne doivent pas élargir la page sur mobile */
+html, body { overflow-x: clip; }
+@media (max-width: 640px) { .v2-tip { width: min(260px, 70vw); } }
