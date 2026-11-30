@@ -155,7 +155,9 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 #securite .v2-grid4 { align-items: stretch; }
 #securite .v2-card { aspect-ratio: 9 / 16; display: flex; flex-direction: column; padding: 14px; border-radius: 26px; overflow: hidden; }
 #securite .v2-card-art { flex: 0 0 62%; display: grid; place-items: center; margin-bottom: 18px; border-radius: 18px; background: radial-gradient(120% 80% at 50% 30%, #fff 0%, var(--v2-gray) 70%); }
-#securite .v2-card-art .sec-art { width: 92%; transform: scale(1.25); }
+/* Images générées (format vertical) : elles remplissent la zone d'illustration */
+#securite .v2-card-art { padding: 0; overflow: hidden; background: #faeadc; display: block; position: relative; }
+#securite .v2-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mask-image: linear-gradient(90deg, transparent 18%, #000 30%, #000 70%, transparent 82%); }
 #securite .v2-card h3, #securite .v2-card p { padding: 0 8px; }
 #securite .v2-card p { margin-bottom: 8px; }
 @media (max-width: 960px) {
