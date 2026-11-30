@@ -15,11 +15,11 @@ const CYCLE = 7.5; // durée d'un tour, en secondes (1,5 s par étape)
 
 // Les agents qui se succèdent : nom, document qui arrive, et documents déjà validés
 const agents = [
-  { name: 'Agent Factures', arrive: 'Une facture arrive', source: 'PDF, e-mail ou scan', valides: 'sur les factures validées' },
-  { name: 'Agent Notes de frais', arrive: 'Un ticket arrive', source: 'photo prise au restaurant', valides: 'sur les notes validées' },
-  { name: 'Agent Contrats', arrive: 'Un contrat arrive', source: 'PDF de 30 pages', valides: 'sur les contrats validés' },
-  { name: 'Agent Baux', arrive: 'Un bail arrive', source: 'bail signé et avenants', valides: 'sur les baux validés' },
-  { name: 'Agent Messages clients', arrive: 'Un e-mail arrive', source: 'boîte du service client', valides: 'sur les e-mails validés' },
+  { name: 'Agent Factures', arrive: 'Une facture arrive', source: 'PDF, e-mail ou scan', valides: 'sur les factures déjà validées' },
+  { name: 'Agent Notes de frais', arrive: 'Un ticket arrive', source: 'photo prise au restaurant', valides: 'sur les notes déjà validées' },
+  { name: 'Agent Contrats', arrive: 'Un contrat arrive', source: 'PDF de 30 pages', valides: 'sur les contrats déjà validés' },
+  { name: 'Agent Baux', arrive: 'Un bail arrive', source: 'bail signé et avenants', valides: 'sur les baux déjà validés' },
+  { name: 'Agent Messages clients', arrive: 'Un e-mail arrive', source: 'boîte du service client', valides: 'sur les e-mails déjà validés' },
 ];
 const TOTAL = CYCLE * agents.length; // durée avant de revenir au premier agent
 
@@ -44,7 +44,7 @@ const placed = steps.map((s, i) => {
   const dx = i === 2 ? 24 : i === 3 ? -24 : 0;
   return { ...s, i, x: CX + R * Math.cos(a) + dx, y: CY + R * Math.sin(a) };
 });
-const W = 176; // taille d'une carte d'étape
+const W = 196; // taille d'une carte d'étape
 const H = 52;
 ---
 <div class="hv" aria-hidden="true" style={`--cycle:${CYCLE}s; --total:${TOTAL}s`}>
