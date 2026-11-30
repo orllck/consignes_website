@@ -435,7 +435,7 @@ html, body { overflow-x: clip; }
 .v2-nav .brand i, .v2-footer .brand i { width: 7px; height: 7px; }
 
 /* Bouton « Nous écrire » : au survol, la flèche file vers la droite et disparaît,
-   une enveloppe arrive à sa place puis part en petit envol, comme un e-mail envoyé, et revient. */
+   un avion en papier (icône « envoyer ») arrive à sa place, s'envole comme un e-mail envoyé, et revient. */
 .v2-mail { gap: 8px; transition: background .25s; }
 .v2-mail:hover, .v2-mail:focus-visible { background: #e2dfd9; }
 .v2-mail-ic { position: relative; display: inline-grid; place-items: center; width: 20px; height: 20px; overflow: visible; }
