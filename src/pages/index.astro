@@ -90,7 +90,7 @@ agents.forEach((a, i) => { (a as any).icon = demo.cas[i].icone; });
 
 // Section « Comment ça se passe » : le service de bout en bout, étape par étape.
 // Montre qu'il y a une expertise derrière : ce n'est pas un logiciel en libre-service.
-// icon = tracé SVG de l'icône (trait, 24 x 24) ; anim = nom de son animation (voir v2.css)
+// icon = tracé SVG de l'icône (trait, 24 x 24) ; parts = morceaux animés à part ; anim = nom de son animation (voir v2.css)
 const method = [
   { anim: 'audit', title: 'Audit du métier', text: "Nous passons du temps avec vos équipes : quels documents arrivent, ce qu'elles en font, où ça coince.",
     icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16 16l4.5 4.5' },
@@ -101,9 +101,11 @@ const method = [
   { anim: 'connexion', title: 'Connexion à vos outils', text: "L'agent est branché sur vos outils : messagerie, dossiers partagés, logiciel métier. Vos équipes n'ont rien à installer.",
     icon: 'M9 7V3 M15 7V3 M6 7h12v4a6 6 0 0 1-12 0z M12 17v4' },
   { anim: 'lancement', title: 'Mise en place', text: "L'agent travaille sur vos vrais documents. Nous ajustons ensemble jusqu'à ce que le résultat soit juste.",
-    icon: 'M5 19c3-1 4-3 4-3l-2-2s-2 1-3 4z M9 16l8-8a3 3 0 0 0-3-3l-8 8 M14 5l5 5 M12 13l1 5 3-3 M7 8l-3-1 3-3 5 1' },
+    icon: 'M4 7h16 M4 12h16 M4 17h16',
+    parts: [{ cls: 'm-knob m-knob-1', d: 'M9 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' }, { cls: 'm-knob m-knob-2', d: 'M15 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' }, { cls: 'm-knob m-knob-3', d: 'M7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' }] },
   { anim: 'formation', title: 'Formation et suivi', text: "Vos équipes apprennent à relire et corriger l'agent. Nous restons là ensuite pour les nouveaux cas et les nouvelles tâches.",
-    icon: 'M3 9l9-4 9 4-9 4z M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4 M21 9v5' },
+    icon: 'M3 9l9-4 9 4-9 4z M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4',
+    parts: [{ cls: 'm-tassel', d: 'M21 9v5' }] },
 ];
 
 const frictions = [
@@ -299,7 +301,7 @@ const frictions = [
           {method.map((m, i) => (
             <li class={`m-${m.anim}`} style={`--i:${i}`}>
               <span class="v2-method-top">
-                <span class="v2-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={m.icon} /></svg></span>
+                <span class="v2-method-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={m.icon} />{(m as any).parts?.map((x: any) => <path class={x.cls} d={x.d} />)}</svg></span>
                 <span class="v2-method-num">{String(i + 1).padStart(2, '0')}</span>
               </span>
               <h3>{m.title}</h3>
