@@ -328,3 +328,17 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-typeghost { visibility: hidden; }
 .mq-typed { position: absolute; inset: 0; }
 @media (prefers-reduced-motion: reduce) { .mq-field.is-ok .mq-icon-check, .mq-field.is-wrong, .mq-field.is-fixed { animation: none; } }
+
+/* Pendant la vérification automatique : ligne d'état avec un petit indicateur qui tourne,
+   et encart d'expertise « en attente », pour qu'aucune zone ne reste vide */
+.mq-agent-scan { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.mq-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(180, 86, 47, .25); border-top-color: var(--accent); animation: mq-spin .8s linear infinite; flex: none; }
+@keyframes mq-spin { to { transform: rotate(360deg); } }
+.mq-expertise.mq-waiting { border-left-color: rgba(180, 86, 47, .35); }
+.mq-expertise.mq-waiting .mq-expertise-label { opacity: .6; }
+.mq-dots { color: var(--muted); font-weight: 400; font-style: italic; }
+.mq-dots i { font-style: normal; animation: mq-dot 1.2s infinite; }
+.mq-dots i:nth-child(2) { animation-delay: .2s; }
+.mq-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes mq-dot { 0%, 60%, 100% { opacity: .2; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mq-spinner, .mq-dots i { animation: none; } }

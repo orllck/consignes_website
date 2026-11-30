@@ -191,12 +191,15 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
               <>
                 {/* Deux temps bien distincts : ce que l'agent sait déjà faire,
                     puis ce que seule l'expertise de l'équipe peut apporter */}
-                {/* Pendant l'animation, le texte n'apparaît qu'une fois la fiche vérifiée */}
-                <p className={showPanelText ? 'mq-agent-done' : 'mq-agent-done mq-hidden'}><CheckIcon /> {data.correction.agent_fait}</p>
-                <div className={showPanelText ? 'mq-expertise' : 'mq-expertise mq-hidden'}>
+                {/* Pendant la vérification, l'encart montre ce que fait l'agent (aucune zone vide),
+                    puis le constat et l'expertise prennent la place */}
+                {showPanelText
+                  ? <p className="mq-agent-done"><CheckIcon /> {data.correction.agent_fait}</p>
+                  : <p className="mq-agent-scan"><span className="mq-spinner" aria-hidden="true" /> L'agent relit la fiche… {Math.min(scanned, rowCount)} / {rowCount} champs</p>}
+                <div className={expertiseText ? 'mq-expertise' : 'mq-expertise mq-waiting'}>
                   <span className="mq-expertise-label">Votre expertise métier</span>
                   {/* Le texte complet réserve la place, le texte en cours d'écriture s'affiche par-dessus */}
-                  <p className="mq-typewrap"><span className="mq-typeghost" aria-hidden="true">{expertise}</span><span className="mq-typed">{expertiseText}</span></p>
+                  <p className="mq-typewrap"><span className="mq-typeghost" aria-hidden="true">{expertise}</span><span className="mq-typed">{expertiseText ? expertiseText : <span className="mq-dots">En attente de la relecture de vos équipes<i>.</i><i>.</i><i>.</i></span>}</span></p>
                 </div>
                 <button className="mq-btn" onClick={() => go('correction')}>{data.correction.bouton}</button>
               </>
