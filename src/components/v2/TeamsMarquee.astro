@@ -5,24 +5,25 @@
 // Les icônes sont dessinées en SVG (traits fins), comme le reste du site.
 
 // d = tracé SVG de l'icône, dans un carré de 24 x 24
-// ex = exemples de tâches répétitives qu'un agent peut préparer, affichés au survol (ou au toucher sur mobile).
-//      Règle : seulement des tâches où il faut lire des documents variés et juger selon les habitudes
-//      de l'entreprise. Un calcul ou un suivi de dates, une fois les données connues, relève d'un simple programme.
+// ex = exemples affichés au survol (ou au toucher sur mobile), au format « document : ce que contient la fiche ».
+//      Règle : seulement ce que Consignes sait faire aujourd'hui, UN document en entrée et UNE fiche en sortie,
+//      vérifiée par l'équipe. Pas de tâche qui croise plusieurs documents ou sources (pas encore construit),
+//      ni de calcul ou de suivi de dates qu'un simple programme ferait mieux.
 const teams = [
-  { name: 'Comptabilité', ex: ['Saisir les factures fournisseurs et choisir le bon compte', 'Retrouver la facture derrière un paiement mal libellé', 'Repérer les pièces manquantes et rédiger la demande'], d: 'M6 3h12v18H6z M9 7h6 M9 11h1 M12 11h0 M15 11h0 M9 14h1 M12 14h0 M15 14h0 M9 17h1 M12 17h0 M15 17h0' },
-  { name: 'Juridique', ex: ['Relire les contrats fournisseurs et repérer les clauses à risque', 'Repérer dans chaque contrat les conditions de préavis et de reconduction', 'Résumer les accords de confidentialité reçus'], d: 'M12 4v16 M8 20h8 M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z' },
-  { name: 'Finance', ex: ['Contrôler les notes de frais et leurs justificatifs', 'Rapprocher commandes, livraisons et factures', 'Classer les réponses aux relances : litige, promesse de paiement, erreur'], d: 'M4 20h16 M7 16v-4 M12 16V8 M17 16v-7 M6 9l5-4 4 3 4-4' },
-  { name: 'Ressources humaines', ex: ['Vérifier les pièces des dossiers salariés', 'Répondre aux questions courantes (congés, mutuelle)', 'Lire les justificatifs reçus (arrêts, attestations) et les rattacher au bon dossier'], d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3 3-5 6-5s6 2 6 5 M16 11a2.5 2.5 0 1 0 0-5 M17 15c2 .5 4 2 4 5' },
-  { name: 'Immobilier', ex: ['Résumer les baux : loyer, indexation, échéances', 'Repérer les clauses inhabituelles dans un nouveau bail', 'Comparer les états des lieux d\'entrée et de sortie'], d: 'M4 21V9l8-5 8 5v12 M9 21v-6h6v6 M4 21h16' },
-  { name: 'Service client', ex: ['Trier et qualifier les e-mails entrants', 'Préparer les réponses aux demandes fréquentes', 'Résumer l\'historique d\'un client avant de répondre'], d: 'M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z M19 18c0 2-2 3-5 3' },
-  { name: 'Achats', ex: ['Comparer les devis fournisseurs', 'Contrôler les bons de commande avant validation', 'Vérifier les prix facturés face aux tarifs négociés'], d: 'M3 4h3l2 11h11l2-8H7 M10 20a1 1 0 1 0 0-.1 M18 20a1 1 0 1 0 0-.1' },
-  { name: 'Administration des ventes', ex: ['Saisir les commandes reçues par e-mail ou en PDF', 'Vérifier prix et conditions avant facturation', 'Lire les demandes de retour et préparer l\'avoir'], d: 'M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8' },
-  { name: 'Assurance et sinistres', ex: ['Lire les déclarations de sinistre et leurs pièces', 'Vérifier les garanties du contrat', 'Préparer le dossier pour l\'expert'], d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4' },
-  { name: 'Conformité', ex: ['Contrôler les dossiers fournisseurs (Kbis, attestations Urssaf)', 'Vérifier les pièces d\'identité des nouveaux clients', 'Lire les attestations reçues et vérifier qu\'elles sont valables'], d: 'M8 4h8v3H8z M6 6h12v15H6z M9 12l2 2 4-4 M9 17h6' },
-  { name: 'Logistique', ex: ['Contrôler les bons de livraison et les écarts', 'Saisir les documents de transport', 'Préparer les réclamations transporteur à partir des bons et des photos'], d: 'M3 7h11v10H3z M14 10h4l3 3v4h-7 M7 19a1.5 1.5 0 1 0 0-.1 M17 19a1.5 1.5 0 1 0 0-.1' },
-  { name: 'Paie', ex: ['Collecter et contrôler les variables de paie', 'Vérifier les arrêts et absences du mois', 'Répondre aux questions sur les bulletins'], d: 'M3 7h18v11H3z M3 11h18 M7 15h3' },
-  { name: 'Contrôle de gestion', ex: ['Rassembler et mettre en forme les reportings des sites', 'Expliquer les écarts au budget à partir des pièces', 'Préparer les commentaires de clôture'], d: 'M12 3a9 9 0 1 0 9 9h-9z M14 3.2A8 8 0 0 1 20.8 10H14z' },
-  { name: 'Qualité', ex: ['Analyser les fiches de non-conformité', 'Rédiger la synthèse des causes à partir des fiches', 'Vérifier les certificats des fournisseurs'], d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z' },
+  { name: 'Comptabilité', ex: ['Facture fournisseur : tiers, montants, TVA, compte comptable', 'Avoir reçu : facture d\'origine, montant, motif', 'Ticket ou justificatif : nature de la dépense, TVA récupérable'], d: 'M6 3h12v18H6z M9 7h6 M9 11h1 M12 11h0 M15 11h0 M9 14h1 M12 14h0 M15 14h0 M9 17h1 M12 17h0 M15 17h0' },
+  { name: 'Juridique', ex: ['Contrat fournisseur : clauses à risque, durée, préavis, reconduction', 'Accord de confidentialité : durée, périmètre, points à négocier', 'Conditions générales reçues : écarts avec vos règles internes'], d: 'M12 4v16 M8 20h8 M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z' },
+  { name: 'Finance', ex: ['Note de frais : montants, justificatif, respect de la politique', 'Réponse à une relance : litige, promesse de paiement ou erreur', 'Contrat client : conditions de paiement et pénalités'], d: 'M4 20h16 M7 16v-4 M12 16V8 M17 16v-7 M6 9l5-4 4 3 4-4' },
+  { name: 'Ressources humaines', ex: ['Arrêt de travail : salarié, dates, type d\'arrêt', 'E-mail d\'un salarié : sujet (congés, mutuelle) et réponse préparée', 'Pièce d\'un dossier salarié : type, validité, informations à saisir'], d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3 3-5 6-5s6 2 6 5 M16 11a2.5 2.5 0 1 0 0-5 M17 15c2 .5 4 2 4 5' },
+  { name: 'Immobilier', ex: ['Bail commercial : loyer, indexation, échéances, clauses inhabituelles', 'Avenant : ce qui change dans le bail', 'Courrier de locataire : demande, urgence, suite à donner'], d: 'M4 21V9l8-5 8 5v12 M9 21v-6h6v6 M4 21h16' },
+  { name: 'Service client', ex: ['E-mail entrant : motif, urgence, commande, équipe concernée', 'Réclamation : faits, demande du client, réponse préparée', 'Avis client : sujet, ton, réponse préparée'], d: 'M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z M19 18c0 2-2 3-5 3' },
+  { name: 'Achats', ex: ['Devis fournisseur : prix, délais, conditions, points à négocier', 'Bon de commande : informations à contrôler avant validation', 'Fiche fournisseur reçue : informations à saisir, pièces manquantes'], d: 'M3 4h3l2 11h11l2-8H7 M10 20a1 1 0 1 0 0-.1 M18 20a1 1 0 1 0 0-.1' },
+  { name: 'Administration des ventes', ex: ['Commande reçue par e-mail ou en PDF : articles, quantités, livraison', 'Demande de retour : motif, articles, avoir à préparer', 'Bon de commande client : conditions particulières à signaler'], d: 'M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8' },
+  { name: 'Assurance et sinistres', ex: ['Déclaration de sinistre : faits, date, lieu, garanties concernées', 'Rapport d\'expert : montant retenu, réserves, suite à donner', 'Courrier d\'assuré : demande et pièces manquantes'], d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4' },
+  { name: 'Conformité', ex: ['Kbis ou attestation Urssaf : entreprise, date, validité', 'Questionnaire fournisseur : réponses manquantes ou à risque', 'Pièce justificative d\'un nouveau client : informations, points d\'alerte'], d: 'M8 4h8v3H8z M6 6h12v15H6z M9 12l2 2 4-4 M9 17h6' },
+  { name: 'Logistique', ex: ['Bon de livraison : articles, quantités, réserves notées', 'Document de transport : expéditeur, destinataire, poids, incidents', 'Réclamation transporteur : faits, montant, pièces jointes'], d: 'M3 7h11v10H3z M14 10h4l3 3v4h-7 M7 19a1.5 1.5 0 1 0 0-.1 M17 19a1.5 1.5 0 1 0 0-.1' },
+  { name: 'Paie', ex: ['Arrêt de travail : dates et type, à reporter en paie', 'E-mail d\'un manager : primes et heures du mois à saisir', 'Question d\'un salarié sur son bulletin : sujet et réponse préparée'], d: 'M3 7h18v11H3z M3 11h18 M7 15h3' },
+  { name: 'Contrôle de gestion', ex: ['Reporting d\'un site : chiffres clés remis au format du groupe', 'Facture importante : imputation analytique et commentaire', 'Note d\'un responsable : points clés pour la clôture'], d: 'M12 3a9 9 0 1 0 9 9h-9z M14 3.2A8 8 0 0 1 20.8 10H14z' },
+  { name: 'Qualité', ex: ['Fiche de non-conformité : cause, gravité, action proposée', 'Certificat fournisseur : norme, périmètre, date de validité', 'Réclamation qualité : produit, défaut, lot concerné'], d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z' },
 ];
 ---
 <div class="tm">
@@ -33,13 +34,34 @@ const teams = [
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} /></svg>
         {t.name}
         <span class="v2-tip tm-tip" role="tooltip">
-          <b>Exemples de tâches</b>
-          <ul>{t.ex.map((e) => <li>{e}</li>)}</ul>
+          <b>Un document, une fiche vérifiée</b>
+          <ul>{t.ex.map((e) => { const [doc, out] = e.split(' : '); return <li><strong>{doc}</strong> : {out}</li>; })}</ul>
         </span>
       </li>
     ))}
   </ul>
 </div>
+
+<script>
+  // Garde chaque encart d'exemples dans l'écran : s'il dépasse à gauche ou à droite
+  // (métier au bord, petit écran), on le décale juste assez, via la variable --shift.
+  document.querySelectorAll<HTMLElement>('.tm-pill').forEach((pill) => {
+    const tip = pill.querySelector<HTMLElement>('.tm-tip');
+    if (!tip) return;
+    const place = () => {
+      tip.style.setProperty('--shift', '0px');
+      const r = tip.getBoundingClientRect();
+      const margin = 12;
+      const w = document.documentElement.clientWidth;
+      let shift = 0;
+      if (r.left < margin) shift = margin - r.left;
+      else if (r.right > w - margin) shift = w - margin - r.right;
+      tip.style.setProperty('--shift', shift + 'px');
+    };
+    pill.addEventListener('mouseenter', place);
+    pill.addEventListener('focus', place);
+  });
+</script>
 
 <style>
   .tm { margin-top: 40px; }
@@ -52,8 +74,11 @@ const teams = [
   /* Encart d'exemples au survol : même style que les infobulles des badges (v2.css) */
   .tm-pill { cursor: default; border-radius: 999px; transition: background .2s; }
   .tm-pill:hover, .tm-pill:focus { background: rgba(180, 86, 47, .08); }
-  .tm-tip { width: min(290px, 84vw); font-weight: 400; }
+  .tm-tip { width: min(290px, 84vw); font-weight: 400; margin-left: var(--shift, 0px); }
+  /* La petite pointe reste sous le métier, même quand l'encart est décalé */
+  .tm-tip::before { margin-left: calc(-1 * var(--shift, 0px)); }
   .tm-tip b { display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6a07f; margin-bottom: 6px; }
   .tm-tip ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
   .tm-tip li { white-space: normal; }
+  .tm-tip strong { font-weight: 650; }
 </style>
