@@ -434,19 +434,18 @@ html, body { overflow-x: clip; }
 .v2-nav .brand, .v2-footer .brand { font-size: 27px; gap: 3px; }
 .v2-nav .brand i, .v2-footer .brand i { width: 7px; height: 7px; }
 
-/* Bouton « Nous écrire » : au survol, la flèche file vers la droite et disparaît,
-   un avion en papier (icône « envoyer ») arrive à sa place, s'envole comme un e-mail envoyé, et revient. */
-.v2-mail { gap: 8px; transition: background .25s; }
+/* Bouton « Nous écrire » : au repos, juste le texte. Au survol, le bouton s'élargit et un avion en papier
+   (icône « envoyer », posé à l'horizontale) apparaît, file vers la droite comme un e-mail envoyé et revient. */
+.v2-mail { gap: 0; transition: background .25s; }
 .v2-mail:hover, .v2-mail:focus-visible { background: #e2dfd9; }
-.v2-mail-ic { position: relative; display: inline-grid; place-items: center; width: 20px; height: 20px; overflow: visible; }
-.v2-mail-arrow, .v2-mail-env { grid-area: 1 / 1; transition: transform .3s ease, opacity .3s ease; }
-.v2-mail-env { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; opacity: 0; transform: translateX(-10px) scale(.6); }
-.v2-mail:hover .v2-mail-arrow, .v2-mail:focus-visible .v2-mail-arrow { opacity: 0; transform: translateX(12px); }
-.v2-mail:hover .v2-mail-env, .v2-mail:focus-visible .v2-mail-env { opacity: 1; transform: none; animation: v2-mail-send 1.6s ease-in-out .35s infinite; }
+.v2-mail-ic { display: inline-grid; place-items: center; width: 0; height: 20px; margin-left: 0; opacity: 0; overflow: hidden; transition: width .3s ease, margin .3s ease, opacity .3s ease; }
+.v2-mail-ic svg { width: 19px; height: 19px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; transform: rotate(45deg); }
+.v2-mail:hover .v2-mail-ic, .v2-mail:focus-visible .v2-mail-ic { width: 22px; margin-left: 10px; opacity: 1; }
+.v2-mail:hover .v2-mail-ic svg, .v2-mail:focus-visible .v2-mail-ic svg { animation: v2-mail-send 1.6s ease-in-out .35s infinite; }
 @keyframes v2-mail-send {
-  0%, 40% { transform: none; opacity: 1; }
-  60% { transform: translate(14px, -10px) rotate(-12deg) scale(.7); opacity: 0; }
-  61% { transform: translate(-10px, 4px) scale(.7); opacity: 0; }
-  80%, 100% { transform: none; opacity: 1; }
+  0%, 40% { transform: rotate(45deg) translate(0, 0); opacity: 1; }
+  60% { transform: translateX(22px) rotate(45deg); opacity: 0; }
+  61% { transform: translateX(-22px) rotate(45deg); opacity: 0; }
+  80%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 1; }
 }
-@media (prefers-reduced-motion: reduce) { .v2-mail-arrow, .v2-mail-env { transition: none; } .v2-mail:hover .v2-mail-env { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .v2-mail-ic { transition: none; } .v2-mail:hover .v2-mail-ic svg { animation: none; } }
