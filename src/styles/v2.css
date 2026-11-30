@@ -170,16 +170,17 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 /* Icônes de la sécurité animées en boucle, sans changer de taille, avec du rebond :
    globe qui tourne sans arrêt, trait « aucun entraînement » qui se trace d'un coup et fait vibrer la puce,
    cadenas qui s'ouvre et claque, clé qui tourne d'un quart de tour dans la serrure */
-#securite .sec-meridian { transform-origin: 12px 12px; transform-box: view-box; animation: sec-spin 1.6s linear infinite; }
-@keyframes sec-spin { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
-#securite .sec-globe svg { animation: sec-tilt 3.2s ease-in-out infinite; }
-@keyframes sec-tilt { 0%, 100% { transform: rotate(-12deg); } 50% { transform: rotate(12deg); } }
+/* Étoiles du drapeau européen : le cercle tourne doucement et chaque étoile s'allume à son tour */
+#securite .sec-ring { transform-origin: 12px 12px; transform-box: view-box; animation: sec-orbit 8s linear infinite; }
+@keyframes sec-orbit { to { transform: rotate(360deg); } }
+#securite .sec-star { fill: #b4562f; stroke: none; opacity: .55; animation: sec-twinkle 1.8s ease-in-out infinite; animation-delay: calc(var(--s) * .15s); }
+@keyframes sec-twinkle { 0%, 60%, 100% { opacity: .55; } 20% { opacity: 1; } }
 #securite .sec-strike { stroke-dasharray: 1; animation: sec-draw 2.2s cubic-bezier(.7, 0, .2, 1) infinite; }
 @keyframes sec-draw { 0%, 10% { stroke-dashoffset: 1; } 30%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 1; } }
 #securite .sec-icon:has(.sec-strike) svg { animation: sec-buzz 2.2s linear infinite; }
 @keyframes sec-buzz { 0%, 30%, 44%, 100% { transform: none; } 33% { transform: translateX(-2px) rotate(-6deg); } 36% { transform: translateX(2px) rotate(6deg); } 39% { transform: translateX(-1px) rotate(-3deg); } 42% { transform: translateX(1px); } }
 #securite .sec-shackle { animation: sec-lock 2s cubic-bezier(.3, 1.8, .5, 1) infinite; }
-@keyframes sec-lock { 0%, 15%, 100% { transform: translateY(-3px); } 35%, 85% { transform: translateY(0); } }
+@keyframes sec-lock { 0%, 15%, 100% { transform: translateY(-3.5px); } 35%, 85% { transform: translateY(0); } }
 #securite .sec-icon:has(.sec-shackle) svg { animation: sec-thud 2s ease-out infinite; }
 @keyframes sec-thud { 0%, 30%, 45%, 100% { transform: none; } 36% { transform: translateY(2px); } 40% { transform: translateY(-1px); } }
 #securite .sec-key { transform-origin: 8px 12px; transform-box: view-box; animation: sec-turn 2.4s cubic-bezier(.3, 1.6, .5, 1) infinite; }
