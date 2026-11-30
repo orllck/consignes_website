@@ -272,3 +272,19 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-cta-b { position: absolute; left: 0; top: 0; }
 .v2-cta:hover .v2-cta-a, .v2-cta:focus-visible .v2-cta-a { position: absolute; left: 0; top: 0; }
 .v2-cta:hover .v2-cta-b, .v2-cta:focus-visible .v2-cta-b { position: static; display: block; }
+
+/* ---------- En-tête : remise en ordre (2026-11-30) ----------
+   Une lecture du haut vers le bas, avec de l'air entre chaque bloc :
+   tuiles, titre, sous-titre, bouton, engagements (discrets), puis, bien séparés,
+   les équipes métier et la démo. */
+.v2-hero { padding-top: clamp(64px, 9vw, 112px); }
+.v2-hero .v2-tiles { margin-bottom: 36px; }
+.v2-hero .v2-sub { margin-top: 28px; line-height: 1.6; }
+.v2-hero .v2-ctas { margin-top: 40px; }
+/* Engagements plus discrets : pas de fond au repos, texte gris, la couleur revient au survol */
+.v2-hero .v2-badges { margin-top: 22px; gap: 4px 6px; }
+.v2-hero .v2-badges li { background: transparent; color: #8a857c; font-weight: 500; font-size: 13px; padding: 6px 12px 6px 8px; }
+.v2-hero .v2-badges svg { width: 16px; height: 16px; }
+/* Grand espace avant les équipes métier, qui introduisent la démo */
+.v2-hero .tm { margin-top: clamp(72px, 9vw, 112px); }
+.v2-hero .v2-frame { margin-top: clamp(40px, 5vw, 56px); }
