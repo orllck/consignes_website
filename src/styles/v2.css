@@ -264,3 +264,6 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 
 /* Bordure blanche autour de la photo du bouton */
 .v2-cta-face { box-sizing: border-box; border: 2px solid #fff; }
+
+/* Badges placés entre les tuiles animées et le titre */
+.v2-hero .v2-badges { margin: 0 auto 30px; }
