@@ -65,7 +65,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 @media (max-width: 600px) { .v2-bento { grid-template-columns: 1fr; } }
 .v2-tile { background: #fff; border-radius: 24px; padding: 22px; display: flex; flex-direction: column; min-height: 290px; }
 /* Icône du métier en tête de chaque tuile : trait terracotta, sans fond */
-.v2-tile-icon { display: grid; place-items: center; margin: 0 auto -2px; }
+.v2-tile-icon { display: grid; place-items: center; margin: 0 auto 8px; }
 .v2-tile-icon svg { width: 30px; height: 30px; fill: none; stroke: #b4562f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .v2-tile-accent .v2-tile-icon svg { stroke: #fff; }
 .v2-tile-head { display: grid; gap: 2px; text-align: center; }
