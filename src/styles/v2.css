@@ -178,3 +178,15 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 /* Icône des tuiles de sécurité : même style que les métiers de l'en-tête, en grand */
 .sec-icon { width: 96px; height: 96px; border-radius: 26px; background: rgba(180, 86, 47, .1); display: grid; place-items: center; }
 .sec-icon svg { width: 48px; height: 48px; fill: none; stroke: #b4562f; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Tuiles de sécurité, mise en page finale (2026-11-30) : grille 2 x 2 de cartes
+   horizontales, icône à gauche, titre et texte à droite. Remplace le format vertical. */
+#securite .v2-grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 920px; margin-left: auto; margin-right: auto; overflow: visible; }
+#securite .v2-card { aspect-ratio: auto; flex-direction: row; align-items: flex-start; gap: 20px; padding: 26px; border-radius: 22px; }
+#securite .v2-card-art { flex: none; margin: 0; background: none; }
+#securite .sec-icon { width: 56px; height: 56px; border-radius: 16px; }
+#securite .sec-icon svg { width: 28px; height: 28px; stroke-width: 1.8; }
+#securite .v2-card h3, #securite .v2-card p { padding: 0; }
+#securite .v2-card h3 { margin-top: 4px; }
+#securite .v2-card p { margin: 8px 0 0; }
+@media (max-width: 700px) { #securite .v2-grid4 { grid-template-columns: 1fr; } #securite .v2-card { flex: none; } }
