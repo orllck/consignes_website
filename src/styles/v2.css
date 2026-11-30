@@ -292,6 +292,6 @@ html, body { overflow-x: clip; }
 
 /* Bouton de la navigation au survol : fond blanc, texte et icône noirs
    (filet fin pour qu'il reste visible sur la barre blanche) */
-.v2-nav .v2-cta:hover, .v2-nav .v2-cta:focus-visible { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(13, 12, 11, .14); }
+.v2-nav .v2-cta:hover, .v2-nav .v2-cta:focus-visible { background: var(--v2-gray); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(13, 12, 11, .14); }
 .v2-nav .v2-cta:hover .v2-cta-cam, .v2-nav .v2-cta:focus-visible .v2-cta-cam { stroke: var(--ink); }
-.v2-nav .v2-cta .v2-cta-face { border-color: #fff; }
+.v2-nav .v2-cta .v2-cta-face { border-color: var(--v2-gray); }
