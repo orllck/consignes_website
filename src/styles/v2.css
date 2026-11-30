@@ -89,7 +89,12 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-visual .hv { margin: 0 auto; }
 .v2-checks { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; font-weight: 500; }
 .v2-checks li { padding-left: 32px; position: relative; }
-.v2-checks li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 6px; background: #2f7d4f; color: #fff; font-size: 13px; display: grid; place-items: center; }
+.v2-checks li::before {
+  /* Même tuile que la coche verte du titre : dégradé vert, coche blanche dessinée en SVG */
+  content: ''; position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 60% no-repeat, linear-gradient(160deg, #46a06a, #2f7d4f);
+  box-shadow: 0 2px 5px rgba(0,0,0,.12), inset 0 -1px 0 rgba(0,0,0,.12);
+}
 
 /* Sécurité */
 .v2-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
