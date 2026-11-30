@@ -146,3 +146,6 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-tiles { display: flex; justify-content: center; gap: 14px; font-size: 64px; line-height: 1; margin-bottom: 28px; }
 .v2-tiles .tile { margin: 0; vertical-align: top; }
 @media (max-width: 640px) { .v2-tiles { font-size: 48px; gap: 10px; } }
+
+/* Illustration en tête des tuiles de sécurité */
+.v2-card-art { background: var(--v2-gray); border-radius: 16px; padding: 14px 10px; margin-bottom: 18px; }

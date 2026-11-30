@@ -9,6 +9,7 @@ import UseCaseCarousel from '../components/maquette/UseCaseCarousel';
 import HeroVisual from '../components/HeroVisual.astro';
 import Tile from '../components/v2/Tile.astro';
 import MiniDoc from '../components/v2/MiniDoc.astro';
+import SecurityArt from '../components/v2/SecurityArt.astro';
 import demo from '../data/demo-cas.json';
 import '../styles/v2.css';
 
@@ -183,10 +184,10 @@ const frictions = [
       <div class="v2-wrap">
         <h2 class="v2-center">Vos documents restent les vôtres.</h2>
         <div class="v2-grid4">
-          <div class="v2-card"><h3>Une IA européenne</h3><p>Par défaut, l'IA utilisée est celle de Mistral AI, une entreprise française. Une autre est possible si vous le demandez.</p></div>
-          <div class="v2-card"><h3>Aucun entraînement</h3><p>Vos documents ne servent pas à entraîner l'IA.</p></div>
-          <div class="v2-card"><h3>Vos fichiers chez vous</h3><p>Nous lisons vos documents là où ils sont rangés. Nous ne conservons pas les fichiers d'origine.</p></div>
-          <div class="v2-card"><h3>Tout vous appartient</h3><p>Les consignes et les exemples validés par vos équipes sont à vous, récupérables à tout moment.</p></div>
+          <div class="v2-card"><div class="v2-card-art"><SecurityArt kind="europe" /></div><h3>Une IA européenne</h3><p>Par défaut, l'IA utilisée est celle de Mistral AI, une entreprise française. Une autre est possible si vous le demandez.</p></div>
+          <div class="v2-card"><div class="v2-card-art"><SecurityArt kind="training" /></div><h3>Aucun entraînement</h3><p>Vos documents ne servent pas à entraîner l'IA.</p></div>
+          <div class="v2-card"><div class="v2-card-art"><SecurityArt kind="files" /></div><h3>Vos fichiers chez vous</h3><p>Nous lisons vos documents là où ils sont rangés. Nous ne conservons pas les fichiers d'origine.</p></div>
+          <div class="v2-card"><div class="v2-card-art"><SecurityArt kind="owner" /></div><h3>Tout vous appartient</h3><p>Les consignes et les exemples validés par vos équipes sont à vous, récupérables à tout moment.</p></div>
         </div>
       </div>
     </section>
