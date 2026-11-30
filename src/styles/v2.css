@@ -389,15 +389,16 @@ html, body { overflow-x: clip; }
 @keyframes m-tassel { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
 @media (prefers-reduced-motion: reduce) { .v2-method-icon, .v2-method-icon svg, .v2-method-icon svg * { animation: none !important; } }
 
-/* Bouton « Prendre rendez-vous » du haut de page : toutes les 4,5 s, une pastille ronde
+/* Bouton « Prendre rendez-vous » du haut de page : toutes les 3,6 s (1,8 s fermé, 0,45 s d'ouverture,
+   0,8 s visible, 0,55 s de fermeture), une pastille ronde
    (icône visio blanche sur fond noir, sans bordure) s'ouvre à gauche du texte, puis se referme.
    Un petit signal qui donne envie de survoler : le survol ouvre le bouton en entier. */
 .v2-cta-peek { display: none; }
-.v2-hero .v2-cta-peek { display: grid; place-items: center; flex: none; width: 0; height: 32px; margin-right: 0; margin-left: -8px; border-radius: 50%; background: var(--ink); opacity: 0; overflow: hidden; animation: v2-peek 4.5s cubic-bezier(.4, 0, .2, 1) infinite 1.2s; }
+.v2-hero .v2-cta-peek { display: grid; place-items: center; flex: none; width: 0; height: 32px; margin-right: 0; margin-left: -8px; border-radius: 50%; background: var(--ink); opacity: 0; overflow: hidden; animation: v2-peek 3.6s cubic-bezier(.4, 0, .2, 1) infinite 1.2s; }
 .v2-hero .v2-cta-peek svg { width: 20px; height: 20px; flex: none; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
 @keyframes v2-peek {
-  0%, 60%, 100% { width: 0; opacity: 0; margin-right: 0; }
-  70%, 88% { width: 32px; opacity: 1; margin-right: 8px; }
+  0%, 50%, 100% { width: 0; opacity: 0; margin-right: 0; }
+  62.5%, 85% { width: 32px; opacity: 1; margin-right: 8px; }
 }
 /* Au survol, la pastille s'efface : la photo et le texte du survol prennent la place */
 .v2-hero .v2-cta:hover .v2-cta-peek, .v2-hero .v2-cta:focus-visible .v2-cta-peek { animation: none; width: 0; opacity: 0; margin: 0; }
