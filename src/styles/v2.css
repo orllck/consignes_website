@@ -405,3 +405,10 @@ html, body { overflow-x: clip; }
 
 /* Sur fond clair, le petit titre de section passe en terracotta foncé pour rester lisible */
 .v2-gray .v2-eyebrow { color: #b4562f; }
+
+/* Titre : « Et les retiennent. » souligné d'un trait rouge à main levée, qui se dessine une fois au chargement */
+.v2-mark { position: relative; display: inline-block; white-space: nowrap; }
+.v2-mark svg { position: absolute; left: -2%; bottom: -.12em; width: 104%; height: .22em; overflow: visible; }
+.v2-mark path { fill: none; stroke: #b8322a; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: v2-underline .9s cubic-bezier(.6, 0, .3, 1) .5s forwards; }
+@keyframes v2-underline { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .v2-mark path { animation: none; stroke-dashoffset: 0; } }
