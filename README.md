@@ -1,16 +1,28 @@
-# skopo.fr
+# Consignes : site vitrine
 
-Site de Skopo, construit avec Astro (pages statiques) et React (maquette de l'interface).
+Site de **Consignes** : des agents IA qui suivent les consignes de vos équipes, et les retiennent.
+Construit avec Astro (pages statiques) et React (démo interactive).
+
+Adresse en ligne aujourd'hui : https://skopo.fr (passage prévu sur consign.es, voir l'issue #19 du vault).
 
 ## Où lire quoi
 
-- `src/pages/index.astro` : la page d'accueil, section par section, avec les textes.
-- `src/components/maquette/` : la maquette de l'interface de l'expert, en React.
-  - `DemoFlow.tsx` : la démo complète (lecture, correction, test sur les cas validés, production).
-  - `DocumentPreview.tsx`, `OutputFields.tsx`, `ReplayList.tsx` : les trois blocs de l'écran.
-- `src/data/demo-facture.json` : les données fictives de la démo (même forme que ce que le moteur enverra).
-- `src/styles/global.css` : couleurs et mise en page (variables en haut du fichier).
-- `public/` : fichiers servis tels quels (photo, icônes, pages légales, CNAME du domaine).
+- `src/pages/index.astro` : la page d'accueil, section par section, avec tous les textes.
+  En haut du fichier : lien de rendez-vous (`RDV_URL`), adresse e-mail (`CONTACT_EMAIL`), FAQ,
+  agents par métier, étapes de la méthode, données pour Google.
+- `src/layouts/Base.astro` : balises de la page (titre, description, partage sur LinkedIn et X, données pour Google).
+- `src/components/v2/` : les blocs du site.
+  - `TeamsMarquee.astro` : les métiers, avec des exemples de tâches au survol.
+  - `MiniDoc.astro` : les petites fiches animées des tuiles d'agents.
+  - `Tile.astro` : les trois tuiles au-dessus du titre (crayon, rond, coche).
+- `src/components/HeroVisual.astro` : le schéma animé du cycle (le document arrive, l'agent remplit, l'équipe corrige, l'agent vérifie, l'agent retient).
+- `src/components/maquette/` : la démo interactive, en React.
+  - `UseCaseCarousel.tsx` : le carrousel des cas d'usage (factures, notes de frais, contrats, baux, messages clients).
+  - `DemoFlow.tsx` : la démo d'un cas (lecture, correction, vérification sur les documents déjà validés, application).
+  - `DocumentPreview.tsx`, `OutputFields.tsx`, `ReplayList.tsx` : les blocs de l'écran.
+- `src/data/demo-cas.json` : les données fictives des cas de la démo.
+- `src/styles/` : `global.css` (bases communes), `v2.css` (mise en page et animations du site), `fonts.css` (polices).
+- `public/` : fichiers servis tels quels (photo, icônes, image de partage `og-image.png`, pages légales, `robots.txt`, `sitemap.xml`, `CNAME` du domaine).
 - `archives/site-2026-09/` : l'ancien site (offre de cadrage), gardé pour mémoire, non publié.
 
 ## Lancer en local
@@ -23,5 +35,12 @@ npm run build    # produit dist/
 
 ## Publication
 
-Un push sur `main` lance `.github/workflows/deploy.yml`, qui construit et publie sur GitHub Pages.
-Prérequis : dans les réglages du dépôt, Pages > Source = « GitHub Actions ».
+Un push sur `main` lance `.github/workflows/deploy.yml`, qui construit le site et le publie sur GitHub Pages.
+Prérequis : dans les réglages du dépôt, Pages > Source = « GitHub Actions », et le domaine personnalisé renseigné.
+
+## Règles de contenu
+
+- Dépôt public : aucun prix, aucun document interne (prospects, stratégie).
+- N'annoncer que ce que Consignes sait faire aujourd'hui : un document en entrée, une fiche vérifiée en sortie.
+- Aucun tiret cadratin dans les textes.
+- Le site doit rester lisible sur mobile.
