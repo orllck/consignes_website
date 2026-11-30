@@ -36,12 +36,6 @@ type DemoData = {
 // Les étapes de la démo, dans l'ordre
 type Step = 'lecture' | 'correction' | 'test1' | 'bloque' | 'precision' | 'test2' | 'applique';
 
-const STEPPER = [
-  { label: 'Lecture', steps: ['lecture'] },
-  { label: 'Correction', steps: ['correction', 'precision'] },
-  { label: 'Vérification', steps: ['test1', 'bloque', 'test2'] },
-  { label: 'Appliqué', steps: ['applique'] },
-];
 
 type Props = {
   data: DemoData;
@@ -131,7 +125,6 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
     setStep(s);
   }
 
-  const activeIndex = STEPPER.findIndex((x) => x.steps.includes(step));
   const showList = ['test1', 'bloque', 'test2', 'applique'].includes(step);
   // À la lecture, tous les champs sauf celui à corriger sont marqués justes
   // Pendant l'animation, seules les lignes déjà vérifiées sont affichées comme telles
@@ -147,18 +140,11 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
 
   return (
     <div className="mq-app" aria-live="polite">
-      {/* Barre du haut : nom du travail confié à l'agent, et étapes */}
+      {/* Barre du haut : nom du travail confié à l'agent (les étapes ne sont plus affichées) */}
       <div className="mq-bar">
         <span className="mq-bar-title">
           <span className="mq-dot" /> Agent · {data.tache}
         </span>
-        <ol className="mq-stepper">
-          {STEPPER.map((s, i) => (
-            <li key={s.label} className={i < activeIndex ? 'is-past' : i === activeIndex ? 'is-active' : ''}>
-              {s.label}
-            </li>
-          ))}
-        </ol>
       </div>
 
       <div className="mq-body">
