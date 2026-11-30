@@ -402,3 +402,6 @@ html, body { overflow-x: clip; }
 /* Au survol, la pastille s'efface : la photo et le texte du survol prennent la place */
 .v2-hero .v2-cta:hover .v2-cta-peek, .v2-hero .v2-cta:focus-visible .v2-cta-peek { animation: none; width: 0; opacity: 0; margin: 0; }
 @media (prefers-reduced-motion: reduce) { .v2-hero .v2-cta-peek { animation: none; } }
+
+/* Sur fond clair, le petit titre de section passe en terracotta foncé pour rester lisible */
+.v2-gray .v2-eyebrow { color: #b4562f; }
