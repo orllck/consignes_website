@@ -231,3 +231,19 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-social a:hover { background: rgba(180, 86, 47, .12); }
 .v2-social svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .v2-social a:hover svg { stroke: #b4562f; }
+
+/* Bouton de rendez-vous : au survol, fond terracotta, la photo de Loïck glisse à gauche,
+   le texte devient « 30 min en visio avec Loïck », l'icône visio apparaît à droite. */
+.v2-cta { gap: 0; padding-left: 22px; transition: background .3s, padding .3s; }
+.v2-cta-face, .v2-cta-cam { width: 0; opacity: 0; transition: width .3s, opacity .3s, margin .3s; flex: none; }
+.v2-cta-face { height: 28px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff; }
+.v2-cta-cam { height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.v2-cta-labels { display: grid; }
+.v2-cta-a, .v2-cta-b { grid-area: 1 / 1; transition: opacity .25s, transform .25s; white-space: nowrap; }
+.v2-cta-b { opacity: 0; transform: translateY(6px); }
+.v2-cta:hover, .v2-cta:focus-visible { background: #b4562f; padding-left: 8px; }
+.v2-cta:hover .v2-cta-face, .v2-cta:focus-visible .v2-cta-face { width: 28px; opacity: 1; margin-right: 10px; }
+.v2-cta:hover .v2-cta-cam, .v2-cta:focus-visible .v2-cta-cam { width: 20px; opacity: 1; margin-left: 10px; }
+.v2-cta:hover .v2-cta-a, .v2-cta:focus-visible .v2-cta-a { opacity: 0; transform: translateY(-6px); }
+.v2-cta:hover .v2-cta-b, .v2-cta:focus-visible .v2-cta-b { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) { .v2-cta, .v2-cta * { transition: none; } }
