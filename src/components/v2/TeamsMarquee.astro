@@ -5,30 +5,35 @@
 // Les icônes sont dessinées en SVG (traits fins), comme le reste du site.
 
 // d = tracé SVG de l'icône, dans un carré de 24 x 24
+// ex = exemples de tâches répétitives qu'un agent peut préparer, affichés au survol (ou au toucher sur mobile)
 const teams = [
-  { name: 'Comptabilité', d: 'M6 3h12v18H6z M9 7h6 M9 11h1 M12 11h0 M15 11h0 M9 14h1 M12 14h0 M15 14h0 M9 17h1 M12 17h0 M15 17h0' },
-  { name: 'Juridique', d: 'M12 4v16 M8 20h8 M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z' },
-  { name: 'Finance', d: 'M4 20h16 M7 16v-4 M12 16V8 M17 16v-7 M6 9l5-4 4 3 4-4' },
-  { name: 'Ressources humaines', d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3 3-5 6-5s6 2 6 5 M16 11a2.5 2.5 0 1 0 0-5 M17 15c2 .5 4 2 4 5' },
-  { name: 'Immobilier', d: 'M4 21V9l8-5 8 5v12 M9 21v-6h6v6 M4 21h16' },
-  { name: 'Service client', d: 'M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z M19 18c0 2-2 3-5 3' },
-  { name: 'Achats', d: 'M3 4h3l2 11h11l2-8H7 M10 20a1 1 0 1 0 0-.1 M18 20a1 1 0 1 0 0-.1' },
-  { name: 'Administration des ventes', d: 'M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8' },
-  { name: 'Assurance et sinistres', d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4' },
-  { name: 'Conformité', d: 'M8 4h8v3H8z M6 6h12v15H6z M9 12l2 2 4-4 M9 17h6' },
-  { name: 'Logistique', d: 'M3 7h11v10H3z M14 10h4l3 3v4h-7 M7 19a1.5 1.5 0 1 0 0-.1 M17 19a1.5 1.5 0 1 0 0-.1' },
-  { name: 'Paie', d: 'M3 7h18v11H3z M3 11h18 M7 15h3' },
-  { name: 'Contrôle de gestion', d: 'M12 3a9 9 0 1 0 9 9h-9z M14 3.2A8 8 0 0 1 20.8 10H14z' },
-  { name: 'Qualité', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z' },
+  { name: 'Comptabilité', ex: ['Saisir les factures fournisseurs et choisir le bon compte', 'Rapprocher les relevés bancaires', 'Relancer les justificatifs manquants'], d: 'M6 3h12v18H6z M9 7h6 M9 11h1 M12 11h0 M15 11h0 M9 14h1 M12 14h0 M15 14h0 M9 17h1 M12 17h0 M15 17h0' },
+  { name: 'Juridique', ex: ['Relire les contrats fournisseurs et repérer les clauses à risque', 'Suivre les échéances et les préavis de résiliation', 'Résumer les accords de confidentialité reçus'], d: 'M12 4v16 M8 20h8 M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z' },
+  { name: 'Finance', ex: ['Contrôler les notes de frais et leurs justificatifs', 'Rapprocher commandes, livraisons et factures', 'Préparer les relances d\'impayés'], d: 'M4 20h16 M7 16v-4 M12 16V8 M17 16v-7 M6 9l5-4 4 3 4-4' },
+  { name: 'Ressources humaines', ex: ['Vérifier les pièces des dossiers salariés', 'Répondre aux questions courantes (congés, mutuelle)', 'Suivre les échéances : périodes d\'essai, visites médicales'], d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3 3-5 6-5s6 2 6 5 M16 11a2.5 2.5 0 1 0 0-5 M17 15c2 .5 4 2 4 5' },
+  { name: 'Immobilier', ex: ['Résumer les baux : loyer, indexation, échéances', 'Calculer les révisions de loyer', 'Suivre les états des lieux et les travaux'], d: 'M4 21V9l8-5 8 5v12 M9 21v-6h6v6 M4 21h16' },
+  { name: 'Service client', ex: ['Trier et qualifier les e-mails entrants', 'Préparer les réponses aux demandes fréquentes', 'Suivre les réclamations et leurs délais'], d: 'M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z M19 18c0 2-2 3-5 3' },
+  { name: 'Achats', ex: ['Comparer les devis fournisseurs', 'Contrôler les bons de commande avant validation', 'Vérifier les prix facturés face aux tarifs négociés'], d: 'M3 4h3l2 11h11l2-8H7 M10 20a1 1 0 1 0 0-.1 M18 20a1 1 0 1 0 0-.1' },
+  { name: 'Administration des ventes', ex: ['Saisir les commandes reçues par e-mail ou en PDF', 'Vérifier prix et conditions avant facturation', 'Suivre les retours et les avoirs'], d: 'M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8' },
+  { name: 'Assurance et sinistres', ex: ['Lire les déclarations de sinistre et leurs pièces', 'Vérifier les garanties du contrat', 'Préparer le dossier pour l\'expert'], d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4' },
+  { name: 'Conformité', ex: ['Contrôler les dossiers fournisseurs (Kbis, attestations Urssaf)', 'Vérifier les pièces d\'identité des nouveaux clients', 'Suivre les attestations à renouveler'], d: 'M8 4h8v3H8z M6 6h12v15H6z M9 12l2 2 4-4 M9 17h6' },
+  { name: 'Logistique', ex: ['Contrôler les bons de livraison et les écarts', 'Saisir les documents de transport', 'Suivre les litiges avec les transporteurs'], d: 'M3 7h11v10H3z M14 10h4l3 3v4h-7 M7 19a1.5 1.5 0 1 0 0-.1 M17 19a1.5 1.5 0 1 0 0-.1' },
+  { name: 'Paie', ex: ['Collecter et contrôler les variables de paie', 'Vérifier les arrêts et absences du mois', 'Répondre aux questions sur les bulletins'], d: 'M3 7h18v11H3z M3 11h18 M7 15h3' },
+  { name: 'Contrôle de gestion', ex: ['Rassembler et mettre en forme les reportings des sites', 'Expliquer les écarts au budget à partir des pièces', 'Préparer les commentaires de clôture'], d: 'M12 3a9 9 0 1 0 9 9h-9z M14 3.2A8 8 0 0 1 20.8 10H14z' },
+  { name: 'Qualité', ex: ['Analyser les fiches de non-conformité', 'Suivre les actions correctives', 'Vérifier les certificats des fournisseurs'], d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z' },
 ];
 ---
 <div class="tm">
   <p class="tm-label">Pour les équipes métier</p>
   <ul class="tm-list">
     {teams.map((t) => (
-      <li class="tm-pill">
+      <li class="tm-pill v2-badge" tabindex="0">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} /></svg>
         {t.name}
+        <span class="v2-tip tm-tip" role="tooltip">
+          <b>Exemples de tâches</b>
+          <ul>{t.ex.map((e) => <li>{e}</li>)}</ul>
+        </span>
       </li>
     ))}
   </ul>
@@ -42,4 +47,11 @@ const teams = [
   .tm-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; font-weight: 600; font-size: 14.5px; white-space: nowrap; }
   .tm-pill svg { width: 20px; height: 20px; padding: 5px; box-sizing: content-box; border-radius: 9px; background: rgba(180, 86, 47, .1); }
   .tm-pill path { fill: none; stroke: #b4562f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  /* Encart d'exemples au survol : même style que les infobulles des badges (v2.css) */
+  .tm-pill { cursor: default; border-radius: 999px; transition: background .2s; }
+  .tm-pill:hover, .tm-pill:focus { background: rgba(180, 86, 47, .08); }
+  .tm-tip { width: min(290px, 84vw); font-weight: 400; }
+  .tm-tip b { display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6a07f; margin-bottom: 6px; }
+  .tm-tip ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
+  .tm-tip li { white-space: normal; }
 </style>
