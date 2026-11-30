@@ -450,8 +450,10 @@ html, body { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) { .v2-mail-ic { transition: none; } .v2-mail:hover .v2-mail-ic svg { animation: none; } }
 
-/* Icône visio des boutons de rendez-vous : au survol, un point rouge « en direct » clignote au centre de la caméra */
-.v2-cta-cam .v2-cta-rec { fill: #ff5a4e; stroke: none; opacity: 0; }
+/* Icône visio des boutons de rendez-vous : au survol, un petit point « en direct » clignote juste à droite
+   de la caméra. Il prend la couleur du texte : blanc sur les boutons verts, noir sur les boutons gris. */
+.v2-cta-cam { overflow: visible; }
+.v2-cta-cam .v2-cta-rec { fill: currentColor; stroke: none; opacity: 0; }
 .v2-cta:hover .v2-cta-rec, .v2-cta:focus-visible .v2-cta-rec { animation: v2-rec 1.1s ease-in-out .3s infinite; }
 @keyframes v2-rec { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .v2-cta:hover .v2-cta-rec { animation: none; opacity: 1; } }
