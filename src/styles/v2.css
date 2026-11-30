@@ -149,3 +149,17 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 
 /* Illustration en tête des tuiles de sécurité */
 .v2-card-art { background: var(--v2-gray); border-radius: 16px; padding: 14px 10px; margin-bottom: 18px; }
+
+/* Tuiles de sécurité au format « Short » : verticales (9:16), illustration en grand
+   en haut, texte en bas. Sur mobile, elles défilent côte à côte comme des vidéos courtes. */
+#securite .v2-grid4 { align-items: stretch; }
+#securite .v2-card { aspect-ratio: 9 / 16; display: flex; flex-direction: column; padding: 14px; border-radius: 26px; overflow: hidden; }
+#securite .v2-card-art { flex: 0 0 62%; display: grid; place-items: center; margin-bottom: 18px; border-radius: 18px; background: radial-gradient(120% 80% at 50% 30%, #fff 0%, var(--v2-gray) 70%); }
+#securite .v2-card-art .sec-art { width: 92%; transform: scale(1.25); }
+#securite .v2-card h3, #securite .v2-card p { padding: 0 8px; }
+#securite .v2-card p { margin-bottom: 8px; }
+@media (max-width: 960px) {
+  #securite .v2-grid4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 8px; scrollbar-width: none; }
+  #securite .v2-grid4::-webkit-scrollbar { display: none; }
+  #securite .v2-card { flex: 0 0 min(260px, 72vw); scroll-snap-align: start; }
+}
