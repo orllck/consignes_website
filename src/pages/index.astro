@@ -230,6 +230,17 @@ const frictions = [
         <div class="v2-founder-who">
           <img src="/photo-loick-portrait.jpg" alt="Loïck, Product Engineer de Skopo" width="56" height="56" loading="lazy" />
           <div><strong>Loïck</strong><span>Product Engineer de Skopo</span></div>
+          <!-- Liens de contact : LinkedIn, et e-mail dès que CONTACT_EMAIL est renseigné en haut du fichier -->
+          <div class="v2-social">
+            <a href="https://www.linkedin.com/in/loickorville/" target="_blank" rel="noopener" aria-label="Loïck sur LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" /><path d="M8 10.5v6 M8 7.6v.1 M11.5 16.5v-6 M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5" /></svg>
+            </a>
+            {CONTACT_EMAIL && (
+              <a href={`mailto:${CONTACT_EMAIL}`} aria-label="Écrire à Loïck">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg>
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </section>

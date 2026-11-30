@@ -224,3 +224,10 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-badge-europe:hover svg, .v2-badge-europe:focus svg { opacity: 0; }
 .v2-badge-access:hover, .v2-badge-access:focus { background: #b4562f; color: #fff; }
 .v2-badge:hover svg path, .v2-badge:focus svg path { stroke: #fff; }
+
+/* Liens de contact à côté du nom de Loïck */
+.v2-social { display: flex; gap: 8px; margin-left: 8px; }
+.v2-social a { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--v2-gray); transition: background .2s; }
+.v2-social a:hover { background: rgba(180, 86, 47, .12); }
+.v2-social svg { width: 22px; height: 22px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v2-social a:hover svg { stroke: #b4562f; }
