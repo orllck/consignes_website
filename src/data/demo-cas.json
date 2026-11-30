@@ -414,18 +414,18 @@
           "Bailleur : SCI Mercière ; preneur : Atelier Delmas"
         ],
         "meta": [
-          "Prise d'effet 01/04/2025",
-          "Durée 9 ans"
+          "Signé le 15/03/2025",
+          "Prise d'effet 01/04/2025"
         ],
         "lignes": [
           {
-            "texte": "Loyer annuel : 36 000 € HT, payable par trimestre d'avance."
+            "texte": "Durée : 9 ans, jusqu'au 31/03/2034."
           },
           {
-            "texte": "Indexation annuelle sur l'indice des loyers commerciaux (ILC)."
+            "texte": "Loyer annuel : 36 000 € HT, révisé chaque 1er avril selon l'indice des loyers commerciaux (ILC)."
           },
           {
-            "texte": "Faculté de résiliation du preneur à l'expiration de chaque période triennale, avec un préavis de 6 mois."
+            "texte": "Le preneur peut résilier à la fin de chaque période de trois ans (31/03/2028, 31/03/2031), avec un préavis de 6 mois."
           },
           {
             "texte": "Dépôt de garantie : 9 000 €, soit 3 mois de loyer."
@@ -474,7 +474,7 @@
       "correction": {
         "champ_signale": "echeance",
         "agent_fait": "L'agent a tout relevé seul, indexation comprise.",
-        "expertise": "Chez vous, l'échéance à suivre est la fin de la période de trois ans en cours : c'est la date pour décider de rester ou de partir.",
+        "expertise": "Parmi toutes ces dates, celle que vous suivez est la prochaine sortie possible : la fin de la période de trois ans en cours, pour décider à temps de rester ou de partir.",
         "bouton": "Corriger l'échéance",
         "champs": {
           "echeance": "31/03/2028, fin de la période de 3 ans (préavis avant le 30/09/2027)"
