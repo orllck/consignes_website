@@ -187,7 +187,7 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
                   {/* Le texte complet réserve la place, le texte en cours d'écriture s'affiche par-dessus */}
                   <p className="mq-typewrap"><span className="mq-typeghost" aria-hidden="true">{expertise}</span><span className="mq-typed">{expertiseText ? expertiseText : <span className="mq-dots">En attente de la relecture de vos équipes<i>.</i><i>.</i><i>.</i></span>}</span></p>
                 </div>
-                <button className="mq-btn" onClick={() => go('correction')}>{data.correction.bouton}</button>
+                {/* Plus de bouton « Corriger … » : la correction se joue toute seule sous les yeux du visiteur */}
               </>
             )}
 
