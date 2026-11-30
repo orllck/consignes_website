@@ -276,3 +276,8 @@ html, body { overflow-x: clip; }
 .v2-badges .v2-badge-europe .v2-badge-alt-stars { background: #003399; border-radius: 50%; }
 .v2-badges .v2-badge-europe .v2-badge-alt-stars circle { fill: #ffcc00; stroke: none; }
 .v2-badges .v2-badge-access .v2-badge-alt path, .v2-badges .v2-badge-access .v2-badge-alt circle { stroke: #b4562f; }
+
+/* Juron censuré façon BD sous la phrase du problème, avec un léger tremblement */
+.v2-statement .v2-grawlix { display: inline-block; margin-top: 14px; color: #b4562f; font-size: 1.15em; letter-spacing: .04em; transform: rotate(-3deg); animation: v2-grumble 2.8s ease-in-out infinite; }
+@keyframes v2-grumble { 0%, 86%, 100% { transform: rotate(-3deg); } 90% { transform: rotate(2deg) translateX(2px); } 94% { transform: rotate(-5deg) translateX(-2px); } }
+@media (prefers-reduced-motion: reduce) { .v2-statement .v2-grawlix { animation: none; } }
