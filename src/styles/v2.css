@@ -261,3 +261,6 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-cta-face { height: 48px; box-shadow: none; }
 .v2-cta:hover, .v2-cta:focus-visible { padding-left: 0; }
 .v2-cta:hover .v2-cta-face, .v2-cta:focus-visible .v2-cta-face { width: 48px; margin-right: 12px; }
+
+/* Photo du bouton : visage zoomé (la photo est recadrée sur le visage, en plus grand) */
+.v2-cta-face { display: block; border-radius: 50%; background: url(/photo-loick-portrait.jpg) 50% 30% / 175% no-repeat; }
