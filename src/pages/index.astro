@@ -169,8 +169,12 @@ const frictions = [
     <!-- 1. Promesse, centrée, avec des tuiles d'icônes dans le titre -->
     <section class="v2-hero">
       <div class="v2-wrap v2-hero-wrap">
-        {/* Bulle en travers, hors de l'axe du titre : ce que lâche l'équipe quand l'IA n'écoute pas */}
-        <span class="v2-shout" aria-hidden="true">« Suis les consignes, <b>#@$%&amp;!</b> »</span>
+        {/* Annotation griffonnée en rouge, en marge du titre, comme une correction de relecteur :
+            ce que lâche l'équipe quand l'IA n'écoute pas. Une flèche pointe vers « vos consignes ». */}
+        <span class="v2-scribble" aria-hidden="true">
+          <span class="v2-scribble-text">« suis les consignes, <b>#@$%&amp;!</b> »</span>
+          <svg viewBox="0 0 56 66"><path pathLength="1" d="M6 4 C 4 26, 22 48, 50 60 M 50 60 l -11 1 M 50 60 l -4 -10" /></svg>
+        </span>
         <!-- Les trois tuiles, alignées au-dessus du titre : corriger, Skopo, valider.
              Animation légère sur les icônes elles-mêmes, à tour de rôle : le crayon écrit,
              le rond Skopo pulse, la coche se dessine. -->
