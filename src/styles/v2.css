@@ -389,9 +389,18 @@ html, body { overflow-x: clip; }
 @keyframes m-tassel { 0%, 100% { transform: rotate(18deg); } 50% { transform: rotate(-18deg); } }
 @media (prefers-reduced-motion: reduce) { .v2-method-icon, .v2-method-icon svg, .v2-method-icon svg * { animation: none !important; } }
 
-/* Bouton « Prendre rendez-vous » du haut de page : il gigote toutes les 4 s pour attirer l'oeil,
-   et s'arrête dès qu'on le survole (l'animation du survol prend le relais) */
-.v2-hero .v2-cta { animation: v2-nudge 4s ease-in-out infinite 1.5s; }
+/* Bouton « Prendre rendez-vous » du haut de page : toutes les 4,5 s, il s'entrouvre sur le côté
+   gauche et laisse apparaître un bout de la photo, puis se referme. Un petit mystère qui donne envie
+   de survoler le bouton pour tout voir (le survol l'ouvre en entier et arrête cette animation). */
+.v2-hero .v2-cta-face { animation: v2-peek 4.5s cubic-bezier(.4, 0, .2, 1) infinite 1.2s; }
+.v2-hero .v2-cta:hover .v2-cta-face, .v2-hero .v2-cta:focus-visible .v2-cta-face { animation: none; }
+/* La photo, à pleine hauteur et sans bord, dépasse du côté gauche : l'arrondi du bouton la coupe,
+   comme si elle était cachée derrière. Le bouton perd sa marge gauche au même moment. */
+@keyframes v2-peek {
+  0%, 62%, 100% { width: 0; opacity: 0; margin-right: 0; border-radius: 50%; border-color: #b4562f; }
+  72%, 86% { width: 26px; opacity: 1; margin-right: 12px; border-radius: 0; border-color: transparent; }
+}
+.v2-hero .v2-cta { animation: v2-peek-pad 4.5s cubic-bezier(.4, 0, .2, 1) infinite 1.2s; }
 .v2-hero .v2-cta:hover, .v2-hero .v2-cta:focus-visible { animation: none; }
-@keyframes v2-nudge { 0%, 76%, 100% { transform: rotate(0) scale(1); } 80% { transform: rotate(-4deg) scale(1.04); } 84% { transform: rotate(4deg) scale(1.04); } 88% { transform: rotate(-3deg) scale(1.03); } 92% { transform: rotate(2deg); } 96% { transform: rotate(0); } }
-@media (prefers-reduced-motion: reduce) { .v2-hero .v2-cta { animation: none; } }
+@keyframes v2-peek-pad { 0%, 62%, 100% { padding-left: 22px; } 72%, 86% { padding-left: 0; } }
+@media (prefers-reduced-motion: reduce) { .v2-hero .v2-cta-face, .v2-hero .v2-cta { animation: none; } }
