@@ -6,19 +6,22 @@
 // 3. la valeur de l'agent s'efface, la bonne valeur s'écrit ;
 // 4. la ligne clignote en vert et prend sa coche.
 // Chaque fiche démarre avec un décalage au hasard : les agents travaillent
-// en parallèle, chacun à son rythme. Sans animation (moins de mouvement
-// demandé), la fiche s'affiche directement corrigée.
+// en parallèle, chacun à son rythme. À chaque tour, la fiche passe à l'exemple
+// suivant (autre document, autre ligne à corriger). Sans animation (moins de
+// mouvement demandé), le premier exemple s'affiche directement corrigé.
+type Row = { label: string; value: string; wrong?: string; fixed?: boolean };
 interface Props {
-  title: string; // nom du document, ex. « Facture Kessler »
-  rows: { label: string; value: string; wrong?: string; fixed?: boolean }[];
+  // Exemples qui tournent : nom du document et trois lignes.
   // value = bonne valeur ; wrong = valeur proposée par l'agent avant correction
+  examples: { doc: string; rows: Row[] }[];
 }
-const { title, rows } = Astro.props;
+const { examples } = Astro.props;
+const { doc: title, rows } = examples[0];
 ---
-<div class="mini">
-  <div class="mini-head"><span class="mini-dot"></span>{title}</div>
+<div class="mini" data-examples={JSON.stringify(examples)}>
+  <div class="mini-head"><span class="mini-dot"></span><span class="mini-title">{title}</span></div>
   {rows.map((r) => (
-    <div class={r.fixed ? 'mini-row is-fixed' : 'mini-row'} data-right={r.value} data-wrong={r.wrong}>
+    <div class={r.fixed ? 'mini-row is-fixed' : 'mini-row'}>
       <span class="mini-label">{r.label}</span>
       <span class="mini-value">{r.value}</span>
       {/* Crayon rouge pendant la correction, coche verte une fois la ligne juste */}
@@ -36,33 +39,50 @@ const { title, rows } = Astro.props;
   const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
   const rand = (min: number, max: number) => min + Math.random() * (max - min);
 
+  type Row = { label: string; value: string; wrong?: string };
+  type Example = { doc: string; rows: Row[] };
+
   async function play(mini: HTMLElement) {
+    const examples: Example[] = JSON.parse(mini.dataset.examples ?? '[]');
+    const title = mini.querySelector<HTMLElement>('.mini-title')!;
     const rows = [...mini.querySelectorAll<HTMLElement>('.mini-row')];
-    const fix = mini.querySelector<HTMLElement>('.mini-row.is-fixed');
-    const val = fix?.querySelector<HTMLElement>('.mini-value');
-    if (!fix || !val) return;
-    const right = fix.dataset.right ?? '';
-    const wrong = fix.dataset.wrong ?? right;
+    let n = 0; // exemple en cours
+    let first = true;
     for (;;) {
-      // Départ : fiche remplie par l'agent, rien de vérifié
-      rows.forEach((r) => r.classList.remove('is-ok', 'is-wrong', 'is-done', 'is-typing'));
-      val.textContent = wrong;
-      await wait(rand(400, 3500)); // décalage au hasard : chaque agent a son rythme
+      const ex = examples[n % examples.length];
+      n++;
+      // Départ : la fiche affiche le document suivant, remplie par l'agent, rien de vérifié
+      title.textContent = ex.doc;
+      let fix: HTMLElement | null = null;
+      let right = '';
+      rows.forEach((r, i) => {
+        const line = ex.rows[i];
+        r.classList.remove('is-ok', 'is-wrong', 'is-done', 'is-typing', 'is-fixed');
+        r.querySelector('.mini-label')!.textContent = line.label;
+        r.querySelector('.mini-value')!.textContent = line.wrong ?? line.value;
+        if (line.wrong) { fix = r; right = line.value; r.classList.add('is-fixed'); }
+      });
+      // décalage au hasard : chaque agent a son rythme (plus long au premier tour)
+      await wait(first ? rand(300, 3500) : rand(600, 1800));
+      first = false;
+      if (!fix) continue;
+      const row: HTMLElement = fix;
+      const val = row.querySelector<HTMLElement>('.mini-value')!;
       // 1. Vérification ligne par ligne
       for (const r of rows) {
         await wait(320);
-        r.classList.add(r === fix ? 'is-wrong' : 'is-ok');
+        r.classList.add(r === row ? 'is-wrong' : 'is-ok');
       }
       await wait(900);
       // 2. Correction : on efface, puis on écrit la bonne valeur
-      fix.classList.add('is-typing');
+      row.classList.add('is-typing');
       while (val.textContent!.length) { val.textContent = val.textContent!.slice(0, -1); await wait(35); }
       await wait(200);
       for (let i = 1; i <= right.length; i++) { val.textContent = right.slice(0, i); await wait(55); }
-      fix.classList.remove('is-typing', 'is-wrong');
-      // 3. Ligne juste : flash vert et coche
-      fix.classList.add('is-done');
-      await wait(rand(2500, 4000));
+      row.classList.remove('is-typing', 'is-wrong');
+      // 3. Ligne juste : flash vert et coche, puis on laisse lire
+      row.classList.add('is-done');
+      await wait(rand(2200, 3500));
     }
   }
 
