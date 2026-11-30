@@ -425,16 +425,3 @@ html, body { overflow-x: clip; }
 /* Points de fin de phrase du titre : même couleur que le point du logo « consignes. » */
 .v2-dot { color: #b4562f; }
 
-/* Annotation « suis les consignes, #@$%&! » : petite note rouge griffonnée dans la marge gauche du titre,
-   légèrement penchée, avec une flèche tracée à la main vers « vos consignes ». Elle s'écrit une fois
-   (le texte apparaît, puis la flèche se dessine), dans le même esprit que le soulignement rouge.
-   Réservée aux écrans larges : sur mobile, il n'y a pas de marge où la poser. */
-.v2-hero-wrap { position: relative; }
-.v2-scribble { position: absolute; left: calc(50% - 545px); top: 34px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; color: #b8322a; transform: rotate(-7deg); pointer-events: none; }
-.v2-scribble-text { font-size: 17px; font-style: italic; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; text-align: left; opacity: 0; animation: v2-scribble-in .5s ease-out 1.6s forwards; }
-.v2-scribble-text b { font-style: normal; font-weight: 650; letter-spacing: .02em; }
-.v2-scribble svg { width: 56px; height: 66px; margin: 4px 0 0 64px; overflow: visible; }
-.v2-scribble path { fill: none; stroke: #b8322a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: v2-underline .7s ease-out 2.1s forwards; }
-@keyframes v2-scribble-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-@media (max-width: 1180px) { .v2-scribble { display: none; } }
-@media (prefers-reduced-motion: reduce) { .v2-scribble-text { animation: none; opacity: 1; } .v2-scribble path { animation: none; stroke-dashoffset: 0; } }
