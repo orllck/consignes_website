@@ -247,3 +247,10 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-cta:hover .v2-cta-a, .v2-cta:focus-visible .v2-cta-a { opacity: 0; transform: translateY(-6px); }
 .v2-cta:hover .v2-cta-b, .v2-cta:focus-visible .v2-cta-b { opacity: 1; transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) { .v2-cta, .v2-cta * { transition: none; } }
+
+/* Nom de Loïck, puis ses liens de contact en dessous */
+.v2-founder-who { align-items: flex-start; }
+.v2-founder-id { display: grid; }
+.v2-founder-id .v2-social { margin: 10px 0 0; display: flex; }
+.v2-social a { width: 36px; height: 36px; border-radius: 10px; }
+.v2-social svg { width: 20px; height: 20px; }
