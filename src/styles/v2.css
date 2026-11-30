@@ -141,3 +141,8 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
   .v2-marquee { overflow-x: auto; mask-image: none; }
   .v2-marquee-track { animation: none; }
 }
+
+/* Rangée de tuiles au-dessus du titre (la taille des tuiles suit font-size) */
+.v2-tiles { display: flex; justify-content: center; gap: 14px; font-size: 64px; line-height: 1; margin-bottom: 28px; }
+.v2-tiles .tile { margin: 0; vertical-align: top; }
+@media (max-width: 640px) { .v2-tiles { font-size: 48px; gap: 10px; } }
