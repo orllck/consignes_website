@@ -14,7 +14,10 @@ const { title, rows } = Astro.props;
     <div class={r.fixed ? 'mini-row is-fixed' : 'mini-row'}>
       <span class="mini-label">{r.label}</span>
       <span class="mini-value">{r.value}</span>
-      <span class="mini-mark">{r.fixed ? 'corrigé' : '✓'}</span>
+      {/* Icônes du titre : crayon pour la ligne corrigée par l'équipe, coche pour les lignes validées */}
+      {r.fixed
+        ? <svg class="mini-icon mini-pen" viewBox="0 0 24 24" aria-label="corrigé"><path d="M5 19l1-4L16 5l3 3L9 18z" /></svg>
+        : <svg class="mini-icon mini-check" viewBox="0 0 24 24" aria-label="validé"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
     </div>
   ))}
 </div>
@@ -26,7 +29,8 @@ const { title, rows } = Astro.props;
   .mini-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; }
   .mini-label { color: #8a857c; }
   .mini-value { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mini-mark { color: #2f7d4f; font-size: 11px; }
+  .mini-icon { width: 15px; height: 15px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .mini-check { stroke: #2f7d4f; }
+  .mini-pen { stroke: #0d0c0b; }
   .mini-row.is-fixed { background: rgba(180, 86, 47, .08); box-shadow: inset 0 0 0 1px rgba(180, 86, 47, .35); }
-  .mini-row.is-fixed .mini-mark { color: #b4562f; font-weight: 600; }
 </style>
