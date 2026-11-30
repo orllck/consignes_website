@@ -283,3 +283,9 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .footer a:hover { color: var(--accent); }
 /* L'appli de démo garde son texte foncé, même sur fond sombre */
 .section-dark .mq-app { color: var(--ink); }
+
+/* Démo : ce que l'agent a fait seul (vert), puis l'expertise métier mise en avant (terracotta) */
+.mq-agent-done { color: var(--good); font-weight: 500; }
+.mq-expertise { background: #fff; border: 1px solid rgba(180, 86, 47, .35); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
+.mq-expertise-label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.mq-expertise p { margin: 0; font-weight: 600; color: var(--ink); }

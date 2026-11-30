@@ -22,7 +22,8 @@ type DemoData = {
   sortie_agent: Record<string, string>;
   correction: {
     champ_signale: string; // le champ que l'équipe corrige
-    constat: string; // phrase affichée à la lecture
+    agent_fait: string; // ce que l'agent a fait seul (affiché en vert)
+    expertise: string; // ce qu'apporte l'expertise métier de l'équipe (mis en avant)
     bouton: string; // texte du bouton de correction
     champs: Record<string, string>;
     regle_premiere: string;
@@ -133,7 +134,13 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
           <div className="mq-panel">
             {step === 'lecture' && (
               <>
-                <p>{data.correction.constat}</p>
+                {/* Deux temps bien distincts : ce que l'agent sait déjà faire,
+                    puis ce que seule l'expertise de l'équipe peut apporter */}
+                <p className="mq-agent-done">✓ {data.correction.agent_fait}</p>
+                <div className="mq-expertise">
+                  <span className="mq-expertise-label">Votre expertise métier</span>
+                  <p>{data.correction.expertise}</p>
+                </div>
                 <button className="mq-btn" onClick={() => go('correction')}>{data.correction.bouton}</button>
               </>
             )}
