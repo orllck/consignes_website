@@ -108,6 +108,32 @@ const method = [
     parts: [{ cls: 'm-tassel', d: 'M21 9v5' }] },
 ];
 
+// Données structurées pour Google (schema.org) :
+// - le service : qui le propose, quoi, où ;
+// - la FAQ : Google peut afficher les questions et réponses directement dans ses résultats.
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'Consignes',
+    url: 'https://skopo.fr/',
+    image: 'https://skopo.fr/og-image.png',
+    description: "Des agents IA dédiés aux tâches métier des entreprises : l'agent prépare le travail, les équipes valident, chaque correction est retenue. Audit du métier, mise en place, connexion aux outils et formation inclus.",
+    areaServed: 'FR',
+    knowsLanguage: 'fr',
+    founder: { '@type': 'Person', name: 'Loïck Orville', jobTitle: 'Product Engineer', sameAs: ['https://www.linkedin.com/in/loickorville/'] },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.r },
+    })),
+  },
+];
+
 const frictions = [
   { q: "Je l'ai corrigée, et la fois suivante elle s'est trompée ailleurs.", p: "Une consigne ajoutée pour un document en dérègle un autre, et personne ne le voit avant l'erreur." },
   { q: 'Il faut tout relire, donc on ne gagne rien.', p: "Sans preuve que l'outil reste fiable, on revérifie chaque ligne et l'outil finit au placard." },
@@ -116,8 +142,9 @@ const frictions = [
 ];
 ---
 <Base
-  title="Consignes | Vos équipes corrigent, l'agent apprend"
-  description="Une IA qui apprend de l'expertise de vos équipes : elles la corrigent dans une interface simple, chaque correction est vérifiée, et on s'occupe de toute la technique."
+  title="Consignes | Agents IA qui suivent vos consignes métier"
+  description="Des agents IA dédiés à vos tâches métier : l'agent prépare le travail, vos équipes valident, chaque correction est retenue. Audit et formation inclus."
+  jsonLd={jsonLd}
 >
   <header class="v2-nav">
     <div class="v2-wrap v2-nav-inner">
