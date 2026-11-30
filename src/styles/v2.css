@@ -421,3 +421,6 @@ html, body { overflow-x: clip; }
   #demo { display: none; }
   .v2-visual { display: none; }
 }
+
+/* Points de fin de phrase du titre : même couleur que le point du logo « consignes. » */
+.v2-dot { color: #b4562f; }
