@@ -242,7 +242,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-cta-labels { display: grid; }
 .v2-cta-a, .v2-cta-b { grid-area: 1 / 1; transition: opacity .25s, transform .25s; white-space: nowrap; }
 .v2-cta-b { opacity: 0; transform: translateY(6px); }
-.v2-cta:hover, .v2-cta:focus-visible { background: #b4562f; padding-left: 8px; }
+.v2-cta:hover, .v2-cta:focus-visible { background: #2f7d4f; /* vert de la coche du haut de page */ padding-left: 8px; }
 .v2-cta:hover .v2-cta-face, .v2-cta:focus-visible .v2-cta-face { width: 28px; opacity: 1; margin-right: 10px; }
 .v2-cta:hover .v2-cta-cam, .v2-cta:focus-visible .v2-cta-cam { width: 20px; opacity: 1; margin-left: 10px; }
 .v2-cta:hover .v2-cta-a, .v2-cta:focus-visible .v2-cta-a { opacity: 0; transform: translateY(-6px); }
@@ -264,7 +264,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-cta:hover .v2-cta-face, .v2-cta:focus-visible .v2-cta-face { width: 48px; margin-right: 12px; }
 
 /* Bordure blanche autour de la photo du bouton */
-.v2-cta-face { box-sizing: border-box; border: 3px solid #b4562f; } /* même couleur que le fond du bouton au survol */
+.v2-cta-face { box-sizing: border-box; border: 3px solid #2f7d4f; } /* même couleur que le fond du bouton au survol */
 
 /* Largeur du bouton ajustée au texte visible : le texte caché ne prend pas de place
    (il est posé par-dessus), puis les rôles s'inversent au survol. */
