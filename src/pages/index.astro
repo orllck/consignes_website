@@ -93,15 +93,9 @@ const frictions = [
     <section class="v2-hero">
       <div class="v2-wrap">
         <!-- Les trois tuiles, alignées au-dessus du titre : corriger, Skopo, valider.
-             Animation légère en boucle : chaque tuile s'allume à son tour, reliée à la
-             suivante par un trait qui se remplit (correction, puis l'agent, puis validé). -->
-        <div class="v2-tiles">
-          <span class="v2-step v2-step-1"><Tile kind="pen" /></span>
-          <span class="v2-link v2-link-1" aria-hidden="true"></span>
-          <span class="v2-step v2-step-2"><Tile kind="skopo" /></span>
-          <span class="v2-link v2-link-2" aria-hidden="true"></span>
-          <span class="v2-step v2-step-3"><Tile kind="check" /></span>
-        </div>
+             Animation légère sur les icônes elles-mêmes, à tour de rôle : le crayon écrit,
+             le rond Skopo pulse, la coche se dessine. -->
+        <div class="v2-tiles v2-tiles-anim"><Tile kind="pen" /><Tile kind="skopo" /><Tile kind="check" /></div>
         <h1>Votre expertise métier, <br />retenue pour de bon par l'agent IA.</h1>
         <p class="v2-sub">
           Un agent IA dédié à chaque tâche. <br />
@@ -116,12 +110,21 @@ const frictions = [
              ils doivent être vrais et prouvés avant toute mise en production (issue « Fiche sécurité »). -->
         <ul class="v2-badges" aria-label="Nos engagements">
           {[
-            'RGPD : contrat de sous-traitance',
-            'IA européenne (Mistral AI)',
-            'Serveurs en Europe',
-            'Tout reste visible et accessible',
+            { label: 'RGPD : contrat de sous-traitance', theme: 'rgpd',
+              tip: "Un contrat de sous-traitance (article 28 du RGPD) encadre vos données : à quoi elles servent, comment elles sont protégées, et leur effacement en fin de contrat." },
+            { label: 'IA européenne (Mistral AI)', theme: 'mistral',
+              tip: "Par défaut, l'agent utilise les modèles de Mistral AI, une entreprise française. Un autre fournisseur reste possible si vous le demandez." },
+            { label: 'Serveurs en Europe', theme: 'europe',
+              tip: "La plateforme et vos données sont hébergées dans l'Union européenne, sous le droit européen." },
+            { label: 'Tout reste visible et accessible', theme: 'access',
+              tip: "Consignes, exemples validés, historique des corrections : vous y avez accès à tout moment, et vous pouvez tout récupérer." },
           ].map((b) => (
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" /><path d="M9 12l2 2 4-4" /></svg>{b}</li>
+            <li class={`v2-badge v2-badge-${b.theme}`} tabindex="0">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+              {b.label}
+              {/* Encart d'explication, affiché au survol ou au focus (clavier, toucher) */}
+              <span class="v2-tip" role="tooltip">{b.tip}</span>
+            </li>
           ))}
         </ul>
       </div>
@@ -209,7 +212,7 @@ const frictions = [
         <h2 class="v2-center">Vos documents restent les vôtres.</h2>
         <div class="v2-grid4">
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17 M12 3.5c2.5 2.3 3.6 5.2 3.6 8.5s-1.1 6.2-3.6 8.5 M12 3.5c-2.5 2.3-3.6 5.2-3.6 8.5s1.1 6.2 3.6 8.5"/></svg></span></div><div class="v2-card-text"><h3>Une IA européenne</h3><p>Par défaut, l'IA utilisée est celle de Mistral AI, une entreprise française. Une autre est possible si vous le demandez.</p></div></div>
-          <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3 M15 3v3 M9 18v3 M15 18v3 M3 9h3 M3 15h3 M18 9h3 M18 15h3 M4 4l16 16"/></svg></span></div><div class="v2-card-text"><h3>Aucun entraînement</h3><p>Vos documents ne servent pas à entraîner l'IA.</p></div></div>
+          <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3 M15 3v3 M9 18v3 M15 18v3 M3 9h3 M3 15h3 M18 9h3 M18 15h3 M4 4l16 16"/></svg></span></div><div class="v2-card-text"><h3>Aucun entraînement</h3><p>Vos documents ne servent pas à entraîner l'IA. Ils sont utilisés uniquement pour traiter votre tâche, et ne sont jamais partagés avec d'autres clients.</p></div></div>
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><rect x="9.5" y="12" width="5" height="4" rx="1"/><path d="M10.5 12v-1.5a1.5 1.5 0 0 1 3 0V12"/></svg></span></div><div class="v2-card-text"><h3>Vos fichiers chez vous</h3><p>Nous lisons vos documents là où ils sont rangés. Nous ne conservons pas les fichiers d'origine.</p></div></div>
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9 M18 12v3 M21 12v2"/></svg></span></div><div class="v2-card-text"><h3>Tout vous appartient</h3><p>Les consignes et les exemples validés par vos équipes sont à vous, récupérables à tout moment.</p></div></div>
         </div>

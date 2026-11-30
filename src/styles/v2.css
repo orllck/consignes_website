@@ -191,16 +191,36 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 #securite .v2-card p { margin: 8px 0 0; }
 @media (max-width: 700px) { #securite .v2-grid4 { grid-template-columns: 1fr; } #securite .v2-card { flex: none; } }
 
-/* Animation du cycle correction -> agent -> validé, sur les tuiles du titre.
-   Un tour dure 3,6 s : la tuile 1 s'allume, le trait se remplit, la tuile 2, le trait, la tuile 3. */
-.v2-tiles { align-items: center; gap: 10px; }
-.v2-step { display: inline-flex; animation: v2-pop 3.6s ease-in-out infinite; }
-.v2-step-2 { animation-delay: 1.2s; }
-.v2-step-3 { animation-delay: 2.4s; }
-@keyframes v2-pop { 0%, 30%, 100% { transform: translateY(0) scale(1); } 12% { transform: translateY(-6px) scale(1.08); } }
-.v2-link { position: relative; width: 34px; height: 3px; border-radius: 2px; background: #ebe6e0; overflow: hidden; }
-.v2-link::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: #b4562f; transform: scaleX(0); transform-origin: left; animation: v2-fill 3.6s ease-in-out infinite; }
-.v2-link-2::after { animation-delay: 1.2s; }
-@keyframes v2-fill { 0%, 8% { transform: scaleX(0); opacity: 1; } 30% { transform: scaleX(1); opacity: 1; } 80% { transform: scaleX(1); opacity: 0; } 100% { transform: scaleX(0); opacity: 0; } }
-@media (max-width: 640px) { .v2-link { width: 22px; } }
-@media (prefers-reduced-motion: reduce) { .v2-step, .v2-link::after { animation: none; } .v2-link::after { transform: scaleX(1); } }
+/* Animation des icônes des tuiles du titre, à tour de rôle sur un cycle de 3,6 s :
+   le crayon écrit (petit va-et-vient), le rond Skopo pulse, la coche se dessine. */
+.v2-tiles-anim .tile-pen svg { transform-origin: 30% 80%; animation: v2-write 3.6s ease-in-out infinite; }
+@keyframes v2-write { 0%, 32%, 100% { transform: rotate(0) translate(0, 0); } 8% { transform: rotate(-10deg) translate(-1px, 1px); } 16% { transform: rotate(6deg) translate(1px, 0); } 24% { transform: rotate(-6deg) translate(0, 1px); } }
+.v2-tiles-anim .tile-dot { animation: v2-pulse 3.6s ease-in-out infinite 1.2s; }
+@keyframes v2-pulse { 0%, 32%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(180, 86, 47, .45); } 14% { transform: scale(1.25); box-shadow: 0 0 0 .12em rgba(180, 86, 47, 0); } }
+.v2-tiles-anim .tile-check path { stroke-dasharray: 24; animation: v2-draw 3.6s ease-in-out infinite 2.4s; }
+@keyframes v2-draw { 0% { stroke-dashoffset: 24; } 20%, 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .v2-tiles-anim * { animation: none !important; } }
+
+/* Badges : au survol (ou au focus), le badge prend la couleur de son thème
+   et un encart d'explication apparaît dessous. */
+.v2-badge { position: relative; cursor: default; transition: background .25s, color .25s; outline: none; }
+.v2-badge svg path { transition: stroke .25s; }
+.v2-tip {
+  position: absolute; top: calc(100% + 10px); left: 50%; z-index: 20;
+  width: min(300px, 80vw); transform: translate(-50%, 4px);
+  background: #0d0c0b; color: #fff; border-radius: 12px; padding: 12px 14px;
+  font-size: 13.5px; font-weight: 500; line-height: 1.45; text-align: left;
+  box-shadow: 0 16px 40px -12px rgba(0,0,0,.35);
+  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .2s;
+}
+.v2-tip::before { content: ''; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.v2-badge:hover .v2-tip, .v2-badge:focus .v2-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+/* Thèmes au survol */
+.v2-badge-rgpd:hover, .v2-badge-rgpd:focus { background: #1f3b73; color: #fff; }
+.v2-badge-mistral:hover, .v2-badge-mistral:focus { background: linear-gradient(90deg, #e10500, #fa500f, #ff8205, #ffaf00); color: #fff; }
+.v2-badge-europe:hover, .v2-badge-europe:focus { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23FFCC00'%3E%3Ccircle cx='35.0' cy='20.0' r='2.6'/%3E%3Ccircle cx='33.0' cy='27.5' r='2.6'/%3E%3Ccircle cx='27.5' cy='33.0' r='2.6'/%3E%3Ccircle cx='20.0' cy='35.0' r='2.6'/%3E%3Ccircle cx='12.5' cy='33.0' r='2.6'/%3E%3Ccircle cx='7.0' cy='27.5' r='2.6'/%3E%3Ccircle cx='5.0' cy='20.0' r='2.6'/%3E%3Ccircle cx='7.0' cy='12.5' r='2.6'/%3E%3Ccircle cx='12.5' cy='7.0' r='2.6'/%3E%3Ccircle cx='20.0' cy='5.0' r='2.6'/%3E%3Ccircle cx='27.5' cy='7.0' r='2.6'/%3E%3Ccircle cx='33.0' cy='12.5' r='2.6'/%3E%3C/g%3E%3C/svg%3E") left 8px center / 22px 22px no-repeat, #003399; color: #fff; }
+/* Drapeau européen : le cercle d'étoiles prend la place du bouclier */
+.v2-badge-europe:hover svg, .v2-badge-europe:focus svg { opacity: 0; }
+.v2-badge-access:hover, .v2-badge-access:focus { background: #b4562f; color: #fff; }
+.v2-badge:hover svg path, .v2-badge:focus svg path { stroke: #fff; }
