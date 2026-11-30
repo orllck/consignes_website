@@ -143,7 +143,8 @@
           "cas": "Expert Traduction, Lausanne",
           "statut": "ok"
         }
-      ]
+      ],
+      "icone": "M6 3h12v18H6z M9 7h6 M9 11h1 M12 11h0 M15 11h0 M9 14h1 M12 14h0 M15 14h0 M9 17h1 M12 17h0 M15 17h0"
     },
     {
       "id": "notes-de-frais",
@@ -273,7 +274,8 @@
           "cas": "Fournitures, papeterie",
           "statut": "ok"
         }
-      ]
+      ],
+      "icone": "M4 20h16 M7 16v-4 M12 16V8 M17 16v-7 M6 9l5-4 4 3 4-4"
     },
     {
       "id": "contrats",
@@ -397,7 +399,8 @@
           "cas": "Location de véhicules Autolib Pro",
           "statut": "ok"
         }
-      ]
+      ],
+      "icone": "M12 4v16 M8 20h8 M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z"
     },
     {
       "id": "baux",
@@ -514,7 +517,8 @@
           "cas": "Renouvellement, Grenoble",
           "statut": "ok"
         }
-      ]
+      ],
+      "icone": "M4 21V9l8-5 8 5v12 M9 21v-6h6v6 M4 21h16"
     },
     {
       "id": "messages-clients",
@@ -620,7 +624,8 @@
           "cas": "Borel : retour de colis",
           "statut": "ok"
         }
-      ]
+      ],
+      "icone": "M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z M19 18c0 2-2 3-5 3"
     }
   ]
 }

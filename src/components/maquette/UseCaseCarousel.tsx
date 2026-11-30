@@ -13,6 +13,7 @@ type UseCase = {
   onglet: string; // nom de l'onglet
   equipe: string; // équipe concernée, affichée sous l'onglet
   intro: string; // phrase qui présente le cas
+  icone: string; // tracé SVG de l'icône du métier (le même que dans la bande des métiers)
   [key: string]: any; // le reste est lu par DemoFlow
 };
 
@@ -35,8 +36,11 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
             className={i === index ? 'uc-tab is-active' : 'uc-tab'}
             onClick={() => setIndex(i)}
           >
-            <span className="uc-tab-name">{c.onglet}</span>
-            <span className="uc-tab-team">{c.equipe}</span>
+            <svg className="uc-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={c.icone} /></svg>
+            <span className="uc-tab-text">
+              <span className="uc-tab-name">{c.onglet}</span>
+              <span className="uc-tab-team">{c.equipe}</span>
+            </span>
           </button>
         ))}
       </div>
