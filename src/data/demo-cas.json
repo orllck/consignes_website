@@ -353,7 +353,7 @@
       "correction": {
         "champ_signale": "risque",
         "agent_fait": "L'agent a trouvé seul les bonnes clauses dans 30 pages.",
-        "expertise": "Votre grille interne classe en risque élevé tout plafond de responsabilité inférieur au prix annuel : ici, 10 000 € pour un contrat de 48 000 € par an.",
+        "expertise": "Votre grille interne classe en risque élevé tout plafond de responsabilité inférieur au prix annuel.",
         "bouton": "Corriger le risque",
         "champs": {
           "risque": "Élevé"
