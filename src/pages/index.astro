@@ -6,6 +6,7 @@
 // pas les remplacer », aucun tiret cadratin, vouvoiement.
 import Base from '../layouts/Base.astro';
 import UseCaseCarousel from '../components/maquette/UseCaseCarousel';
+import HeroVisual from '../components/HeroVisual.astro';
 import demo from '../data/demo-cas.json';
 
 // À RENSEIGNER par Loïck : lien de prise de rendez-vous (Calendly ou autre)
@@ -64,21 +65,26 @@ const rdvHref = RDV_URL || '#contact';
     <!-- 1. Promesse -->
     <section class="hero">
       <div class="container">
-        <div class="kicker">Une IA qui apprend de vos équipes</div>
-        <h1 style="margin-top:18px">Vos équipes corrigent, l'agent apprend.</h1>
-        <p class="lead">
-          Vos équipes le corrigent dans une interface simple, il apprend de chaque correction,
-          jusqu'à traiter vos documents comme votre meilleur collaborateur. On s'occupe de toute la technique.
-        </p>
-        <div class="cta-row">
-          <a class="btn" href="#demo">Voir la démonstration</a>
-          <a class="btn btn-ghost" href={rdvHref}>Prendre rendez-vous</a>
+        <div class="hero-grid">
+          <div>
+            <div class="badge"><span class="badge-dot"></span>Une IA qui apprend de vos équipes</div>
+            <h1 style="margin-top:20px">Vos équipes corrigent, <span class="accent-text">l'agent apprend.</span></h1>
+            <p class="lead">
+              Vos équipes le corrigent dans une interface simple, il apprend de chaque correction,
+              jusqu'à traiter vos documents comme votre meilleur collaborateur. On s'occupe de toute la technique.
+            </p>
+            <div class="cta-row">
+              <a class="btn btn-accent" href="#demo">Voir la démonstration</a>
+              <a class="btn btn-ghost" href={rdvHref}>Prendre rendez-vous</a>
+            </div>
+          </div>
+          <HeroVisual />
         </div>
         <ul class="pillars">
-          <li><strong>Il sait déjà lire vos documents</strong><span>Factures, contrats, bons de commande : il remplit seul l'essentiel.</span></li>
-          <li><strong>Vos équipes le corrigent</strong><span>Dans une interface simple, sans rien connaître à l'IA.</span></li>
-          <li><strong>Il apprend vos habitudes</strong><span>Chaque correction devient une consigne, vérifiée sur tout ce qui a déjà été validé.</span></li>
-          <li><strong>On gère tout le reste</strong><span>Installation, lien avec vos logiciels, suivi au quotidien.</span></li>
+          <li><span class="pillar-num">01</span><strong>Il sait déjà lire vos documents</strong><span>Factures, contrats, bons de commande : il remplit seul l'essentiel.</span></li>
+          <li><span class="pillar-num">02</span><strong>Vos équipes le corrigent</strong><span>Dans une interface simple, sans rien connaître à l'IA.</span></li>
+          <li><span class="pillar-num">03</span><strong>Il apprend vos habitudes</strong><span>Chaque correction devient une consigne, vérifiée sur tout ce qui a déjà été validé.</span></li>
+          <li><span class="pillar-num">04</span><strong>On gère tout le reste</strong><span>Installation, lien avec vos logiciels, suivi au quotidien.</span></li>
         </ul>
       </div>
     </section>

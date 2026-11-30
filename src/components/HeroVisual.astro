@@ -1,0 +1,106 @@
+---
+// Visuel animé de l'en-tête : des documents (à gauche) arrivent vers l'agent
+// (le noyau terracotta au centre), qui en sort une fiche remplie et vérifiée
+// (à droite). Tout est en SVG et en CSS : aucun script, rien à charger.
+// Les animations s'arrêtent si le visiteur a demandé moins de mouvement.
+
+// Documents qui arrivent : libellé et position verticale
+const docs = [
+  { label: 'Facture', y: 70 },
+  { label: 'Contrat', y: 150 },
+  { label: 'Bail', y: 230 },
+  { label: 'Note de frais', y: 310 },
+];
+---
+<div class="hv" aria-hidden="true">
+  <svg viewBox="0 0 440 380" role="presentation">
+    <defs>
+      <!-- Grille de points en fond -->
+      <pattern id="hv-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.1" fill="#0d0c0b" opacity=".12" />
+      </pattern>
+      <!-- Dégradé du noyau -->
+      <radialGradient id="hv-core" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="#f0a27c" />
+        <stop offset="55%" stop-color="#b4562f" />
+        <stop offset="100%" stop-color="#5e2913" />
+      </radialGradient>
+      <radialGradient id="hv-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#b4562f" stop-opacity=".35" />
+        <stop offset="100%" stop-color="#b4562f" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <rect width="440" height="380" fill="url(#hv-dots)" />
+    <circle cx="220" cy="190" r="150" fill="url(#hv-glow)" />
+
+    <!-- Anneaux qui tournent autour du noyau -->
+    <g class="hv-ring hv-ring-1"><circle cx="220" cy="190" r="74" fill="none" stroke="#b4562f" stroke-opacity=".45" stroke-dasharray="3 7" /></g>
+    <g class="hv-ring hv-ring-2"><circle cx="220" cy="190" r="104" fill="none" stroke="#b4562f" stroke-opacity=".25" stroke-dasharray="40 14 4 14" /></g>
+
+    <!-- Flux : chaque document envoie des points vers le noyau -->
+    {docs.map((d, i) => (
+      <g>
+        <path d={`M 104 ${d.y + 18} C 160 ${d.y + 18}, 160 190, 186 190`} fill="none" stroke="#0d0c0b" stroke-opacity=".12" />
+        <path class="hv-flow" style={`animation-delay:${i * 0.45}s`} d={`M 104 ${d.y + 18} C 160 ${d.y + 18}, 160 190, 186 190`} fill="none" stroke="#b4562f" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 120" />
+        <rect x="16" y={d.y} width="88" height="36" rx="8" fill="#fff" stroke="#0d0c0b" stroke-opacity=".1" />
+        <rect x="26" y={d.y + 11} width="8" height="14" rx="2" fill="#b4562f" opacity=".85" />
+        <text x="40" y={d.y + 22} font-size="11" font-family="Inter Tight, sans-serif" fill="#0d0c0b">{d.label}</text>
+      </g>
+    ))}
+
+    <!-- Noyau : l'agent -->
+    <circle class="hv-pulse" cx="220" cy="190" r="40" fill="none" stroke="#b4562f" stroke-width="2" />
+    <circle cx="220" cy="190" r="40" fill="url(#hv-core)" />
+    <!-- Étincelle « IA » au centre -->
+    <path class="hv-spark" d="M220 172 L224 186 L238 190 L224 194 L220 208 L216 194 L202 190 L216 186 Z" fill="#fff" />
+
+    <!-- Sortie : fiche remplie et vérifiée -->
+    <path d="M 260 190 L 296 190" stroke="#b4562f" stroke-width="2" stroke-dasharray="3 4" />
+    <g class="hv-card">
+      <rect x="296" y="112" width="132" height="156" rx="12" fill="#fff" stroke="#0d0c0b" stroke-opacity=".1" />
+      <text x="310" y="136" font-size="10" font-family="IBM Plex Mono, monospace" fill="#77736b" letter-spacing="1">FICHE REMPLIE</text>
+      {[0, 1, 2, 3].map((k) => (
+        <g class="hv-line" style={`animation-delay:${0.3 + k * 0.35}s`}>
+          <rect x="310" y={150 + k * 22} width={k === 2 ? 64 : 84} height="7" rx="3.5" fill="#0d0c0b" opacity=".14" />
+          <circle cx="410" cy={153.5 + k * 22} r="5" fill={k === 2 ? '#b4562f' : '#2f7d4f'} />
+        </g>
+      ))}
+      <rect x="310" y="240" width="104" height="16" rx="8" fill="#b4562f" opacity=".12" />
+      <text x="318" y="251" font-size="9" font-family="Inter Tight, sans-serif" fill="#8f4325">Consigne vérifiée</text>
+    </g>
+  </svg>
+</div>
+
+<style>
+  .hv { position: relative; width: 100%; max-width: 520px; margin-left: auto; }
+  .hv svg { width: 100%; height: auto; display: block; overflow: visible; }
+
+  /* Anneaux : rotation lente, sens opposés */
+  .hv-ring { transform-origin: 220px 190px; transform-box: view-box; }
+  .hv-ring-1 { animation: hv-spin 28s linear infinite; }
+  .hv-ring-2 { animation: hv-spin 44s linear infinite reverse; }
+  @keyframes hv-spin { to { transform: rotate(360deg); } }
+
+  /* Points qui voyagent le long des flux */
+  .hv-flow { animation: hv-flow 2.4s linear infinite; }
+  @keyframes hv-flow { from { stroke-dashoffset: 126; } to { stroke-dashoffset: 0; } }
+
+  /* Onde qui part du noyau */
+  .hv-pulse { transform-origin: 220px 190px; transform-box: view-box; animation: hv-pulse 2.4s ease-out infinite; }
+  @keyframes hv-pulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.1); opacity: 0; } }
+
+  /* Étincelle qui respire */
+  .hv-spark { transform-origin: 220px 190px; transform-box: view-box; animation: hv-breathe 3s ease-in-out infinite; }
+  @keyframes hv-breathe { 50% { transform: scale(.82) rotate(45deg); } }
+
+  /* Les lignes de la fiche apparaissent une à une, puis recommencent */
+  .hv-line { animation: hv-line 4.8s ease-in-out infinite; opacity: 0; }
+  @keyframes hv-line { 10%, 80% { opacity: 1; } 95% { opacity: 0; } }
+  .hv-card { filter: drop-shadow(0 18px 30px rgba(94, 41, 19, .18)); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hv-ring, .hv-flow, .hv-pulse, .hv-spark, .hv-line { animation: none; }
+    .hv-line { opacity: 1; }
+  }
+</style>
