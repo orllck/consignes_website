@@ -5,6 +5,24 @@
 
 export type Field = { cle: string; libelle: string };
 
+// Crayon (même tracé que la tuile noire du titre), en noir, sans fond
+function PenIcon() {
+  return (
+    <svg className="mq-icon mq-icon-pen" viewBox="0 0 24 24" role="img" aria-label="à corriger">
+      <path d="M5 19l1-4L16 5l3 3L9 18z" />
+    </svg>
+  );
+}
+
+// Coche (même tracé que la tuile verte du titre), en vert, sans fond
+export function CheckIcon() {
+  return (
+    <svg className="mq-icon mq-icon-check" viewBox="0 0 24 24" role="img" aria-label="validé">
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
 type Props = {
   schema: Field[];
   values: Record<string, string>;
@@ -29,9 +47,9 @@ export default function OutputFields({ schema, values, wrong = [], fixed = [], o
           <div key={f.cle} className={`mq-field ${state}`}>
             <span className="mq-field-label">{f.libelle}</span>
             <span className={value ? 'mq-field-value' : 'mq-field-value mq-empty'}>{value || 'vide'}</span>
-            {/* Étiquette qui explique l'encadré : rouge = proposé par l'agent, à corriger ; vert = corrigé */}
-            {state === 'is-wrong' && <span className="mq-tag mq-tag-wrong">à corriger</span>}
-            {state === 'is-fixed' && <span className="mq-tag mq-tag-fixed">corrigé</span>}
+            {/* Icônes reprises du titre du site : crayon = à corriger ; coche = validé ou corrigé */}
+            {state === 'is-wrong' && <PenIcon />}
+            {(state === 'is-fixed' || state === 'is-ok') && <CheckIcon />}
             {onCorrect && (
               <button type="button" className="mq-link" onClick={() => onCorrect(f.cle)}>
                 Corriger
