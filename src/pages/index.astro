@@ -1,0 +1,245 @@
+---
+// Page d'accueil de skopo.fr (nouvelle offre, 2026-11-30).
+// Ordre des sections : promesse, frictions, comment ça marche, démo (rejeu),
+// sécurité, qui est derrière, FAQ, contact.
+// Règles de contenu : aucun chiffre ni prix, ton « accélérer les équipes,
+// pas les remplacer », aucun tiret cadratin, vouvoiement.
+import Base from '../layouts/Base.astro';
+import DemoFlow from '../components/maquette/DemoFlow';
+import demo from '../data/demo-facture.json';
+
+// À RENSEIGNER par Loïck : lien de prise de rendez-vous (Calendly ou autre)
+// et adresse de contact. Tant qu'ils sont vides, le bouton renvoie vers #contact.
+const RDV_URL = '';
+const CONTACT_EMAIL = '';
+
+// Questions fréquentes : une entrée = une question et sa réponse
+const faq = [
+  {
+    q: 'Faut-il une équipe technique chez nous ?',
+    r: "Non. Nous gérons toute la technique : branchement de vos outils, modèle d'IA, surveillance, mises à jour. Vos équipes s'occupent seulement de leurs cas d'usage et des corrections.",
+  },
+  {
+    q: "L'agent remplace-t-il nos collaborateurs ?",
+    r: "Non. Il prépare, votre expert valide. Il prend en charge la lecture et la saisie répétitives pour que vos équipes passent leur temps sur ce qui demande leur jugement.",
+  },
+  {
+    q: 'Comment l’agent apprend-il de nos corrections ?',
+    r: "Chaque correction de votre expert devient une règle écrite et un cas de test. Avant qu'une règle parte en production, elle est rejouée sur tous les cas déjà validés. Si un seul cas change, elle est bloquée.",
+  },
+  {
+    q: 'Combien de documents faut-il pour démarrer ?',
+    r: "Une vingtaine d'exemples réels, avec le résultat attendu. Votre expert les valide ou les corrige pendant la mise en route : ce sont les premiers cas de test.",
+  },
+  {
+    q: 'Qui est propriétaire des règles et des cas de test ?',
+    r: 'Vous. La définition de la tâche, les règles et les cas de test vous appartiennent et sont exportables à tout moment.',
+  },
+  {
+    q: 'Quels documents l’agent peut-il traiter ?',
+    r: "Des documents longs et répétitifs qu'un expert relit déjà : factures, contrats, baux, pièces comptables ou juridiques. Une tâche à la fois, définie avec vous.",
+  },
+];
+
+const rdvHref = RDV_URL || '#contact';
+---
+<Base
+  title="Skopo | Vos équipes corrigent, l'agent apprend"
+  description="Des agents IA par tâche pour les cabinets et les services juridiques et financiers. Vos équipes corrigent, l'agent apprend. On s'occupe de toute la technique."
+>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="/">skopo<i></i></a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#fonctionnement">Fonctionnement</a>
+        <a href="#demo">Démonstration</a>
+        <a href="#securite">Sécurité</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <a class="btn" href={rdvHref}>Prendre rendez-vous</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Promesse -->
+    <section class="hero">
+      <div class="container">
+        <div class="kicker">Agents IA pour cabinets et services juridiques et financiers</div>
+        <h1 style="margin-top:18px">Vos équipes corrigent, l'agent apprend.</h1>
+        <p class="lead">
+          Jusqu'à traiter vos documents comme votre meilleur collaborateur.
+          On s'occupe de toute la technique.
+        </p>
+        <div class="cta-row">
+          <a class="btn" href="#demo">Voir la démonstration</a>
+          <a class="btn btn-ghost" href={rdvHref}>Prendre rendez-vous</a>
+        </div>
+        <p class="hero-note">Chaque correction est testée sur tous les cas déjà validés.</p>
+      </div>
+    </section>
+
+    <!-- 2. Frictions -->
+    <section style="padding-top:40px">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Ce que vous avez peut-être déjà vécu</div>
+          <h2>L'IA, vous l'avez essayée. Elle n'a pas tenu.</h2>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <div class="quote">« Je l'ai corrigée, et la fois suivante elle s'est trompée ailleurs. »</div>
+            <p>Une consigne ajoutée pour un document en dérègle un autre, et personne ne le voit avant l'erreur.</p>
+          </div>
+          <div class="card">
+            <div class="quote">« Il faut tout relire, donc on ne gagne rien. »</div>
+            <p>Sans preuve que l'outil reste fiable, l'expert vérifie chaque ligne et l'outil finit au placard.</p>
+          </div>
+          <div class="card">
+            <div class="quote">« Celui qui avait écrit les consignes est parti. »</div>
+            <p>Les réglages vivent dans la tête d'une personne ou dans un fichier que plus personne n'ose toucher.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Comment ça marche -->
+    <section id="fonctionnement" style="background:var(--bg-soft)">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Comment ça marche</div>
+          <h2>Un agent par tâche, qui apprend de votre expert.</h2>
+        </div>
+        <div class="grid-3 steps">
+          <div class="card" style="background:#fff">
+            <h3>Vous choisissez une tâche</h3>
+            <p>Une tâche documentaire que votre expert relit déjà. Vous nous confiez une vingtaine d'exemples réels, avec le résultat attendu.</p>
+          </div>
+          <div class="card" style="background:#fff">
+            <h3>Votre expert corrige</h3>
+            <p>L'agent propose, votre expert valide ou corrige dans une interface simple, sans rien connaître à l'IA.</p>
+          </div>
+          <div class="card" style="background:#fff">
+            <h3>Chaque correction devient un test</h3>
+            <p>La correction devient une règle et un cas de test. L'agent progresse à l'usage, et ce qui marchait continue de marcher.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Démonstration : la correction testée sur les cas validés -->
+    <section id="demo">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Démonstration</div>
+          <h2>Une correction ne part en production que si elle ne casse rien.</h2>
+          <p class="lead" style="margin-top:16px">
+            Essayez : l'agent lit une facture d'un fournisseur allemand, votre expert corrige,
+            et la règle est rejouée sur tous les cas déjà validés avant d'être appliquée.
+          </p>
+        </div>
+        <div class="demo-stage">
+          <DemoFlow client:visible data={demo} />
+        </div>
+        <div class="demo-caption">
+          <span>Données fictives</span>
+          <span>Une règle à la fois, rejouée sur tous les cas</span>
+          <span>Rien ne change en production sans votre accord</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sécurité : uniquement des phrases vraies aujourd'hui -->
+    <section id="securite" style="background:var(--bg-soft)">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Sécurité et confidentialité</div>
+          <h2>Vos documents restent les vôtres.</h2>
+        </div>
+        <div class="grid-2">
+          <div class="card" style="background:#fff">
+            <h3>Un modèle européen</h3>
+            <p>Le modèle d'IA utilisé par défaut est celui de Mistral AI, entreprise française. Un autre fournisseur est possible si vous le demandez.</p>
+          </div>
+          <div class="card" style="background:#fff">
+            <h3>Aucun entraînement sur vos données</h3>
+            <p>Vos documents ne servent pas à entraîner le modèle.</p>
+          </div>
+          <div class="card" style="background:#fff">
+            <h3>Vos fichiers restent dans vos outils</h3>
+            <p>Nous lisons vos documents là où ils sont rangés. Nous ne conservons pas les fichiers d'origine.</p>
+          </div>
+          <div class="card" style="background:#fff">
+            <h3>Tout vous appartient</h3>
+            <p>La définition de la tâche, vos règles et vos cas de test sont à vous, exportables à tout moment.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Qui est derrière -->
+    <section>
+      <div class="container who">
+        <img src="/photo-loick-portrait.jpg" alt="Loïck, fondateur de Skopo" width="440" height="550" loading="lazy" />
+        <div>
+          <div class="kicker">Qui est derrière</div>
+          <h2>Un interlocuteur qui répond de l'agent, dans la durée.</h2>
+          <p class="lead" style="margin-top:16px">
+            Je suis Loïck. Je construis et j'opère vos agents : données, intégrations, modèles d'IA, mise en production.
+            Je ne livre pas un outil pour disparaître ensuite : je fais tourner l'agent avec vous, mois après mois.
+          </p>
+          <ul class="facts">
+            <li>L'agent tourne seul au quotidien, les pannes techniques sont gérées automatiquement.</li>
+            <li>Une intervention sous 48 heures ouvrées est prévue au contrat.</li>
+            <li>Vos équipes sont formées à l'interface pendant la mise en route.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ -->
+    <section id="faq" style="padding-top:20px">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Questions fréquentes</div>
+          <h2>Vos questions.</h2>
+        </div>
+        <div class="faq">
+          {faq.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Contact -->
+    <section id="contact" style="padding-top:0">
+      <div class="container">
+        <div class="contact">
+          <div class="kicker" style="color:rgba(255,255,255,.6)">Parlons-en</div>
+          <h2>Trente minutes pour voir si votre tâche s'y prête.</h2>
+          <p class="lead" style="margin-top:16px">
+            Vous nous décrivez la tâche et vos documents. Nous vous disons franchement si un agent peut aider,
+            et sinon pourquoi.
+          </p>
+          <div class="cta-row">
+            {/* TODO Loïck : renseigner RDV_URL et CONTACT_EMAIL en haut du fichier */}
+            <a class="btn" href={RDV_URL || '#'} data-todo={RDV_URL ? undefined : 'lien de rendez-vous'}>Choisir un créneau</a>
+            {CONTACT_EMAIL && <a class="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>Nous écrire</a>}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <span>© 2026 Skopo</span>
+      <span>
+        <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a>
+      </span>
+    </div>
+  </footer>
+</Base>
