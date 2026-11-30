@@ -11,26 +11,76 @@
       "document": {
         "fichier": "facture-kessler-2026-0418.pdf",
         "titre": "Kessler Druck GmbH",
-        "sous_titre": ["Landsberger Straße 112, 80339 München, Allemagne", "USt-IdNr. DE287450113"],
-        "meta": ["Facture 2026-0418", "12/11/2026"],
+        "sous_titre": [
+          "Landsberger Straße 112, 80339 München, Allemagne",
+          "USt-IdNr. DE287450113"
+        ],
+        "meta": [
+          "Facture 2026-0418",
+          "12/11/2026"
+        ],
         "lignes": [
-          { "texte": "Facturé à : Atelier Delmas, Lyon", "discret": true },
-          { "texte": "Plaquettes pour le salon Batimat, 500 ex.", "valeur": "860,00 €" },
-          { "texte": "Kakémonos pour le salon Batimat, 2 ex.", "valeur": "380,00 €" },
-          { "texte": "Total HT", "valeur": "1 240,00 €", "fort": true },
-          { "texte": "Autoliquidation, article 196 de la directive 2006/112/CE", "discret": true },
-          { "texte": "Total TTC", "valeur": "1 240,00 €", "fort": true }
+          {
+            "texte": "Facturé à : Atelier Delmas, Lyon",
+            "discret": true
+          },
+          {
+            "texte": "Plaquettes pour le salon Batimat, 500 ex.",
+            "valeur": "860,00 €"
+          },
+          {
+            "texte": "Kakémonos pour le salon Batimat, 2 ex.",
+            "valeur": "380,00 €"
+          },
+          {
+            "texte": "Total HT",
+            "valeur": "1 240,00 €",
+            "fort": true
+          },
+          {
+            "texte": "Autoliquidation, article 196 de la directive 2006/112/CE",
+            "discret": true
+          },
+          {
+            "texte": "Total TTC",
+            "valeur": "1 240,00 €",
+            "fort": true
+          }
         ]
       },
       "schema": [
-        { "cle": "fournisseur", "libelle": "Fournisseur" },
-        { "cle": "pays", "libelle": "Pays" },
-        { "cle": "siren", "libelle": "SIREN" },
-        { "cle": "tva_intracom", "libelle": "N° de TVA" },
-        { "cle": "date", "libelle": "Date" },
-        { "cle": "montant_ht", "libelle": "Montant HT" },
-        { "cle": "tva", "libelle": "TVA" },
-        { "cle": "compte", "libelle": "Compte comptable" }
+        {
+          "cle": "fournisseur",
+          "libelle": "Fournisseur"
+        },
+        {
+          "cle": "pays",
+          "libelle": "Pays"
+        },
+        {
+          "cle": "siren",
+          "libelle": "SIREN"
+        },
+        {
+          "cle": "tva_intracom",
+          "libelle": "N° de TVA"
+        },
+        {
+          "cle": "date",
+          "libelle": "Date"
+        },
+        {
+          "cle": "montant_ht",
+          "libelle": "Montant HT"
+        },
+        {
+          "cle": "tva",
+          "libelle": "TVA"
+        },
+        {
+          "cle": "compte",
+          "libelle": "Compte comptable"
+        }
       ],
       "sortie_agent": {
         "fournisseur": "Kessler Druck GmbH",
@@ -46,20 +96,52 @@
         "champ_signale": "compte",
         "constat": "L'agent a tout rempli seul, y compris le numéro de TVA allemand et l'autoliquidation. Un seul point relève d'une habitude de votre entreprise : chez vous, ce qui sert aux salons va en « Foires et expositions ».",
         "bouton": "Corriger le compte",
-        "champs": { "compte": "6233 Foires et expositions" },
+        "champs": {
+          "compte": "6233 Foires et expositions"
+        },
         "regle_premiere": "Les imprimés vont en 6233 Foires et expositions.",
         "regle_precisee": "Les imprimés commandés pour un salon vont en 6233 Foires et expositions. Les autres imprimés restent en 6236."
       },
       "deja_valides": [
-        { "cas": "Imprimerie Martin, papier à en-tête", "statut": "casse", "champ": "Compte comptable", "avant": "6236 Catalogues et imprimés", "apres": "6233 Foires et expositions" },
-        { "cas": "Bureau Vallée, fournitures", "statut": "ok" },
-        { "cas": "OVHcloud, hébergement", "statut": "ok" },
-        { "cas": "Studio Graphik, Bruxelles", "statut": "ok" },
-        { "cas": "Transports Ferrand", "statut": "ok" },
-        { "cas": "Avoir Martin, n° A-112", "statut": "ok" },
-        { "cas": "Lyreco, fournitures", "statut": "ok" },
-        { "cas": "EDF, électricité", "statut": "ok" },
-        { "cas": "Expert Traduction, Lausanne", "statut": "ok" }
+        {
+          "cas": "Imprimerie Martin, papier à en-tête",
+          "statut": "casse",
+          "champ": "Compte comptable",
+          "avant": "6236 Catalogues et imprimés",
+          "apres": "6233 Foires et expositions"
+        },
+        {
+          "cas": "Bureau Vallée, fournitures",
+          "statut": "ok"
+        },
+        {
+          "cas": "OVHcloud, hébergement",
+          "statut": "ok"
+        },
+        {
+          "cas": "Studio Graphik, Bruxelles",
+          "statut": "ok"
+        },
+        {
+          "cas": "Transports Ferrand",
+          "statut": "ok"
+        },
+        {
+          "cas": "Avoir Martin, n° A-112",
+          "statut": "ok"
+        },
+        {
+          "cas": "Lyreco, fournitures",
+          "statut": "ok"
+        },
+        {
+          "cas": "EDF, électricité",
+          "statut": "ok"
+        },
+        {
+          "cas": "Expert Traduction, Lausanne",
+          "statut": "ok"
+        }
       ]
     },
     {
@@ -72,24 +154,67 @@
       "document": {
         "fichier": "ticket-brasserie-du-parc.jpg",
         "titre": "Brasserie du Parc",
-        "sous_titre": ["14 place Bellecour, 69002 Lyon"],
-        "meta": ["Table 12, 2 couverts", "18/11/2026, 13 h 05"],
+        "sous_titre": [
+          "14 place Bellecour, 69002 Lyon"
+        ],
+        "meta": [
+          "Table 12, 2 couverts",
+          "18/11/2026, 13 h 05"
+        ],
         "lignes": [
-          { "texte": "Formule déjeuner x 2", "valeur": "58,00 €" },
-          { "texte": "Eau minérale, cafés", "valeur": "12,00 €" },
-          { "texte": "Total TTC", "valeur": "70,00 €", "fort": true },
-          { "texte": "dont TVA 10 %", "valeur": "6,36 €", "discret": true },
-          { "texte": "Note du salarié : déjeuner avec M. Ferrand, client Transports Ferrand", "discret": true }
+          {
+            "texte": "Formule déjeuner x 2",
+            "valeur": "58,00 €"
+          },
+          {
+            "texte": "Eau minérale, cafés",
+            "valeur": "12,00 €"
+          },
+          {
+            "texte": "Total TTC",
+            "valeur": "70,00 €",
+            "fort": true
+          },
+          {
+            "texte": "dont TVA 10 %",
+            "valeur": "6,36 €",
+            "discret": true
+          },
+          {
+            "texte": "Note du salarié : déjeuner avec M. Ferrand, client Transports Ferrand",
+            "discret": true
+          }
         ]
       },
       "schema": [
-        { "cle": "salarie", "libelle": "Salarié" },
-        { "cle": "date", "libelle": "Date" },
-        { "cle": "fournisseur", "libelle": "Établissement" },
-        { "cle": "montant_ttc", "libelle": "Montant TTC" },
-        { "cle": "tva", "libelle": "TVA récupérable" },
-        { "cle": "participants", "libelle": "Participants" },
-        { "cle": "categorie", "libelle": "Catégorie" }
+        {
+          "cle": "salarie",
+          "libelle": "Salarié"
+        },
+        {
+          "cle": "date",
+          "libelle": "Date"
+        },
+        {
+          "cle": "fournisseur",
+          "libelle": "Établissement"
+        },
+        {
+          "cle": "montant_ttc",
+          "libelle": "Montant TTC"
+        },
+        {
+          "cle": "tva",
+          "libelle": "TVA récupérable"
+        },
+        {
+          "cle": "participants",
+          "libelle": "Participants"
+        },
+        {
+          "cle": "categorie",
+          "libelle": "Catégorie"
+        }
       ],
       "sortie_agent": {
         "salarie": "Claire Martin",
@@ -104,19 +229,48 @@
         "champ_signale": "categorie",
         "constat": "L'agent a lu le ticket, la TVA et repéré le client invité. Mais chez vous, un repas avec un client se classe en « Réceptions clients », pour le suivi des dépenses commerciales.",
         "bouton": "Corriger la catégorie",
-        "champs": { "categorie": "Réceptions clients" },
+        "champs": {
+          "categorie": "Réceptions clients"
+        },
         "regle_premiere": "Les repas au restaurant vont en Réceptions clients.",
         "regle_precisee": "Un repas va en Réceptions clients seulement si un client y participe. Sinon, il reste en Repas en déplacement."
       },
       "deja_valides": [
-        { "cas": "Déjeuner seul, déplacement à Nantes", "statut": "casse", "champ": "Catégorie", "avant": "Repas en déplacement", "apres": "Réceptions clients" },
-        { "cas": "Train Lyon Paris, aller-retour", "statut": "ok" },
-        { "cas": "Hôtel Ibis, Nantes", "statut": "ok" },
-        { "cas": "Dîner avec le client Lemoine", "statut": "ok" },
-        { "cas": "Taxi gare Part-Dieu", "statut": "ok" },
-        { "cas": "Péage A7", "statut": "ok" },
-        { "cas": "Parking aéroport", "statut": "ok" },
-        { "cas": "Fournitures, papeterie", "statut": "ok" }
+        {
+          "cas": "Déjeuner seul, déplacement à Nantes",
+          "statut": "casse",
+          "champ": "Catégorie",
+          "avant": "Repas en déplacement",
+          "apres": "Réceptions clients"
+        },
+        {
+          "cas": "Train Lyon Paris, aller-retour",
+          "statut": "ok"
+        },
+        {
+          "cas": "Hôtel Ibis, Nantes",
+          "statut": "ok"
+        },
+        {
+          "cas": "Dîner avec le client Lemoine",
+          "statut": "ok"
+        },
+        {
+          "cas": "Taxi gare Part-Dieu",
+          "statut": "ok"
+        },
+        {
+          "cas": "Péage A7",
+          "statut": "ok"
+        },
+        {
+          "cas": "Parking aéroport",
+          "statut": "ok"
+        },
+        {
+          "cas": "Fournitures, papeterie",
+          "statut": "ok"
+        }
       ]
     },
     {
@@ -129,24 +283,61 @@
       "document": {
         "fichier": "contrat-prestation-nexalog.pdf",
         "titre": "Contrat de prestation de services",
-        "sous_titre": ["Entre Nexalog SAS et Atelier Delmas"],
-        "meta": ["30 pages", "Signé le 02/09/2026"],
+        "sous_titre": [
+          "Entre Nexalog SAS et Atelier Delmas"
+        ],
+        "meta": [
+          "30 pages",
+          "Signé le 02/09/2026"
+        ],
         "lignes": [
-          { "texte": "Article 4. Durée : 12 mois, reconduction tacite par périodes de 12 mois." },
-          { "texte": "Article 5. Résiliation : préavis de 3 mois avant l'échéance." },
-          { "texte": "Article 9. Prix : 48 000 € HT par an." },
-          { "texte": "Article 12. La responsabilité de Nexalog est limitée à 10 000 € par an, tous dommages confondus." },
-          { "texte": "Article 18. Droit français, tribunal de commerce de Lyon.", "discret": true }
+          {
+            "texte": "Article 4. Durée : 12 mois, reconduction tacite par périodes de 12 mois."
+          },
+          {
+            "texte": "Article 5. Résiliation : préavis de 3 mois avant l'échéance."
+          },
+          {
+            "texte": "Article 9. Prix : 48 000 € HT par an."
+          },
+          {
+            "texte": "Article 12. La responsabilité de Nexalog est limitée à 10 000 € par an, tous dommages confondus."
+          },
+          {
+            "texte": "Article 18. Droit français, tribunal de commerce de Lyon.",
+            "discret": true
+          }
         ]
       },
       "schema": [
-        { "cle": "parties", "libelle": "Prestataire" },
-        { "cle": "duree", "libelle": "Durée" },
-        { "cle": "reconduction", "libelle": "Reconduction" },
-        { "cle": "preavis", "libelle": "Préavis" },
-        { "cle": "prix", "libelle": "Prix annuel" },
-        { "cle": "plafond", "libelle": "Plafond de responsabilité" },
-        { "cle": "risque", "libelle": "Niveau de risque" }
+        {
+          "cle": "parties",
+          "libelle": "Prestataire"
+        },
+        {
+          "cle": "duree",
+          "libelle": "Durée"
+        },
+        {
+          "cle": "reconduction",
+          "libelle": "Reconduction"
+        },
+        {
+          "cle": "preavis",
+          "libelle": "Préavis"
+        },
+        {
+          "cle": "prix",
+          "libelle": "Prix annuel"
+        },
+        {
+          "cle": "plafond",
+          "libelle": "Plafond de responsabilité"
+        },
+        {
+          "cle": "risque",
+          "libelle": "Niveau de risque"
+        }
       ],
       "sortie_agent": {
         "parties": "Nexalog SAS",
@@ -159,21 +350,50 @@
       },
       "correction": {
         "champ_signale": "risque",
-        "constat": "L'agent a trouvé seul les bonnes clauses dans 30 pages. Mais votre grille interne dit qu'un plafond de responsabilité inférieur au prix annuel est un risque élevé.",
+        "constat": "L'agent a trouvé seul les bonnes clauses dans 30 pages. Mais votre grille interne classe en risque élevé tout plafond de responsabilité inférieur au prix annuel : ici, 10 000 € pour un contrat de 48 000 € par an.",
         "bouton": "Corriger le risque",
-        "champs": { "risque": "Élevé" },
+        "champs": {
+          "risque": "Élevé"
+        },
         "regle_premiere": "Toute clause qui limite la responsabilité du prestataire est un risque élevé.",
         "regle_precisee": "Une limitation de responsabilité est un risque élevé seulement si le plafond est inférieur au prix annuel du contrat."
       },
       "deja_valides": [
-        { "cas": "Contrat Cleanpro, plafond 2 ans de prix", "statut": "casse", "champ": "Niveau de risque", "avant": "Normal", "apres": "Élevé" },
-        { "cas": "Licence logiciel Saga", "statut": "ok" },
-        { "cas": "Maintenance ascenseurs Otelis", "statut": "ok" },
-        { "cas": "Accord de confidentialité Borel", "statut": "ok" },
-        { "cas": "Contrat de transport Ferrand", "statut": "ok" },
-        { "cas": "Prestation de ménage Brillance", "statut": "ok" },
-        { "cas": "Contrat d'agence Vega", "statut": "ok" },
-        { "cas": "Location de véhicules Autolib Pro", "statut": "ok" }
+        {
+          "cas": "Contrat Cleanpro, plafond au double du prix annuel",
+          "statut": "casse",
+          "champ": "Niveau de risque",
+          "avant": "Normal",
+          "apres": "Élevé"
+        },
+        {
+          "cas": "Licence logiciel Saga",
+          "statut": "ok"
+        },
+        {
+          "cas": "Maintenance ascenseurs Otelis",
+          "statut": "ok"
+        },
+        {
+          "cas": "Accord de confidentialité Borel",
+          "statut": "ok"
+        },
+        {
+          "cas": "Contrat de transport Ferrand",
+          "statut": "ok"
+        },
+        {
+          "cas": "Prestation de ménage Brillance",
+          "statut": "ok"
+        },
+        {
+          "cas": "Contrat d'agence Vega",
+          "statut": "ok"
+        },
+        {
+          "cas": "Location de véhicules Autolib Pro",
+          "statut": "ok"
+        }
       ]
     },
     {
@@ -186,23 +406,58 @@
       "document": {
         "fichier": "bail-commercial-rue-merciere.pdf",
         "titre": "Bail commercial",
-        "sous_titre": ["Local de 120 m², 18 rue Mercière, 69002 Lyon", "Bailleur : SCI Mercière ; preneur : Atelier Delmas"],
-        "meta": ["Prise d'effet 01/04/2024", "Durée 9 ans"],
+        "sous_titre": [
+          "Local de 120 m², 18 rue Mercière, 69002 Lyon",
+          "Bailleur : SCI Mercière ; preneur : Atelier Delmas"
+        ],
+        "meta": [
+          "Prise d'effet 01/04/2025",
+          "Durée 9 ans"
+        ],
         "lignes": [
-          { "texte": "Loyer annuel : 36 000 € HT, payable par trimestre d'avance." },
-          { "texte": "Indexation annuelle sur l'indice des loyers commerciaux (ILC)." },
-          { "texte": "Faculté de résiliation du preneur à l'expiration de chaque période triennale, avec un préavis de 6 mois." },
-          { "texte": "Dépôt de garantie : 9 000 €, soit 3 mois de loyer." }
+          {
+            "texte": "Loyer annuel : 36 000 € HT, payable par trimestre d'avance."
+          },
+          {
+            "texte": "Indexation annuelle sur l'indice des loyers commerciaux (ILC)."
+          },
+          {
+            "texte": "Faculté de résiliation du preneur à l'expiration de chaque période triennale, avec un préavis de 6 mois."
+          },
+          {
+            "texte": "Dépôt de garantie : 9 000 €, soit 3 mois de loyer."
+          }
         ]
       },
       "schema": [
-        { "cle": "adresse", "libelle": "Local" },
-        { "cle": "bailleur", "libelle": "Bailleur" },
-        { "cle": "loyer", "libelle": "Loyer annuel" },
-        { "cle": "indice", "libelle": "Indexation" },
-        { "cle": "depot", "libelle": "Dépôt de garantie" },
-        { "cle": "fin", "libelle": "Fin du bail" },
-        { "cle": "echeance", "libelle": "Prochaine échéance à suivre" }
+        {
+          "cle": "adresse",
+          "libelle": "Local"
+        },
+        {
+          "cle": "bailleur",
+          "libelle": "Bailleur"
+        },
+        {
+          "cle": "loyer",
+          "libelle": "Loyer annuel"
+        },
+        {
+          "cle": "indice",
+          "libelle": "Indexation"
+        },
+        {
+          "cle": "depot",
+          "libelle": "Dépôt de garantie"
+        },
+        {
+          "cle": "fin",
+          "libelle": "Fin du bail"
+        },
+        {
+          "cle": "echeance",
+          "libelle": "Prochaine échéance à suivre"
+        }
       ],
       "sortie_agent": {
         "adresse": "18 rue Mercière, Lyon",
@@ -210,25 +465,51 @@
         "loyer": "36 000 € HT",
         "indice": "ILC, chaque année",
         "depot": "9 000 €",
-        "fin": "31/03/2033",
-        "echeance": "31/03/2033, fin du bail"
+        "fin": "31/03/2034",
+        "echeance": "31/03/2034, fin du bail"
       },
       "correction": {
         "champ_signale": "echeance",
         "constat": "L'agent a tout relevé seul, indexation comprise. Mais chez vous, l'échéance à suivre est la fin de la période de trois ans en cours : c'est la date pour décider de rester ou de partir.",
         "bouton": "Corriger l'échéance",
-        "champs": { "echeance": "31/03/2027, fin de la période de 3 ans (préavis avant le 30/09/2026)" },
+        "champs": {
+          "echeance": "31/03/2028, fin de la période de 3 ans (préavis avant le 30/09/2027)"
+        },
         "regle_premiere": "L'échéance à suivre est toujours la fin de la période de trois ans en cours.",
         "regle_precisee": "Pour un bail de 9 ans, l'échéance à suivre est la fin de la période de trois ans en cours. Pour un bail court, c'est la fin du bail."
       },
       "deja_valides": [
-        { "cas": "Bail précaire de 2 ans, entrepôt de Vénissieux", "statut": "casse", "champ": "Prochaine échéance", "avant": "30/06/2027, fin du bail", "apres": "(aucune période de trois ans)" },
-        { "cas": "Bail du siège, Lyon 6e", "statut": "ok" },
-        { "cas": "Boutique de Villeurbanne", "statut": "ok" },
-        { "cas": "Avenant de loyer, Lyon 2e", "statut": "ok" },
-        { "cas": "Bail de parking, Part-Dieu", "statut": "ok" },
-        { "cas": "Local d'activité, Saint-Priest", "statut": "ok" },
-        { "cas": "Renouvellement, Grenoble", "statut": "ok" }
+        {
+          "cas": "Bail précaire de 2 ans, entrepôt de Vénissieux",
+          "statut": "casse",
+          "champ": "Prochaine échéance",
+          "avant": "30/06/2027, fin du bail",
+          "apres": "(aucune période de trois ans)"
+        },
+        {
+          "cas": "Bail du siège, Lyon 6e",
+          "statut": "ok"
+        },
+        {
+          "cas": "Boutique de Villeurbanne",
+          "statut": "ok"
+        },
+        {
+          "cas": "Avenant de loyer, Lyon 2e",
+          "statut": "ok"
+        },
+        {
+          "cas": "Bail de parking, Part-Dieu",
+          "statut": "ok"
+        },
+        {
+          "cas": "Local d'activité, Saint-Priest",
+          "statut": "ok"
+        },
+        {
+          "cas": "Renouvellement, Grenoble",
+          "statut": "ok"
+        }
       ]
     },
     {
@@ -241,21 +522,49 @@
       "document": {
         "fichier": "message-reçu-25-11-2026.eml",
         "titre": "Commande 4471, toujours rien",
-        "sous_titre": ["De : Paul Lemoine, Lemoine Habitat"],
-        "meta": ["25/11/2026, 08 h 12"],
+        "sous_titre": [
+          "De : Paul Lemoine, Lemoine Habitat"
+        ],
+        "meta": [
+          "25/11/2026, 08 h 12"
+        ],
         "lignes": [
-          { "texte": "Bonjour," },
-          { "texte": "Nous attendions la commande 4471 pour lundi. Nous sommes mercredi et rien n'est arrivé. Nos poseurs sont bloqués sur le chantier." },
-          { "texte": "Pouvez-vous me dire quand elle sera livrée ?" },
-          { "texte": "Paul Lemoine", "discret": true }
+          {
+            "texte": "Bonjour,"
+          },
+          {
+            "texte": "Nous attendions la commande 4471 pour lundi. Nous sommes mercredi et rien n'est arrivé. Nos poseurs sont bloqués sur le chantier."
+          },
+          {
+            "texte": "Pouvez-vous me dire quand elle sera livrée ?"
+          },
+          {
+            "texte": "Paul Lemoine",
+            "discret": true
+          }
         ]
       },
       "schema": [
-        { "cle": "client", "libelle": "Client" },
-        { "cle": "commande", "libelle": "Commande" },
-        { "cle": "resume", "libelle": "Résumé" },
-        { "cle": "type", "libelle": "Type de demande" },
-        { "cle": "urgence", "libelle": "Urgence" }
+        {
+          "cle": "client",
+          "libelle": "Client"
+        },
+        {
+          "cle": "commande",
+          "libelle": "Commande"
+        },
+        {
+          "cle": "resume",
+          "libelle": "Résumé"
+        },
+        {
+          "cle": "type",
+          "libelle": "Type de demande"
+        },
+        {
+          "cle": "urgence",
+          "libelle": "Urgence"
+        }
       ],
       "sortie_agent": {
         "client": "Lemoine Habitat",
@@ -268,18 +577,44 @@
         "champ_signale": "type",
         "constat": "L'agent a compris le message et l'urgence. Mais chez vous, un retard de livraison signalé par un client est toujours traité comme une réclamation.",
         "bouton": "Corriger le type",
-        "champs": { "type": "Réclamation" },
+        "champs": {
+          "type": "Réclamation"
+        },
         "regle_premiere": "Tout message qui parle de livraison est une réclamation.",
         "regle_precisee": "Un message qui parle de livraison est une réclamation seulement si le client signale un retard ou un problème. Une simple question de date reste une demande d'information."
       },
       "deja_valides": [
-        { "cas": "Rossi Conseil : date de livraison prévue ?", "statut": "casse", "champ": "Type de demande", "avant": "Demande d'information", "apres": "Réclamation" },
-        { "cas": "Martin & Fils : facture en double", "statut": "ok" },
-        { "cas": "Dupont SA : changement d'adresse", "statut": "ok" },
-        { "cas": "Studio Graphik : produit abîmé", "statut": "ok" },
-        { "cas": "Ferrand : demande de devis", "statut": "ok" },
-        { "cas": "Delmas : remerciements", "statut": "ok" },
-        { "cas": "Borel : retour de colis", "statut": "ok" }
+        {
+          "cas": "Rossi Conseil : date de livraison prévue ?",
+          "statut": "casse",
+          "champ": "Type de demande",
+          "avant": "Demande d'information",
+          "apres": "Réclamation"
+        },
+        {
+          "cas": "Martin & Fils : facture en double",
+          "statut": "ok"
+        },
+        {
+          "cas": "Dupont SA : changement d'adresse",
+          "statut": "ok"
+        },
+        {
+          "cas": "Studio Graphik : produit abîmé",
+          "statut": "ok"
+        },
+        {
+          "cas": "Ferrand : demande de devis",
+          "statut": "ok"
+        },
+        {
+          "cas": "Delmas : remerciements",
+          "statut": "ok"
+        },
+        {
+          "cas": "Borel : retour de colis",
+          "statut": "ok"
+        }
       ]
     }
   ]
