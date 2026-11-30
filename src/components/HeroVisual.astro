@@ -10,8 +10,8 @@
 
 const CX = 260; // centre du cercle
 const CY = 205;
-const R = 150; // rayon du cercle des étapes
-const CYCLE = 10; // durée d'un tour, en secondes
+const R = 158; // rayon du cercle des étapes
+const CYCLE = 5; // durée d'un tour, en secondes
 
 // Les agents qui se succèdent : nom, document qui arrive, et documents déjà validés
 const agents = [
@@ -40,7 +40,9 @@ const steps = [
 // Position de chaque étape : on part du haut et on tourne dans le sens horaire
 const placed = steps.map((s, i) => {
   const a = (-90 + i * 72) * (Math.PI / 180);
-  return { ...s, i, x: CX + R * Math.cos(a), y: CY + R * Math.sin(a) };
+  // Les étapes 3 et 4 (en bas) sont écartées un peu plus, pour ne pas se toucher
+  const dx = i === 2 ? 24 : i === 3 ? -24 : 0;
+  return { ...s, i, x: CX + R * Math.cos(a) + dx, y: CY + R * Math.sin(a) };
 });
 const W = 176; // taille d'une carte d'étape
 const H = 52;
@@ -51,11 +53,6 @@ const H = 52;
       <pattern id="hv-dots" width="16" height="16" patternUnits="userSpaceOnUse">
         <circle cx="2" cy="2" r="1.1" fill="#0d0c0b" opacity=".11" />
       </pattern>
-      <radialGradient id="hv-core" cx="35%" cy="30%" r="75%">
-        <stop offset="0%" stop-color="#f0a27c" />
-        <stop offset="55%" stop-color="#b4562f" />
-        <stop offset="100%" stop-color="#5e2913" />
-      </radialGradient>
       <radialGradient id="hv-glow" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#b4562f" stop-opacity=".28" />
         <stop offset="100%" stop-color="#b4562f" stop-opacity="0" />
@@ -83,10 +80,11 @@ const H = 52;
       <circle cx={CX} cy={CY - R} r="11" fill="#b4562f" opacity=".2" />
     </g>
 
-    <!-- L'agent, au centre -->
+    <!-- Skopo, au centre -->
     <circle class="hv-pulse" cx={CX} cy={CY - 14} r="38" fill="none" stroke="#b4562f" stroke-width="2" />
-    <circle cx={CX} cy={CY - 14} r="38" fill="url(#hv-core)" />
-    <path class="hv-spark" d={`M${CX} ${CY - 31} L${CX + 4} ${CY - 18} L${CX + 17} ${CY - 14} L${CX + 4} ${CY - 10} L${CX} ${CY + 3} L${CX - 4} ${CY - 10} L${CX - 17} ${CY - 14} L${CX - 4} ${CY - 18} Z`} fill="#fff" />
+    <!-- Le rond terracotta de Skopo, à plat, avec le nom en blanc -->
+    <circle cx={CX} cy={CY - 14} r="38" fill="#b4562f" />
+    <text x={CX} y={CY - 8} text-anchor="middle" font-size="18" font-weight="600" letter-spacing="-.5" font-family="Inter Tight, sans-serif" fill="#fff">skopo</text>
     <!-- Nom de l'agent : un texte par agent, un seul visible à la fois -->
     {agents.map((ag, k) => (
       <text class="hv-var" data-k={k} style={`--k-delay:${agentDelay(k)}s`} x={CX} y={CY + 44} text-anchor="middle" font-size="15" font-weight="600" font-family="Inter Tight, sans-serif" fill="#0d0c0b">{ag.name}</text>
@@ -155,11 +153,9 @@ const H = 52;
     100% { transform: rotate(360deg); }
   }
 
-  /* L'agent respire */
+  /* Le rond Skopo émet une onde */
   .hv-pulse { transform-origin: 260px 191px; transform-box: view-box; animation: hv-pulse 2.4s ease-out infinite; }
   @keyframes hv-pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(1.9); opacity: 0; } }
-  .hv-spark { transform-origin: 260px 191px; transform-box: view-box; animation: hv-breathe 3s ease-in-out infinite; }
-  @keyframes hv-breathe { 50% { transform: scale(.82) rotate(45deg); } }
 
   /* Moins de mouvement : tout s'arrête, seul le premier agent reste affiché */
   @media (prefers-reduced-motion: reduce) {
