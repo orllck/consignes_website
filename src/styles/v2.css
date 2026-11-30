@@ -296,9 +296,13 @@ html, body { overflow-x: clip; }
 
 /* Icône du badge : bouclier vert au repos, icône du thème au survol
    (document scellé pour le RGPD, logo en blocs pour Mistral, étoiles européennes, œil pour l'accès) */
-.v2-badge-alt { display: none; }
-.v2-badges .v2-badge:hover .v2-badge-shield, .v2-badges .v2-badge:focus .v2-badge-shield { display: none; }
-.v2-badges .v2-badge:hover .v2-badge-alt, .v2-badges .v2-badge:focus .v2-badge-alt { display: block; }
+/* Au survol, le bouclier tourne et s'efface pendant que l'icône du badge apparaît à sa place
+   (légère rotation et zoom, 0,3 s). L'icône du survol est posée exactement sur le bouclier. */
+.v2-badges .v2-badge-shield, .v2-badges .v2-badge-alt { transition: opacity .3s ease, transform .3s cubic-bezier(.3, 1.4, .5, 1); }
+.v2-badges .v2-badge-alt { position: absolute; left: 8px; top: 50%; opacity: 0; transform: translateY(-50%) rotate(-90deg) scale(.4); }
+.v2-badges .v2-badge:hover .v2-badge-shield, .v2-badges .v2-badge:focus .v2-badge-shield { opacity: 0; transform: rotate(90deg) scale(.4); }
+.v2-badges .v2-badge:hover .v2-badge-alt, .v2-badges .v2-badge:focus .v2-badge-alt { opacity: 1; transform: translateY(-50%) rotate(0) scale(1); }
+@media (prefers-reduced-motion: reduce) { .v2-badges .v2-badge-shield, .v2-badges .v2-badge-alt { transition: none; } }
 .v2-badges .v2-badge:hover, .v2-badges .v2-badge:focus { color: var(--ink); }
 .v2-badges .v2-badge-rgpd .v2-badge-alt path { stroke: #1f3b73; }
 .v2-badges .v2-badge-rgpd .v2-badge-alt circle { fill: #1f3b73; stroke: none; }
