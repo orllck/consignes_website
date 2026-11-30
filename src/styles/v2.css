@@ -194,10 +194,6 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-badge:hover .v2-tip, .v2-badge:focus .v2-tip { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
 /* Thèmes au survol */
-.v2-badges .v2-badge-rgpd:hover, .v2-badges .v2-badge-rgpd:focus { background: #1f3b73; color: #fff; }
-.v2-badges .v2-badge-mistral:hover, .v2-badges .v2-badge-mistral:focus { background: linear-gradient(90deg, #e10500, #fa500f, #ff8205, #ffaf00); color: #fff; }
-.v2-badges .v2-badge-europe:hover, .v2-badges .v2-badge-europe:focus { background: #003399; color: #fff; }
-.v2-badges .v2-badge-access:hover, .v2-badges .v2-badge-access:focus { background: #b4562f; color: #fff; }
 
 /* Liens de contact à côté du nom de Loïck */
 .v2-social { display: flex; gap: 8px; margin-left: 8px; }
@@ -257,7 +253,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-hero .v2-ctas { margin-top: 40px; }
 /* Engagements plus discrets : pas de fond au repos, texte gris, la couleur revient au survol */
 .v2-hero .v2-badges { margin-top: 22px; gap: 4px 6px; }
-.v2-hero .v2-badges li:not(:hover):not(:focus) { background: transparent; color: #8a857c; font-weight: 500; font-size: 13px; padding: 6px 12px 6px 8px; }
+.v2-hero .v2-badges li { background: transparent; color: #8a857c; font-weight: 500; font-size: 13px; padding: 6px 12px 6px 8px; }
 .v2-hero .v2-badges svg { width: 16px; height: 16px; }
 /* Grand espace avant les équipes métier, qui introduisent la démo */
 .v2-hero .tm { margin-top: clamp(72px, 9vw, 112px); }
@@ -272,6 +268,11 @@ html, body { overflow-x: clip; }
 .v2-badge-alt { display: none; }
 .v2-badges .v2-badge:hover .v2-badge-shield, .v2-badges .v2-badge:focus .v2-badge-shield { display: none; }
 .v2-badges .v2-badge:hover .v2-badge-alt, .v2-badges .v2-badge:focus .v2-badge-alt { display: block; }
-.v2-badges .v2-badge .v2-badge-alt path, .v2-badges .v2-badge .v2-badge-alt circle { stroke: #fff; }
-.v2-badges .v2-badge .v2-badge-alt-fill path { fill: #fff; stroke: none; }
-.v2-badges .v2-badge .v2-badge-alt-stars circle { fill: #ffcc00; stroke: none; }
+.v2-badges .v2-badge:hover, .v2-badges .v2-badge:focus { color: var(--ink); }
+.v2-badges .v2-badge-rgpd .v2-badge-alt path { stroke: #1f3b73; }
+.v2-badges .v2-badge-rgpd .v2-badge-alt circle { fill: #1f3b73; stroke: none; }
+.v2-badges .v2-badge-rgpd .v2-badge-alt circle + path { stroke: #fff; }
+.v2-badges .v2-badge-mistral .v2-badge-alt-fill path { fill: #fa500f; stroke: none; }
+.v2-badges .v2-badge-europe .v2-badge-alt-stars { background: #003399; border-radius: 50%; }
+.v2-badges .v2-badge-europe .v2-badge-alt-stars circle { fill: #ffcc00; stroke: none; }
+.v2-badges .v2-badge-access .v2-badge-alt path, .v2-badges .v2-badge-access .v2-badge-alt circle { stroke: #b4562f; }
