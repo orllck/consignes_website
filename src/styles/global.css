@@ -147,12 +147,10 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-doc-paper { border: 1px solid var(--line); border-radius: 10px; padding: 18px; font-size: 12.5px; background: #fff; }
 .mq-doc-head { display: flex; justify-content: space-between; gap: 12px; }
 .mq-doc-meta { text-align: right; white-space: nowrap; }
-.mq-doc-client { margin: 14px 0 8px; }
 .mq-doc-lines { width: 100%; border-collapse: collapse; }
 .mq-doc-lines td { padding: 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
 .mq-doc-total td { font-weight: 600; }
 .mq-num { text-align: right; white-space: nowrap; padding-left: 12px; }
-.mq-mark { background: #fde2d6; color: var(--ink); border-radius: 4px; padding: 0 4px; display: inline-block; }
 
 /* Champs de sortie */
 .mq-fields { display: grid; gap: 6px; }
@@ -289,10 +287,6 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-expertise-label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 .mq-expertise p { margin: 0; font-weight: 600; color: var(--ink); }
 
-/* Étiquettes des champs : « à corriger » (proposition de l'agent) et « corrigé » */
-.mq-tag { grid-column: 3; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
-.mq-tag-wrong { background: #fbe3df; color: var(--bad); }
-.mq-tag-fixed { background: #e2f1e7; color: var(--good); }
 
 /* Icônes des champs, reprises du titre : crayon noir (à corriger), coche verte (validé) */
 .mq-icon { grid-column: 3; width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
