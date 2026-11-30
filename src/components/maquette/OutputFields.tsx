@@ -1,4 +1,4 @@
-// Sortie de l'agent (colonne de droite de l'écran de correction).
+// Fiche remplie par l'agent (colonne de droite de l'écran de correction).
 // Générique : les champs viennent du schéma de la fiche de tâche, les valeurs
 // de la sortie de l'agent. Le même composant sert pour une facture, un bail
 // ou un contrat (décision du 2026-11-28, issue #4).
@@ -12,16 +12,18 @@ type Props = {
   wrong?: string[];
   // champs corrigés (encadrés en vert)
   fixed?: string[];
+  // champs justes du premier coup (petite coche verte)
+  ok?: string[];
   // clic sur « Corriger » à côté d'un champ (absent = boutons masqués)
   onCorrect?: (cle: string) => void;
 };
 
-export default function OutputFields({ schema, values, wrong = [], fixed = [], onCorrect }: Props) {
+export default function OutputFields({ schema, values, wrong = [], fixed = [], ok = [], onCorrect }: Props) {
   return (
     <div className="mq-fields">
       {schema.map((f) => {
         // état visuel du champ : faux, corrigé ou normal
-        const state = wrong.includes(f.cle) ? 'is-wrong' : fixed.includes(f.cle) ? 'is-fixed' : '';
+        const state = wrong.includes(f.cle) ? 'is-wrong' : fixed.includes(f.cle) ? 'is-fixed' : ok.includes(f.cle) ? 'is-ok' : '';
         const value = values[f.cle];
         return (
           <div key={f.cle} className={`mq-field ${state}`}>

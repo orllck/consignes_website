@@ -17,7 +17,7 @@ const CONTACT_EMAIL = '';
 const faq = [
   {
     q: 'Faut-il une équipe technique chez nous ?',
-    r: "Non. Nous gérons toute la technique : branchement de vos outils, modèle d'IA, surveillance, mises à jour. Vos équipes s'occupent seulement de leurs cas d'usage et des corrections.",
+    r: "Non. Nous nous occupons de toute la technique : l'installation, le lien avec vos logiciels, le suivi au quotidien. Vos équipes, elles, se contentent de relire et de corriger.",
   },
   {
     q: "L'agent remplace-t-il nos collaborateurs ?",
@@ -25,19 +25,19 @@ const faq = [
   },
   {
     q: 'Comment l’agent apprend-il de nos corrections ?',
-    r: "Chaque correction de vos équipes devient une règle écrite et un cas de test. Avant qu'une règle parte en production, elle est rejouée sur tous les cas déjà validés. Si un seul cas change, elle est bloquée.",
+    r: "Chaque correction devient une consigne écrite. Avant de l'appliquer, l'agent la vérifie sur tous les documents que vos équipes ont déjà validés. Si un seul de ces documents changerait, la consigne est mise en attente et vous la précisez.",
   },
   {
     q: 'Combien de documents faut-il pour démarrer ?',
-    r: "Une vingtaine d'exemples réels, avec le résultat attendu. Vos équipes les valident ou les corrigent pendant la mise en route : ce sont les premiers cas de test.",
+    r: "Une vingtaine de vrais documents, avec ce que vous attendez en sortie. Dès le départ, l'agent sait lire une facture ou un contrat : ces exemples servent à lui apprendre vos habitudes à vous.",
   },
   {
-    q: 'Qui est propriétaire des règles et des cas de test ?',
-    r: 'Vous. La définition de la tâche, les règles et les cas de test vous appartiennent et sont exportables à tout moment.',
+    q: 'À qui appartiennent les consignes ?',
+    r: 'À vous. Les consignes et les exemples validés par vos équipes vous appartiennent, et vous pouvez les récupérer à tout moment.',
   },
   {
     q: 'Quels documents l’agent peut-il traiter ?',
-    r: "Des documents répétitifs que quelqu'un relit déjà chez vous : factures, contrats, bons de commande, dossiers clients, pièces comptables. Une tâche à la fois, définie avec vous.",
+    r: "Des documents répétitifs que quelqu'un relit déjà chez vous : factures, contrats, bons de commande, dossiers clients, pièces comptables. Un type de document à la fois, choisi avec vous.",
   },
 ];
 
@@ -45,7 +45,7 @@ const rdvHref = RDV_URL || '#contact';
 ---
 <Base
   title="Skopo | Vos équipes corrigent, l'agent apprend"
-  description="Une IA qui apprend de vos équipes : elles la corrigent dans une interface simple, chaque correction est testée, et on s'occupe de toute la technique."
+  description="Une IA qui apprend de vos équipes : elles la corrigent dans une interface simple, chaque correction est vérifiée, et on s'occupe de toute la technique."
 >
   <header class="nav">
     <div class="container nav-inner">
@@ -75,10 +75,10 @@ const rdvHref = RDV_URL || '#contact';
           <a class="btn btn-ghost" href={rdvHref}>Prendre rendez-vous</a>
         </div>
         <ul class="pillars">
-          <li><strong>Il apprend</strong><span>Chaque correction devient une règle.</span></li>
+          <li><strong>Il sait déjà lire vos documents</strong><span>Factures, contrats, bons de commande : il remplit seul l'essentiel.</span></li>
           <li><strong>Vos équipes le corrigent</strong><span>Dans une interface simple, sans rien connaître à l'IA.</span></li>
-          <li><strong>Chaque correction est testée</strong><span>Sur tous les cas déjà validés, avant d'être appliquée.</span></li>
-          <li><strong>On gère tout le reste</strong><span>Modèle, branchements, surveillance, mises à jour.</span></li>
+          <li><strong>Il apprend vos habitudes</strong><span>Chaque correction devient une consigne, vérifiée sur tout ce qui a déjà été validé.</span></li>
+          <li><strong>On gère tout le reste</strong><span>Installation, lien avec vos logiciels, suivi au quotidien.</span></li>
         </ul>
       </div>
     </section>
@@ -112,34 +112,35 @@ const rdvHref = RDV_URL || '#contact';
       <div class="container">
         <div class="section-head">
           <div class="kicker">Comment ça marche</div>
-          <h2>Un agent par tâche, qui apprend de vos équipes.</h2>
+          <h2>Il sait déjà faire. Vos équipes lui apprennent à faire comme chez vous.</h2>
         </div>
         <div class="grid-3 steps">
           <div class="card" style="background:#fff">
-            <h3>Vous choisissez une tâche</h3>
-            <p>Une tâche documentaire que vos équipes relisent déjà. Vous nous confiez une vingtaine d'exemples réels, avec le résultat attendu.</p>
+            <h3>Vous choisissez un type de document</h3>
+            <p>Des factures, des contrats, des commandes : des documents que vos équipes relisent déjà. Vous nous en confiez une vingtaine, avec ce que vous attendez.</p>
           </div>
           <div class="card" style="background:#fff">
             <h3>Vos équipes corrigent</h3>
             <p>L'agent propose, vos équipes valident ou corrigent dans une interface simple, sans rien connaître à l'IA.</p>
           </div>
           <div class="card" style="background:#fff">
-            <h3>Chaque correction devient un test</h3>
-            <p>La correction devient une règle et un cas de test. L'agent progresse à l'usage, et ce qui marchait continue de marcher.</p>
+            <h3>Il retient, sans rien défaire</h3>
+            <p>Chaque correction devient une consigne. Avant de l'appliquer, l'agent vérifie qu'elle ne change rien à ce que vos équipes ont déjà validé.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. Démonstration : la correction testée sur les cas validés -->
+    <!-- 4. Démonstration : une correction vérifiée sur les documents déjà validés -->
     <section id="demo">
       <div class="container">
         <div class="section-head">
           <div class="kicker">Démonstration</div>
-          <h2>Une correction ne part en production que si elle ne casse rien.</h2>
+          <h2>Une correction ne s'applique que si elle ne change rien à ce qui était déjà juste.</h2>
           <p class="lead" style="margin-top:16px">
-            Essayez : l'agent lit une facture d'un fournisseur allemand, quelqu'un de vos équipes corrige,
-            et la règle est rejouée sur tous les cas déjà validés avant d'être appliquée.
+            Essayez : l'agent lit la facture d'un imprimeur allemand et remplit tout seul la fiche,
+            numéro de TVA étranger compris. Il ne peut pas deviner une habitude propre à votre entreprise :
+            vos équipes la lui indiquent une fois, et il vérifie que cela ne change rien à ce qui était déjà juste.
           </p>
         </div>
         <div class="demo-stage">
@@ -147,8 +148,8 @@ const rdvHref = RDV_URL || '#contact';
         </div>
         <div class="demo-caption">
           <span>Données fictives</span>
-          <span>Une règle à la fois, rejouée sur tous les cas</span>
-          <span>Rien ne change en production sans votre accord</span>
+          <span>Chaque consigne est vérifiée sur tous les documents déjà validés</span>
+          <span>Rien ne change sans votre accord</span>
         </div>
       </div>
     </section>
@@ -162,12 +163,12 @@ const rdvHref = RDV_URL || '#contact';
         </div>
         <div class="grid-2">
           <div class="card" style="background:#fff">
-            <h3>Un modèle européen</h3>
-            <p>Le modèle d'IA utilisé par défaut est celui de Mistral AI, entreprise française. Un autre fournisseur est possible si vous le demandez.</p>
+            <h3>Une IA européenne</h3>
+            <p>Par défaut, l'IA utilisée est celle de Mistral AI, une entreprise française. Une autre est possible si vous le demandez.</p>
           </div>
           <div class="card" style="background:#fff">
             <h3>Aucun entraînement sur vos données</h3>
-            <p>Vos documents ne servent pas à entraîner le modèle.</p>
+            <p>Vos documents ne servent pas à entraîner l'IA.</p>
           </div>
           <div class="card" style="background:#fff">
             <h3>Vos fichiers restent dans vos outils</h3>
@@ -175,7 +176,7 @@ const rdvHref = RDV_URL || '#contact';
           </div>
           <div class="card" style="background:#fff">
             <h3>Tout vous appartient</h3>
-            <p>La définition de la tâche, vos règles et vos cas de test sont à vous, exportables à tout moment.</p>
+            <p>Les consignes et les exemples validés par vos équipes sont à vous, récupérables à tout moment.</p>
           </div>
         </div>
       </div>
@@ -189,13 +190,13 @@ const rdvHref = RDV_URL || '#contact';
           <div class="kicker">Qui est derrière</div>
           <h2>Un interlocuteur qui répond de l'agent, dans la durée.</h2>
           <p class="lead" style="margin-top:16px">
-            Je suis Loïck. Je construis et j'opère vos agents : données, intégrations, modèles d'IA, mise en production.
+            Je suis Loïck. J'installe votre agent, je le relie à vos logiciels et je m'en occupe au quotidien.
             Je ne livre pas un outil pour disparaître ensuite : je fais tourner l'agent avec vous, mois après mois.
           </p>
           <ul class="facts">
-            <li>L'agent tourne seul au quotidien, les pannes techniques sont gérées automatiquement.</li>
-            <li>Une intervention sous 48 heures ouvrées est prévue au contrat.</li>
-            <li>Vos équipes sont formées à l'interface pendant la mise en route.</li>
+            <li>L'agent travaille seul au quotidien. S'il rencontre un problème technique, il est relancé automatiquement.</li>
+            <li>Si vous avez besoin de moi, j'interviens sous 48 heures ouvrées, c'est écrit dans le contrat.</li>
+            <li>Vos équipes sont formées à l'interface dès le départ.</li>
           </ul>
         </div>
       </div>
@@ -224,9 +225,9 @@ const rdvHref = RDV_URL || '#contact';
       <div class="container">
         <div class="contact">
           <div class="kicker" style="color:rgba(255,255,255,.6)">Parlons-en</div>
-          <h2>Trente minutes pour voir si votre tâche s'y prête.</h2>
+          <h2>Trente minutes pour voir si vos documents s'y prêtent.</h2>
           <p class="lead" style="margin-top:16px">
-            Vous nous décrivez la tâche et vos documents. Nous vous disons franchement si un agent peut aider,
+            Vous nous décrivez vos documents et ce que vos équipes en font. Nous vous disons franchement si un agent peut aider,
             et sinon pourquoi.
           </p>
           <div class="cta-row">

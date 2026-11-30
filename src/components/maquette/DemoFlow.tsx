@@ -1,7 +1,10 @@
-// Démo interactive : l'agent lit une facture, l'expert corrige, la correction
-// devient une règle, la règle est rejouée sur tous les cas déjà validés.
-// Premier essai : un ancien cas casse, la règle est bloquée. L'expert la
-// précise : tout reste identique, la règle part en production.
+// Démo interactive, en langage métier :
+// 1. l'agent lit une facture et remplit presque tout seul ;
+// 2. un seul point relève d'une habitude de l'entreprise : l'équipe le corrige,
+//    la correction devient une consigne ;
+// 3. la consigne est vérifiée sur tous les documents déjà validés. Premier
+//    essai : elle changerait un ancien document, elle est mise en attente ;
+// 4. l'équipe la précise, rien d'autre ne change, la consigne s'applique.
 //
 // Le composant ne connaît pas les factures : il lit tout dans `data`
 // (même forme que src/data/demo-facture.json). La prop `autoplay` enchaîne
@@ -17,52 +20,59 @@ type DemoData = {
   document: DocumentData;
   schema: Field[];
   sortie_agent: Record<string, string>;
-  correction: { champs: Record<string, string>; regle_premiere: string; regle_precisee: string };
+  correction: {
+    champ_signale: string; // le champ que l'équipe corrige
+    constat: string; // phrase affichée à la lecture
+    bouton: string; // texte du bouton de correction
+    champs: Record<string, string>;
+    regle_premiere: string;
+    regle_precisee: string;
+  };
   rejeu_premiere: ReplayCase[];
 };
 
 // Les étapes de la démo, dans l'ordre
-type Step = 'lecture' | 'correction' | 'test1' | 'bloque' | 'precision' | 'test2' | 'production';
+type Step = 'lecture' | 'correction' | 'test1' | 'bloque' | 'precision' | 'test2' | 'applique';
 
 const STEPPER = [
   { label: 'Lecture', steps: ['lecture'] },
   { label: 'Correction', steps: ['correction', 'precision'] },
-  { label: 'Test sur les cas validés', steps: ['test1', 'bloque', 'test2'] },
-  { label: 'Production', steps: ['production'] },
+  { label: 'Vérification', steps: ['test1', 'bloque', 'test2'] },
+  { label: 'Appliqué', steps: ['applique'] },
 ];
 
 export default function DemoFlow({ data, autoplay = false }: { data: DemoData; autoplay?: boolean }) {
   const [step, setStep] = useState<Step>('lecture');
-  const [progress, setProgress] = useState(0); // nombre de cas déjà rejoués
+  const [progress, setProgress] = useState(0); // nombre de documents déjà vérifiés
 
-  // Sortie corrigée = sortie de l'agent + champs modifiés par l'expert
+  // Fiche corrigée = proposition de l'agent + champs modifiés par l'équipe
   const corrected = { ...data.sortie_agent, ...data.correction.champs };
   const changed = Object.keys(data.correction.champs);
-  const wrongField = 'siren';
+  const flagged = data.correction.champ_signale;
 
-  // Deuxième rejeu : tous les cas identiques, plus la facture du jour devenue cas de test
+  // Deuxième vérification : tout reste inchangé, et la facture du jour rejoint les exemples
   const secondCases: ReplayCase[] = [
     ...data.rejeu_premiere.map((c) => ({ cas: c.cas, statut: 'ok' as const })),
-    { cas: `${data.document.emetteur} (nouveau cas)`, statut: 'ok' },
+    { cas: `${data.document.emetteur} (ajoutée aux exemples)`, statut: 'ok' },
   ];
-  const cases = step === 'test2' || step === 'production' ? secondCases : data.rejeu_premiere;
+  const cases = step === 'test2' || step === 'applique' ? secondCases : data.rejeu_premiere;
   const broken = data.rejeu_premiere.filter((c) => c.statut === 'casse').length;
 
-  // Pendant un test, les cas sont rejoués un par un ; à la fin on passe au verdict
+  // Pendant une vérification, les documents passent un par un, puis le résultat tombe
   useEffect(() => {
     if (step !== 'test1' && step !== 'test2') return;
     if (progress < cases.length) {
       const t = setTimeout(() => setProgress(progress + 1), 160);
       return () => clearTimeout(t);
     }
-    const t = setTimeout(() => setStep(step === 'test1' ? 'bloque' : 'production'), 400);
+    const t = setTimeout(() => setStep(step === 'test1' ? 'bloque' : 'applique'), 400);
     return () => clearTimeout(t);
   }, [step, progress, cases.length]);
 
   // Mode vidéo : avance seul d'une étape à l'autre
   useEffect(() => {
     if (!autoplay) return;
-    const next: Partial<Record<Step, Step>> = { lecture: 'correction', correction: 'test1', bloque: 'precision', precision: 'test2', production: 'lecture' };
+    const next: Partial<Record<Step, Step>> = { lecture: 'correction', correction: 'test1', bloque: 'precision', precision: 'test2', applique: 'lecture' };
     const target = next[step];
     if (!target) return;
     const t = setTimeout(() => go(target), 3200);
@@ -75,11 +85,13 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
   }
 
   const activeIndex = STEPPER.findIndex((x) => x.steps.includes(step));
-  const showReplay = ['test1', 'bloque', 'test2', 'production'].includes(step);
+  const showList = ['test1', 'bloque', 'test2', 'applique'].includes(step);
+  // À la lecture, tous les champs sauf celui à corriger sont marqués justes
+  const okFields = step === 'lecture' ? data.schema.map((f) => f.cle).filter((k) => k !== flagged) : [];
 
   return (
     <div className="mq-app" aria-live="polite">
-      {/* Barre d'application : nom de la tâche et étapes */}
+      {/* Barre du haut : nom du travail confié à l'agent, et étapes */}
       <div className="mq-bar">
         <span className="mq-bar-title">
           <span className="mq-dot" /> Agent · {data.tache}
@@ -94,69 +106,68 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
       </div>
 
       <div className="mq-body">
-        {/* Gauche : le document, ou la liste des cas pendant un test */}
+        {/* Gauche : la facture, ou la liste des documents pendant une vérification */}
         <div className="mq-col">
-          {showReplay ? (
+          {showList ? (
             <>
-              <div className="mq-col-title">Cas déjà validés par vos équipes</div>
-              <ReplayList cases={cases} progress={step === 'bloque' || step === 'production' ? cases.length : progress} />
+              <div className="mq-col-title">Documents déjà validés par vos équipes</div>
+              <ReplayList cases={cases} progress={step === 'bloque' || step === 'applique' ? cases.length : progress} />
             </>
           ) : (
-            <DocumentPreview doc={data.document} highlight={step === 'lecture'} />
+            <DocumentPreview doc={data.document} highlight={false} />
           )}
         </div>
 
-        {/* Droite : sortie de l'agent, puis panneau de l'étape en cours */}
+        {/* Droite : la fiche remplie, puis l'action en cours */}
         <div className="mq-col">
-          <div className="mq-col-title">{step === 'lecture' ? 'Proposé par l’agent' : 'Après correction'}</div>
+          <div className="mq-col-title">{step === 'lecture' ? 'Rempli par l’agent' : 'Après correction'}</div>
           <OutputFields
             schema={data.schema}
             values={step === 'lecture' ? data.sortie_agent : corrected}
-            wrong={step === 'lecture' ? [wrongField] : []}
+            wrong={step === 'lecture' ? [flagged] : []}
             fixed={step === 'lecture' ? [] : changed}
+            ok={okFields}
           />
 
           <div className="mq-panel">
             {step === 'lecture' && (
               <>
-                <p>L’agent a mis le numéro de TVA allemand dans le champ SIREN. Vos équipes le corrigent en un clic.</p>
-                <button className="mq-btn" onClick={() => go('correction')}>Corriger le SIREN</button>
+                <p>{data.correction.constat}</p>
+                <button className="mq-btn" onClick={() => go('correction')}>{data.correction.bouton}</button>
               </>
             )}
 
             {step === 'correction' && (
               <>
-                <div className="mq-rule-label">Règle tirée de la correction</div>
+                <div className="mq-rule-label">Consigne retenue</div>
                 <p className="mq-rule">{data.correction.regle_premiere}</p>
-                <button className="mq-btn" onClick={() => go('test1')}>Tester sur les cas validés</button>
+                <button className="mq-btn" onClick={() => go('test1')}>Vérifier sur les documents déjà validés</button>
               </>
             )}
 
-            {step === 'test1' && <p className="mq-muted">Rejeu des cas validés…</p>}
+            {(step === 'test1' || step === 'test2') && <p className="mq-muted">Vérification en cours…</p>}
 
             {step === 'bloque' && (
               <>
                 <p className="mq-verdict is-bad">
-                  Règle bloquée : {broken} cas déjà validé changerait. Rien ne part en production.
+                  Consigne mise en attente : elle changerait {broken} document déjà validé. Rien n’est appliqué.
                 </p>
-                <button className="mq-btn" onClick={() => go('precision')}>Préciser la règle</button>
+                <button className="mq-btn" onClick={() => go('precision')}>Préciser la consigne</button>
               </>
             )}
 
             {step === 'precision' && (
               <>
-                <div className="mq-rule-label">Règle précisée par vos équipes</div>
+                <div className="mq-rule-label">Consigne précisée</div>
                 <p className="mq-rule">{data.correction.regle_precisee}</p>
-                <button className="mq-btn" onClick={() => go('test2')}>Relancer le test</button>
+                <button className="mq-btn" onClick={() => go('test2')}>Vérifier à nouveau</button>
               </>
             )}
 
-            {step === 'test2' && <p className="mq-muted">Rejeu des cas validés…</p>}
-
-            {step === 'production' && (
+            {step === 'applique' && (
               <>
                 <p className="mq-verdict is-good">
-                  Tous les cas restent identiques. La règle part en production, et cette facture devient un nouveau cas de test.
+                  Aucun document déjà validé ne change. La consigne s’applique désormais à toutes vos factures.
                 </p>
                 <button className="mq-btn mq-btn-ghost" onClick={() => go('lecture')}>Revoir la démo</button>
               </>

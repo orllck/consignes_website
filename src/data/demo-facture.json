@@ -10,50 +10,129 @@
     "numero": "2026-0418",
     "date": "12/11/2026",
     "lignes": [
-      { "libelle": "Plaquettes commerciales, 500 ex.", "montant": "860,00 €" },
-      { "libelle": "Papier à en-tête, 2 000 ex.", "montant": "380,00 €" }
+      {
+        "libelle": "Plaquettes pour le salon Batimat, 500 ex.",
+        "montant": "860,00 €"
+      },
+      {
+        "libelle": "Kakémonos pour le salon Batimat, 2 ex.",
+        "montant": "380,00 €"
+      }
     ],
     "total_ht": "1 240,00 €",
     "mention": "Autoliquidation, article 196 de la directive 2006/112/CE",
     "total_ttc": "1 240,00 €"
   },
   "schema": [
-    { "cle": "fournisseur", "libelle": "Fournisseur" },
-    { "cle": "pays", "libelle": "Pays" },
-    { "cle": "siren", "libelle": "SIREN" },
-    { "cle": "tva_intracom", "libelle": "TVA intracommunautaire" },
-    { "cle": "numero", "libelle": "N° de facture" },
-    { "cle": "date", "libelle": "Date" },
-    { "cle": "montant_ht", "libelle": "Montant HT" },
-    { "cle": "compte", "libelle": "Compte de charge" }
+    {
+      "cle": "fournisseur",
+      "libelle": "Fournisseur"
+    },
+    {
+      "cle": "pays",
+      "libelle": "Pays"
+    },
+    {
+      "cle": "siren",
+      "libelle": "SIREN"
+    },
+    {
+      "cle": "tva_intracom",
+      "libelle": "N° de TVA"
+    },
+    {
+      "cle": "numero",
+      "libelle": "N° de facture"
+    },
+    {
+      "cle": "date",
+      "libelle": "Date"
+    },
+    {
+      "cle": "montant_ht",
+      "libelle": "Montant HT"
+    },
+    {
+      "cle": "tva",
+      "libelle": "TVA"
+    },
+    {
+      "cle": "compte",
+      "libelle": "Compte comptable"
+    }
   ],
   "sortie_agent": {
     "fournisseur": "Kessler Druck GmbH",
     "pays": "Allemagne",
-    "siren": "DE287450113",
-    "tva_intracom": "",
+    "siren": "Sans objet, fournisseur étranger",
+    "tva_intracom": "DE287450113",
     "numero": "2026-0418",
     "date": "12/11/2026",
     "montant_ht": "1 240,00 €",
+    "tva": "Autoliquidation, 0,00 €",
     "compte": "6236 Catalogues et imprimés"
   },
   "correction": {
-    "champs": { "siren": "", "tva_intracom": "DE287450113" },
-    "regle_premiere": "Si la facture porte un numéro de TVA intracommunautaire, ne pas remplir le SIREN.",
-    "regle_precisee": "Le SIREN ne concerne que les fournisseurs français. Pour un fournisseur étranger, son numéro va dans « TVA intracommunautaire » et le SIREN reste vide."
+    "champ_signale": "compte",
+    "constat": "L'agent a tout rempli seul, y compris le numéro de TVA allemand et l'autoliquidation. Un seul point relève d'une habitude de votre entreprise : chez vous, ce qui sert aux salons va en « Foires et expositions ».",
+    "bouton": "Corriger le compte",
+    "champs": {
+      "compte": "6233 Foires et expositions"
+    },
+    "regle_premiere": "Les imprimés vont en 6233 Foires et expositions.",
+    "regle_precisee": "Les imprimés commandés pour un salon vont en 6233 Foires et expositions. Les autres imprimés restent en 6236."
   },
   "rejeu_premiere": [
-    { "cas": "Imprimerie Martin, Rennes", "statut": "casse", "champ": "SIREN", "avant": "443 219 876", "apres": "(vide)" },
-    { "cas": "Bureau Vallée, Lyon 3e", "statut": "ok" },
-    { "cas": "OVHcloud, Roubaix", "statut": "ok" },
-    { "cas": "Studio Graphik, Bruxelles", "statut": "ok" },
-    { "cas": "Transports Ferrand, Vienne", "statut": "ok" },
-    { "cas": "Orange Business, abonnement", "statut": "ok" },
-    { "cas": "Avoir Martin, n° A-112", "statut": "ok" },
-    { "cas": "Notaires Associés, Grenoble", "statut": "ok" },
-    { "cas": "Lyreco, fournitures", "statut": "ok" },
-    { "cas": "Amazon Business EU, Luxembourg", "statut": "ok" },
-    { "cas": "EDF, électricité", "statut": "ok" },
-    { "cas": "Expert Traduction, Lausanne", "statut": "ok" }
+    {
+      "cas": "Imprimerie Martin, papier à en-tête",
+      "statut": "casse",
+      "champ": "Compte comptable",
+      "avant": "6236 Catalogues et imprimés",
+      "apres": "6233 Foires et expositions"
+    },
+    {
+      "cas": "Bureau Vallée, Lyon 3e",
+      "statut": "ok"
+    },
+    {
+      "cas": "OVHcloud, Roubaix",
+      "statut": "ok"
+    },
+    {
+      "cas": "Studio Graphik, Bruxelles",
+      "statut": "ok"
+    },
+    {
+      "cas": "Transports Ferrand, Vienne",
+      "statut": "ok"
+    },
+    {
+      "cas": "Orange Business, abonnement",
+      "statut": "ok"
+    },
+    {
+      "cas": "Avoir Martin, n° A-112",
+      "statut": "ok"
+    },
+    {
+      "cas": "Notaires Associés, Grenoble",
+      "statut": "ok"
+    },
+    {
+      "cas": "Lyreco, fournitures",
+      "statut": "ok"
+    },
+    {
+      "cas": "Amazon Business EU, Luxembourg",
+      "statut": "ok"
+    },
+    {
+      "cas": "EDF, électricité",
+      "statut": "ok"
+    },
+    {
+      "cas": "Expert Traduction, Lausanne",
+      "statut": "ok"
+    }
   ]
 }
