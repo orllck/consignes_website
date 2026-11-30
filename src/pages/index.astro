@@ -103,6 +103,20 @@ const frictions = [
         <div class="v2-ctas">
           <a class="v2-btn v2-btn-dark" href={rdvHref}>Prendre rendez-vous</a>
         </div>
+        <!-- Engagements, présentés comme des badges. Uniquement ce qui est vrai aujourd'hui :
+             ce ne sont pas des certifications. À ajouter quand ce sera vrai :
+             « Hébergement en Europe » (serveur européen en place) et
+             « Contrat RGPD article 28 » (trame de contrat validée par l'avocat). -->
+        <ul class="v2-badges" aria-label="Nos engagements">
+          {[
+            'IA européenne (Mistral AI)',
+            "Vos données n'entraînent pas l'IA",
+            'Fichiers laissés chez vous',
+            'Consignes exportables',
+          ].map((b) => (
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" /><path d="M9 12l2 2 4-4" /></svg>{b}</li>
+          ))}
+        </ul>
       </div>
 
       <!-- Grand cadre produit : la démo interactive -->

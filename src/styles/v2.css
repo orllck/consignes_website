@@ -170,3 +170,8 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
   #securite .v2-grid4::-webkit-scrollbar { display: none; }
   #securite .v2-card { flex: 0 0 min(260px, 72vw); scroll-snap-align: start; }
 }
+
+/* Badges d'engagement sous le bouton de l'en-tête (pas des certifications) */
+.v2-badges { list-style: none; padding: 0; margin: 28px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; max-width: 960px; }
+.v2-badges li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--v2-gray); font-size: 13.5px; font-weight: 600; color: var(--ink-2); }
+.v2-badges svg { width: 18px; height: 18px; fill: none; stroke: #2f7d4f; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
