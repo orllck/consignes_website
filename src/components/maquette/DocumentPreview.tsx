@@ -1,61 +1,51 @@
-// Aperçu du document reçu par l'agent (colonne de gauche de l'écran de correction).
-// Il affiche une facture à partir de l'objet « document » des données de démo.
-// Rien de propre à une tâche ici : seulement des libellés et des lignes.
+// Aperçu du document reçu par l'agent (colonne de gauche de l'écran).
+// Générique : une facture, un ticket, un contrat, un bail ou un e-mail
+// s'affichent de la même façon : un titre, des informations en haut à droite,
+// puis des lignes (avec ou sans montant à droite).
 
-type Line = { libelle: string; montant: string };
+type Line = {
+  texte: string;
+  valeur?: string; // montant ou valeur alignée à droite
+  fort?: boolean; // ligne en gras (total)
+  discret?: boolean; // ligne en gris (mention secondaire)
+};
 
 export type DocumentData = {
   fichier: string;
-  emetteur: string;
-  adresse: string;
-  identifiant: string;
-  client: string;
-  numero: string;
-  date: string;
+  titre: string;
+  sous_titre?: string[];
+  meta?: string[];
   lignes: Line[];
-  total_ht: string;
-  mention: string;
-  total_ttc: string;
 };
 
-// highlight : vrai quand on veut attirer l'oeil sur l'identifiant du fournisseur
-export default function DocumentPreview({ doc, highlight }: { doc: DocumentData; highlight: boolean }) {
+export default function DocumentPreview({ doc }: { doc: DocumentData }) {
   return (
     <div className="mq-doc">
       <div className="mq-doc-file">{doc.fichier}</div>
       <div className="mq-doc-paper">
         <div className="mq-doc-head">
           <div>
-            <strong>{doc.emetteur}</strong>
-            <div className="mq-muted">{doc.adresse}</div>
-            {/* L'identifiant est surligné au moment de l'erreur */}
-            <div className={highlight ? 'mq-mark' : 'mq-muted'}>{doc.identifiant}</div>
+            <strong>{doc.titre}</strong>
+            {doc.sous_titre?.map((s) => (
+              <div key={s} className="mq-muted">{s}</div>
+            ))}
           </div>
-          <div className="mq-doc-meta">
-            <div>Facture {doc.numero}</div>
-            <div className="mq-muted">{doc.date}</div>
-          </div>
+          {doc.meta && (
+            <div className="mq-doc-meta">
+              {doc.meta.map((m, i) => (
+                <div key={m} className={i ? 'mq-muted' : ''}>{m}</div>
+              ))}
+            </div>
+          )}
         </div>
-        <div className="mq-muted mq-doc-client">Facturé à : {doc.client}</div>
         <table className="mq-doc-lines">
           <tbody>
             {doc.lignes.map((l) => (
-              <tr key={l.libelle}>
-                <td>{l.libelle}</td>
-                <td className="mq-num">{l.montant}</td>
+              <tr key={l.texte} className={l.fort ? 'mq-doc-total' : ''}>
+                <td className={l.discret ? 'mq-muted' : ''} colSpan={l.valeur ? 1 : 2}>{l.texte}</td>
+                {l.valeur && <td className="mq-num">{l.valeur}</td>}
               </tr>
             ))}
-            <tr className="mq-doc-total">
-              <td>Total HT</td>
-              <td className="mq-num">{doc.total_ht}</td>
-            </tr>
-            <tr>
-              <td className="mq-muted" colSpan={2}>{doc.mention}</td>
-            </tr>
-            <tr className="mq-doc-total">
-              <td>Total TTC</td>
-              <td className="mq-num">{doc.total_ttc}</td>
-            </tr>
           </tbody>
         </table>
       </div>

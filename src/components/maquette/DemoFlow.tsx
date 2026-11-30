@@ -28,7 +28,8 @@ type DemoData = {
     regle_premiere: string;
     regle_precisee: string;
   };
-  rejeu_premiere: ReplayCase[];
+  deja_valides: ReplayCase[]; // documents déjà validés, et ce qui changerait avec la première consigne
+  documents: string; // « vos factures », « vos contrats »... pour le message final
 };
 
 // Les étapes de la démo, dans l'ordre
@@ -52,11 +53,11 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
 
   // Deuxième vérification : tout reste inchangé, et la facture du jour rejoint les exemples
   const secondCases: ReplayCase[] = [
-    ...data.rejeu_premiere.map((c) => ({ cas: c.cas, statut: 'ok' as const })),
-    { cas: `${data.document.emetteur} (ajoutée aux exemples)`, statut: 'ok' },
+    ...data.deja_valides.map((c) => ({ cas: c.cas, statut: 'ok' as const })),
+    { cas: `${data.document.titre} (ajouté aux exemples)`, statut: 'ok' },
   ];
-  const cases = step === 'test2' || step === 'applique' ? secondCases : data.rejeu_premiere;
-  const broken = data.rejeu_premiere.filter((c) => c.statut === 'casse').length;
+  const cases = step === 'test2' || step === 'applique' ? secondCases : data.deja_valides;
+  const broken = data.deja_valides.filter((c) => c.statut === 'casse').length;
 
   // Pendant une vérification, les documents passent un par un, puis le résultat tombe
   useEffect(() => {
@@ -114,7 +115,7 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
               <ReplayList cases={cases} progress={step === 'bloque' || step === 'applique' ? cases.length : progress} />
             </>
           ) : (
-            <DocumentPreview doc={data.document} highlight={false} />
+            <DocumentPreview doc={data.document} />
           )}
         </div>
 
@@ -167,7 +168,7 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
             {step === 'applique' && (
               <>
                 <p className="mq-verdict is-good">
-                  Aucun document déjà validé ne change. La consigne s’applique désormais à toutes vos factures.
+                  Aucun document déjà validé ne change. La consigne s’applique désormais à {data.documents}.
                 </p>
                 <button className="mq-btn mq-btn-ghost" onClick={() => go('lecture')}>Revoir la démo</button>
               </>

@@ -5,8 +5,8 @@
 // Règles de contenu : aucun chiffre ni prix, ton « accélérer les équipes,
 // pas les remplacer », aucun tiret cadratin, vouvoiement.
 import Base from '../layouts/Base.astro';
-import DemoFlow from '../components/maquette/DemoFlow';
-import demo from '../data/demo-facture.json';
+import UseCaseCarousel from '../components/maquette/UseCaseCarousel';
+import demo from '../data/demo-cas.json';
 
 // À RENSEIGNER par Loïck : lien de prise de rendez-vous (Calendly ou autre)
 // et adresse de contact. Tant qu'ils sont vides, le bouton renvoie vers #contact.
@@ -136,15 +136,14 @@ const rdvHref = RDV_URL || '#contact';
       <div class="container">
         <div class="section-head">
           <div class="kicker">Démonstration</div>
-          <h2>Une correction ne s'applique que si elle ne change rien à ce qui était déjà juste.</h2>
+          <h2>Choisissez vos documents. Corrigez. Il retient.</h2>
           <p class="lead" style="margin-top:16px">
-            Essayez : l'agent lit la facture d'un imprimeur allemand et remplit tout seul la fiche,
-            numéro de TVA étranger compris. Il ne peut pas deviner une habitude propre à votre entreprise :
-            vos équipes la lui indiquent une fois, et il vérifie que cela ne change rien à ce qui était déjà juste.
+            Dans chaque cas, l'agent fait seul l'essentiel. Il ne peut pas deviner les habitudes de votre entreprise :
+            vos équipes les lui indiquent une fois, et une correction ne s'applique que si elle ne change rien à ce qui était déjà juste.
           </p>
         </div>
         <div class="demo-stage">
-          <DemoFlow client:visible data={demo} />
+          <UseCaseCarousel client:visible cases={demo.cas} />
         </div>
         <div class="demo-caption">
           <span>Données fictives</span>

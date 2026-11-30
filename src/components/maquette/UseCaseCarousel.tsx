@@ -1,0 +1,56 @@
+// Carrousel des cas d'usage : un onglet par type de document (factures,
+// notes de frais, contrats, baux, messages clients). Chaque prospect doit
+// pouvoir se reconnaître dans l'un d'eux.
+//
+// Changer d'onglet remonte une démo neuve (clé `key`), qui repart de la
+// lecture du document. Les données viennent de src/data/demo-cas.json.
+
+import { useState } from 'react';
+import DemoFlow from './DemoFlow';
+
+type UseCase = {
+  id: string;
+  onglet: string; // nom de l'onglet
+  equipe: string; // équipe concernée, affichée sous l'onglet
+  intro: string; // phrase qui présente le cas
+  [key: string]: any; // le reste est lu par DemoFlow
+};
+
+export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
+  const [index, setIndex] = useState(0);
+  const current = cases[index];
+
+  // Passer au cas précédent ou suivant, en boucle
+  const move = (delta: number) => setIndex((index + delta + cases.length) % cases.length);
+
+  return (
+    <div className="uc">
+      {/* Onglets : défilent horizontalement sur mobile */}
+      <div className="uc-tabs" role="tablist" aria-label="Cas d'usage">
+        {cases.map((c, i) => (
+          <button
+            key={c.id}
+            role="tab"
+            aria-selected={i === index}
+            className={i === index ? 'uc-tab is-active' : 'uc-tab'}
+            onClick={() => setIndex(i)}
+          >
+            <span className="uc-tab-name">{c.onglet}</span>
+            <span className="uc-tab-team">{c.equipe}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="uc-intro">
+        <p>{current.intro}</p>
+        <div className="uc-arrows">
+          <button aria-label="Cas précédent" onClick={() => move(-1)}>←</button>
+          <span>{index + 1} / {cases.length}</span>
+          <button aria-label="Cas suivant" onClick={() => move(1)}>→</button>
+        </div>
+      </div>
+
+      <DemoFlow key={current.id} data={current as any} />
+    </div>
+  );
+}
