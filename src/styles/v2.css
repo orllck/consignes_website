@@ -190,3 +190,17 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 #securite .v2-card h3 { margin-top: 4px; }
 #securite .v2-card p { margin: 8px 0 0; }
 @media (max-width: 700px) { #securite .v2-grid4 { grid-template-columns: 1fr; } #securite .v2-card { flex: none; } }
+
+/* Animation du cycle correction -> agent -> validé, sur les tuiles du titre.
+   Un tour dure 3,6 s : la tuile 1 s'allume, le trait se remplit, la tuile 2, le trait, la tuile 3. */
+.v2-tiles { align-items: center; gap: 10px; }
+.v2-step { display: inline-flex; animation: v2-pop 3.6s ease-in-out infinite; }
+.v2-step-2 { animation-delay: 1.2s; }
+.v2-step-3 { animation-delay: 2.4s; }
+@keyframes v2-pop { 0%, 30%, 100% { transform: translateY(0) scale(1); } 12% { transform: translateY(-6px) scale(1.08); } }
+.v2-link { position: relative; width: 34px; height: 3px; border-radius: 2px; background: #ebe6e0; overflow: hidden; }
+.v2-link::after { content: ''; position: absolute; inset: 0; border-radius: 2px; background: #b4562f; transform: scaleX(0); transform-origin: left; animation: v2-fill 3.6s ease-in-out infinite; }
+.v2-link-2::after { animation-delay: 1.2s; }
+@keyframes v2-fill { 0%, 8% { transform: scaleX(0); opacity: 1; } 30% { transform: scaleX(1); opacity: 1; } 80% { transform: scaleX(1); opacity: 0; } 100% { transform: scaleX(0); opacity: 0; } }
+@media (max-width: 640px) { .v2-link { width: 22px; } }
+@media (prefers-reduced-motion: reduce) { .v2-step, .v2-link::after { animation: none; } .v2-link::after { transform: scaleX(1); } }

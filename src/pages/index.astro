@@ -92,8 +92,16 @@ const frictions = [
     <!-- 1. Promesse, centrée, avec des tuiles d'icônes dans le titre -->
     <section class="v2-hero">
       <div class="v2-wrap">
-        <!-- Les trois tuiles, alignées au-dessus du titre : corriger, Skopo, valider -->
-        <div class="v2-tiles"><Tile kind="pen" /><Tile kind="skopo" /><Tile kind="check" /></div>
+        <!-- Les trois tuiles, alignées au-dessus du titre : corriger, Skopo, valider.
+             Animation légère en boucle : chaque tuile s'allume à son tour, reliée à la
+             suivante par un trait qui se remplit (correction, puis l'agent, puis validé). -->
+        <div class="v2-tiles">
+          <span class="v2-step v2-step-1"><Tile kind="pen" /></span>
+          <span class="v2-link v2-link-1" aria-hidden="true"></span>
+          <span class="v2-step v2-step-2"><Tile kind="skopo" /></span>
+          <span class="v2-link v2-link-2" aria-hidden="true"></span>
+          <span class="v2-step v2-step-3"><Tile kind="check" /></span>
+        </div>
         <h1>Votre expertise métier, <br />retenue pour de bon par l'agent IA.</h1>
         <p class="v2-sub">
           Un agent IA dédié à chaque tâche. <br />
