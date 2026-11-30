@@ -1,6 +1,7 @@
 ---
 // Bande « Pour les équipes métier » : des exemples d'équipes, chacune avec une
-// petite icône de son métier, qui défilent seules de gauche à droite.
+// petite icône de son métier, sur deux lignes qui défilent seules en sens
+// contraires (la ligne du haut vers la droite, celle du bas vers la gauche).
 // Les icônes sont dessinées en SVG (traits fins), comme le reste du site.
 
 // d = tracé SVG de l'icône, dans un carré de 24 x 24
@@ -16,31 +17,41 @@ const teams = [
   { name: 'Assurance et sinistres', d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4' },
   { name: 'Conformité', d: 'M8 4h8v3H8z M6 6h12v15H6z M9 12l2 2 4-4 M9 17h6' },
   { name: 'Logistique', d: 'M3 7h11v10H3z M14 10h4l3 3v4h-7 M7 19a1.5 1.5 0 1 0 0-.1 M17 19a1.5 1.5 0 1 0 0-.1' },
+  { name: 'Paie', d: 'M3 7h18v11H3z M3 11h18 M7 15h3' },
+  { name: 'Contrôle de gestion', d: 'M12 3a9 9 0 1 0 9 9h-9z M14 3.2A8 8 0 0 1 20.8 10H14z' },
+  { name: 'Qualité', d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z' },
 ];
+// Deux lignes : la première moitié en haut, le reste en bas
+const rows = [teams.slice(0, 7), teams.slice(7)];
 ---
 <div class="tm">
   <p class="tm-label">Pour les équipes métier</p>
-  <div class="tm-window">
-    <!-- La liste est écrite deux fois pour que la boucle ne se voie pas ; la copie est masquée aux lecteurs d'écran -->
-    <div class="tm-track">
-      {[0, 1].map((copy) => teams.map((t) => (
-        <span class="tm-pill" aria-hidden={copy === 1 ? 'true' : undefined}>
-          <svg viewBox="0 0 24 24"><path d={t.d} /></svg>
-          {t.name}
-        </span>
-      )))}
+  {rows.map((row, r) => (
+    <div class="tm-window">
+      <!-- La ligne est écrite quatre fois (deux moitiés identiques) pour que la boucle ne se voie pas, même sur grand écran ; la copie est masquée aux lecteurs d'écran -->
+      <div class={r === 0 ? 'tm-track' : 'tm-track tm-reverse'}>
+        {[0, 1, 2, 3].map((copy) => row.map((t) => (
+          <span class="tm-pill" aria-hidden={copy > 0 ? 'true' : undefined}>
+            <svg viewBox="0 0 24 24"><path d={t.d} /></svg>
+            {t.name}
+          </span>
+        )))}
+      </div>
     </div>
-  </div>
+  ))}
 </div>
 
 <style>
   .tm { margin-top: 40px; }
   .tm-label { text-align: center; color: #6f6b64; font-size: 14px; margin: 0 0 16px; }
   .tm-window { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-  .tm-track { display: flex; gap: 12px; width: max-content; animation: tm-slide 45s linear infinite; }
+  .tm-track { display: flex; gap: 12px; width: max-content; animation: tm-slide 80s linear infinite; }
   .tm-window:hover .tm-track { animation-play-state: paused; }
   /* Défilement de gauche à droite : la piste glisse de -50 % à 0 */
   @keyframes tm-slide { from { transform: translateX(calc(-50% - 6px)); } to { transform: translateX(0); } }
+  /* Ligne du bas : même mouvement, joué à l'envers (de droite à gauche) */
+  .tm-reverse { animation-direction: reverse; animation-duration: 70s; }
+  .tm-window + .tm-window { margin-top: 10px; }
   .tm-pill { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 12px; border-radius: 999px; background: transparent; font-weight: 600; font-size: 15px; white-space: nowrap; }
   .tm-pill svg { width: 22px; height: 22px; padding: 5px; box-sizing: content-box; border-radius: 9px; background: rgba(180, 86, 47, .1); }
   .tm-pill path { fill: none; stroke: #b4562f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
