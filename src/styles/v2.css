@@ -5,7 +5,7 @@
    Ce fichier s'ajoute à global.css, qui garde les styles de la démo (mq-, uc-). */
 
 :root {
-  --v2-gray: #f4f3f1;
+  --v2-gray: #f9f8f6; /* gris clair de tous les fonds gris du site */
   --v2-gray-2: #ebe9e5;
   --v2-text-2: #6f6b64;
 }
@@ -457,6 +457,3 @@ html, body { overflow-x: clip; }
 .v2-cta:hover .v2-cta-rec, .v2-cta:focus-visible .v2-cta-rec { animation: v2-rec 1.1s ease-in-out .3s infinite; }
 @keyframes v2-rec { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .v2-cta:hover .v2-cta-rec { animation: none; opacity: 1; } }
-
-/* Cadre de la démo : gris plus clair que le reste des fonds gris */
-#demo.v2-frame { background: #f9f8f6; }
