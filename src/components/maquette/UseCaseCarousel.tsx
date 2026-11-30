@@ -36,10 +36,10 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
       <div className="uc-tabs" role="tablist" aria-label="Cas d'usage">
         {cases.map((c, i) => (
           <button
-            key={c.id}
             role="tab"
             aria-selected={i === index}
-            className={i === index ? 'uc-tab is-active' : 'uc-tab'}
+            key={i === index ? `${c.id}-on` : c.id}
+            className={i === index ? 'uc-tab is-active uc-tab-pop' : 'uc-tab'}
             onClick={() => setIndex(i)}
           >
             <svg className="uc-tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={c.icone} /></svg>
@@ -51,7 +51,9 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
         ))}
       </div>
 
-      <div className="uc-intro">
+      {/* key = id du cas : à chaque changement, ce bloc et la démo sont recréés,
+          ce qui rejoue leur animation d'entrée (glissement depuis la droite) */}
+      <div className="uc-intro uc-enter" key={`intro-${current.id}`}>
         <p>{current.intro}</p>
         <div className="uc-arrows">
           <button aria-label="Cas précédent" onClick={() => move(-1)}>←</button>
@@ -60,7 +62,9 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
         </div>
       </div>
 
-      <DemoFlow key={current.id} data={current as any} autoCorrect={auto} onAutoDone={() => auto && move(1)} />
+      <div className="uc-enter uc-enter-late" key={`demo-${current.id}`}>
+        <DemoFlow data={current as any} autoCorrect={auto} onAutoDone={() => auto && move(1)} />
+      </div>
     </div>
   );
 }

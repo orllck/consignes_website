@@ -306,3 +306,12 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-field.is-typing .mq-field-value::after { content: ''; display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -2px; background: var(--accent); animation: mq-caret .8s steps(1) infinite; }
 @keyframes mq-caret { 50% { opacity: 0; } }
 .mq-field.is-fixed { transition: background .3s, border-color .3s; }
+
+/* Changement d'exemple dans la démo : le nouveau cas glisse depuis la droite,
+   et l'onglet qui devient actif fait un petit rebond, pour qu'on voie bien le passage. */
+.uc-enter { animation: uc-in .55s cubic-bezier(.2, .7, .2, 1) both; }
+.uc-enter-late { animation-delay: .08s; }
+@keyframes uc-in { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+.uc-tab-pop { animation: uc-pop .45s ease-out; }
+@keyframes uc-pop { 0% { transform: scale(.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .uc-enter, .uc-tab-pop { animation: none; } }
