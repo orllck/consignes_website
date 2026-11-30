@@ -21,15 +21,15 @@ const faq = [
   },
   {
     q: "L'agent remplace-t-il nos collaborateurs ?",
-    r: "Non. Il prépare, votre expert valide. Il prend en charge la lecture et la saisie répétitives pour que vos équipes passent leur temps sur ce qui demande leur jugement.",
+    r: "Non. Il prépare, vos équipes valident. Il prend en charge la lecture et la saisie répétitives pour que vos équipes passent leur temps sur ce qui demande leur jugement.",
   },
   {
     q: 'Comment l’agent apprend-il de nos corrections ?',
-    r: "Chaque correction de votre expert devient une règle écrite et un cas de test. Avant qu'une règle parte en production, elle est rejouée sur tous les cas déjà validés. Si un seul cas change, elle est bloquée.",
+    r: "Chaque correction de vos équipes devient une règle écrite et un cas de test. Avant qu'une règle parte en production, elle est rejouée sur tous les cas déjà validés. Si un seul cas change, elle est bloquée.",
   },
   {
     q: 'Combien de documents faut-il pour démarrer ?',
-    r: "Une vingtaine d'exemples réels, avec le résultat attendu. Votre expert les valide ou les corrige pendant la mise en route : ce sont les premiers cas de test.",
+    r: "Une vingtaine d'exemples réels, avec le résultat attendu. Vos équipes les valident ou les corrigent pendant la mise en route : ce sont les premiers cas de test.",
   },
   {
     q: 'Qui est propriétaire des règles et des cas de test ?',
@@ -37,7 +37,7 @@ const faq = [
   },
   {
     q: 'Quels documents l’agent peut-il traiter ?',
-    r: "Des documents longs et répétitifs qu'un expert relit déjà : factures, contrats, baux, pièces comptables ou juridiques. Une tâche à la fois, définie avec vous.",
+    r: "Des documents répétitifs que quelqu'un relit déjà chez vous : factures, contrats, bons de commande, dossiers clients, pièces comptables. Une tâche à la fois, définie avec vous.",
   },
 ];
 
@@ -45,7 +45,7 @@ const rdvHref = RDV_URL || '#contact';
 ---
 <Base
   title="Skopo | Vos équipes corrigent, l'agent apprend"
-  description="Des agents IA par tâche pour les cabinets et les services juridiques et financiers. Vos équipes corrigent, l'agent apprend. On s'occupe de toute la technique."
+  description="Une IA qui apprend de vos équipes : elles la corrigent dans une interface simple, chaque correction est testée, et on s'occupe de toute la technique."
 >
   <header class="nav">
     <div class="container nav-inner">
@@ -64,17 +64,22 @@ const rdvHref = RDV_URL || '#contact';
     <!-- 1. Promesse -->
     <section class="hero">
       <div class="container">
-        <div class="kicker">Agents IA pour cabinets et services juridiques et financiers</div>
+        <div class="kicker">Une IA qui apprend de vos équipes</div>
         <h1 style="margin-top:18px">Vos équipes corrigent, l'agent apprend.</h1>
         <p class="lead">
-          Jusqu'à traiter vos documents comme votre meilleur collaborateur.
-          On s'occupe de toute la technique.
+          Vos équipes le corrigent dans une interface simple, il apprend de chaque correction,
+          jusqu'à traiter vos documents comme votre meilleur collaborateur. On s'occupe de toute la technique.
         </p>
         <div class="cta-row">
           <a class="btn" href="#demo">Voir la démonstration</a>
           <a class="btn btn-ghost" href={rdvHref}>Prendre rendez-vous</a>
         </div>
-        <p class="hero-note">Chaque correction est testée sur tous les cas déjà validés.</p>
+        <ul class="pillars">
+          <li><strong>Il apprend</strong><span>Chaque correction devient une règle.</span></li>
+          <li><strong>Vos équipes le corrigent</strong><span>Dans une interface simple, sans rien connaître à l'IA.</span></li>
+          <li><strong>Chaque correction est testée</strong><span>Sur tous les cas déjà validés, avant d'être appliquée.</span></li>
+          <li><strong>On gère tout le reste</strong><span>Modèle, branchements, surveillance, mises à jour.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -92,7 +97,7 @@ const rdvHref = RDV_URL || '#contact';
           </div>
           <div class="card">
             <div class="quote">« Il faut tout relire, donc on ne gagne rien. »</div>
-            <p>Sans preuve que l'outil reste fiable, l'expert vérifie chaque ligne et l'outil finit au placard.</p>
+            <p>Sans preuve que l'outil reste fiable, on revérifie chaque ligne et l'outil finit au placard.</p>
           </div>
           <div class="card">
             <div class="quote">« Celui qui avait écrit les consignes est parti. »</div>
@@ -107,16 +112,16 @@ const rdvHref = RDV_URL || '#contact';
       <div class="container">
         <div class="section-head">
           <div class="kicker">Comment ça marche</div>
-          <h2>Un agent par tâche, qui apprend de votre expert.</h2>
+          <h2>Un agent par tâche, qui apprend de vos équipes.</h2>
         </div>
         <div class="grid-3 steps">
           <div class="card" style="background:#fff">
             <h3>Vous choisissez une tâche</h3>
-            <p>Une tâche documentaire que votre expert relit déjà. Vous nous confiez une vingtaine d'exemples réels, avec le résultat attendu.</p>
+            <p>Une tâche documentaire que vos équipes relisent déjà. Vous nous confiez une vingtaine d'exemples réels, avec le résultat attendu.</p>
           </div>
           <div class="card" style="background:#fff">
-            <h3>Votre expert corrige</h3>
-            <p>L'agent propose, votre expert valide ou corrige dans une interface simple, sans rien connaître à l'IA.</p>
+            <h3>Vos équipes corrigent</h3>
+            <p>L'agent propose, vos équipes valident ou corrigent dans une interface simple, sans rien connaître à l'IA.</p>
           </div>
           <div class="card" style="background:#fff">
             <h3>Chaque correction devient un test</h3>
@@ -133,7 +138,7 @@ const rdvHref = RDV_URL || '#contact';
           <div class="kicker">Démonstration</div>
           <h2>Une correction ne part en production que si elle ne casse rien.</h2>
           <p class="lead" style="margin-top:16px">
-            Essayez : l'agent lit une facture d'un fournisseur allemand, votre expert corrige,
+            Essayez : l'agent lit une facture d'un fournisseur allemand, quelqu'un de vos équipes corrige,
             et la règle est rejouée sur tous les cas déjà validés avant d'être appliquée.
           </p>
         </div>
@@ -179,7 +184,7 @@ const rdvHref = RDV_URL || '#contact';
     <!-- 6. Qui est derrière -->
     <section>
       <div class="container who">
-        <img src="/photo-loick-portrait.jpg" alt="Loïck, fondateur de Skopo" width="800" height="800" loading="lazy" />
+        <img src="/photo-loick-portrait.jpg" alt="Loïck, fondateur de Skopo" width="800" height="800" loading="lazy" class="who-photo" />
         <div>
           <div class="kicker">Qui est derrière</div>
           <h2>Un interlocuteur qui répond de l'agent, dans la durée.</h2>

@@ -6,11 +6,11 @@
     "emetteur": "Kessler Druck GmbH",
     "adresse": "Landsberger Straße 112, 80339 München, Allemagne",
     "identifiant": "USt-IdNr. DE287450113",
-    "client": "Cabinet Delmas & Associés, Lyon",
+    "client": "Atelier Delmas, Lyon",
     "numero": "2026-0418",
     "date": "12/11/2026",
     "lignes": [
-      { "libelle": "Plaquettes cabinet, 500 ex.", "montant": "860,00 €" },
+      { "libelle": "Plaquettes commerciales, 500 ex.", "montant": "860,00 €" },
       { "libelle": "Papier à en-tête, 2 000 ex.", "montant": "380,00 €" }
     ],
     "total_ht": "1 240,00 €",

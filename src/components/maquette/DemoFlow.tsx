@@ -98,7 +98,7 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
         <div className="mq-col">
           {showReplay ? (
             <>
-              <div className="mq-col-title">Cas déjà validés par votre expert</div>
+              <div className="mq-col-title">Cas déjà validés par vos équipes</div>
               <ReplayList cases={cases} progress={step === 'bloque' || step === 'production' ? cases.length : progress} />
             </>
           ) : (
@@ -119,7 +119,7 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
           <div className="mq-panel">
             {step === 'lecture' && (
               <>
-                <p>L’agent a mis le numéro de TVA allemand dans le champ SIREN. Votre expert le corrige en un clic.</p>
+                <p>L’agent a mis le numéro de TVA allemand dans le champ SIREN. Vos équipes le corrigent en un clic.</p>
                 <button className="mq-btn" onClick={() => go('correction')}>Corriger le SIREN</button>
               </>
             )}
@@ -145,7 +145,7 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
 
             {step === 'precision' && (
               <>
-                <div className="mq-rule-label">Règle précisée par votre expert</div>
+                <div className="mq-rule-label">Règle précisée par vos équipes</div>
                 <p className="mq-rule">{data.correction.regle_precisee}</p>
                 <button className="mq-btn" onClick={() => go('test2')}>Relancer le test</button>
               </>

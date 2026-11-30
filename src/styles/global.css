@@ -69,6 +69,12 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .hero { padding-top: clamp(56px, 9vw, 110px); padding-bottom: 40px; }
 .hero h1 { max-width: 900px; }
 .hero .lead { margin-top: 24px; }
+.pillars { list-style: none; padding: 0; margin: 48px 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.pillars li { background: var(--bg-soft); border-radius: 16px; padding: 18px 20px; display: grid; gap: 4px; }
+.pillars strong { font-size: 16px; letter-spacing: -.01em; }
+.pillars span { font-size: 14px; color: var(--ink-2); }
+@media (max-width: 960px) { .pillars { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .pillars { grid-template-columns: 1fr; } }
 .hero-note { margin-top: 18px; font-size: 14px; color: var(--muted); }
 
 /* ---------- Frictions ---------- */
@@ -92,9 +98,10 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .demo-caption span::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 8px; vertical-align: middle; }
 
 /* ---------- Qui est derrière ---------- */
-.who { display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start; }
-.who img { border-radius: var(--radius); aspect-ratio: 4/5; object-fit: cover; }
-@media (max-width: 720px) { .who { grid-template-columns: 1fr; } .who img { max-width: 200px; } }
+.who { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: center; }
+/* Photo carrée, affichée telle quelle (pas de recadrage en hauteur) */
+.who img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; }
+@media (max-width: 720px) { .who { grid-template-columns: 1fr; gap: 24px; } .who img { width: 140px; height: 140px; } }
 .facts { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; }
 .facts li { padding-left: 22px; position: relative; color: var(--ink-2); }
 .facts li::before { content: ''; position: absolute; left: 0; top: .6em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
