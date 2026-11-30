@@ -7,7 +7,7 @@
       "equipe": "Comptabilité",
       "tache": "Factures d'achat",
       "documents": "vos factures",
-      "intro": "L'agent lit la facture d'un imprimeur allemand et remplit seul la fiche comptable, TVA étrangère et autoliquidation comprises. Il ne peut pas deviner une habitude de votre entreprise : vos équipes la lui indiquent une fois.",
+      "intro": "L'agent lit la facture d'un imprimeur allemand et remplit seul la fiche comptable, TVA étrangère et autoliquidation comprises. L'agent ne peut pas deviner une habitude de votre entreprise : vos équipes l'indiquent une fois.",
       "document": {
         "fichier": "facture-kessler-2026-0418.pdf",
         "titre": "Kessler Druck GmbH",
@@ -68,7 +68,7 @@
       "equipe": "Finance et RH",
       "tache": "Notes de frais",
       "documents": "vos notes de frais",
-      "intro": "L'agent lit un justificatif de restaurant et remplit seul la note de frais : montant, TVA, participants. Chez vous, un repas avec un client ne se classe pas comme un repas ordinaire : vos équipes le lui indiquent une fois.",
+      "intro": "L'agent lit un justificatif de restaurant et remplit seul la note de frais : montant, TVA, participants. Chez vous, un repas avec un client ne se classe pas comme un repas ordinaire : vos équipes l'indiquent une fois à l'agent.",
       "document": {
         "fichier": "ticket-brasserie-du-parc.jpg",
         "titre": "Brasserie du Parc",
@@ -125,7 +125,7 @@
       "equipe": "Juridique",
       "tache": "Revue de contrats",
       "documents": "vos contrats",
-      "intro": "L'agent lit un contrat de prestation de 30 pages et en sort la fiche de synthèse : durée, préavis, reconduction, responsabilité. Votre service juridique a sa propre grille de risques : il la lui apprend une fois.",
+      "intro": "L'agent lit un contrat de prestation de 30 pages et en sort la fiche de synthèse : durée, préavis, reconduction, responsabilité. Votre service juridique a sa propre grille de risques : il l'apprend une fois à l'agent.",
       "document": {
         "fichier": "contrat-prestation-nexalog.pdf",
         "titre": "Contrat de prestation de services",
@@ -182,7 +182,7 @@
       "equipe": "Immobilier",
       "tache": "Suivi des baux",
       "documents": "vos baux",
-      "intro": "L'agent lit un bail commercial et remplit la fiche de suivi : loyer, indexation, durée, dépôt de garantie. Votre équipe suit les échéances à sa façon : elle le lui indique une fois.",
+      "intro": "L'agent lit un bail commercial et remplit la fiche de suivi : loyer, indexation, durée, dépôt de garantie. Votre équipe suit les échéances à sa façon : elle l'indique une fois à l'agent.",
       "document": {
         "fichier": "bail-commercial-rue-merciere.pdf",
         "titre": "Bail commercial",
@@ -237,7 +237,7 @@
       "equipe": "Service client",
       "tache": "Tri des messages clients",
       "documents": "vos messages clients",
-      "intro": "L'agent lit les messages qui arrivent, comprend la demande et prépare la fiche : client, commande, type de demande, urgence. Votre service client a ses propres priorités : il les lui apprend une fois.",
+      "intro": "L'agent lit les messages qui arrivent, comprend la demande et prépare la fiche : client, commande, type de demande, urgence. Votre service client a ses propres priorités : il les apprend une fois à l'agent.",
       "document": {
         "fichier": "message-reçu-25-11-2026.eml",
         "titre": "Commande 4471, toujours rien",
