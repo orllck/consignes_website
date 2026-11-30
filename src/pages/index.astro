@@ -125,7 +125,12 @@ const frictions = [
               tip: "Consignes, exemples validés, historique des corrections : vous y avez accès à tout moment, et vous pouvez tout récupérer." },
           ].map((b) => (
             <li class={`v2-badge v2-badge-${b.theme}`} tabindex="0">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+              {/* Bouclier vert au repos ; au survol, une icône propre au badge le remplace */}
+              <svg class="v2-badge-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z" /><path d="M9 12l2 2 4-4" /></svg>
+              {b.theme === 'rgpd' && <svg class="v2-badge-alt" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z" /><path d="M10 12h5 M10 16h3" /><circle cx="17" cy="17" r="3.5" fill="#1f3b73" /><path d="M15.6 17l1 1 1.8-1.9" /></svg>}
+              {b.theme === 'mistral' && <svg class="v2-badge-alt v2-badge-alt-fill" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h4v4H3z M17 4h4v4h-4z M3 8h8v4H3z M13 8h8v4h-8z M3 12h18v4H3z M3 16h4v4H3z M10 12h4v4h-4z M17 16h4v4h-4z" /></svg>}
+              {b.theme === 'europe' && <svg class="v2-badge-alt v2-badge-alt-stars" viewBox="0 0 24 24" aria-hidden="true"><circle cx="20.0" cy="12.0" r="1.3" /><circle cx="18.9" cy="16.0" r="1.3" /><circle cx="16.0" cy="18.9" r="1.3" /><circle cx="12.0" cy="20.0" r="1.3" /><circle cx="8.0" cy="18.9" r="1.3" /><circle cx="5.1" cy="16.0" r="1.3" /><circle cx="4.0" cy="12.0" r="1.3" /><circle cx="5.1" cy="8.0" r="1.3" /><circle cx="8.0" cy="5.1" r="1.3" /><circle cx="12.0" cy="4.0" r="1.3" /><circle cx="16.0" cy="5.1" r="1.3" /><circle cx="18.9" cy="8.0" r="1.3" /></svg>}
+              {b.theme === 'access' && <svg class="v2-badge-alt" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>}
               {b.label}
               {/* Encart d'explication, affiché au survol ou au focus (clavier, toucher) */}
               <span class="v2-tip" role="tooltip">{b.tip}</span>

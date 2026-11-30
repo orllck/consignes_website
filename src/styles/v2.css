@@ -196,15 +196,8 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 /* Thèmes au survol */
 .v2-badges .v2-badge-rgpd:hover, .v2-badges .v2-badge-rgpd:focus { background: #1f3b73; color: #fff; }
 .v2-badges .v2-badge-mistral:hover, .v2-badges .v2-badge-mistral:focus { background: linear-gradient(90deg, #e10500, #fa500f, #ff8205, #ffaf00); color: #fff; }
-.v2-badges .v2-badge-europe:hover, .v2-badges .v2-badge-europe:focus { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23FFCC00'%3E%3Ccircle cx='35.0' cy='20.0' r='2.6'/%3E%3Ccircle cx='33.0' cy='27.5' r='2.6'/%3E%3Ccircle cx='27.5' cy='33.0' r='2.6'/%3E%3Ccircle cx='20.0' cy='35.0' r='2.6'/%3E%3Ccircle cx='12.5' cy='33.0' r='2.6'/%3E%3Ccircle cx='7.0' cy='27.5' r='2.6'/%3E%3Ccircle cx='5.0' cy='20.0' r='2.6'/%3E%3Ccircle cx='7.0' cy='12.5' r='2.6'/%3E%3Ccircle cx='12.5' cy='7.0' r='2.6'/%3E%3Ccircle cx='20.0' cy='5.0' r='2.6'/%3E%3Ccircle cx='27.5' cy='7.0' r='2.6'/%3E%3Ccircle cx='33.0' cy='12.5' r='2.6'/%3E%3C/g%3E%3C/svg%3E") left 8px center / 22px 22px no-repeat, #003399; color: #fff; }
-/* Drapeau européen : le cercle d'étoiles prend la place du bouclier */
-.v2-badge-europe:hover svg, .v2-badge-europe:focus svg { opacity: 0; }
+.v2-badges .v2-badge-europe:hover, .v2-badges .v2-badge-europe:focus { background: #003399; color: #fff; }
 .v2-badges .v2-badge-access:hover, .v2-badges .v2-badge-access:focus { background: #b4562f; color: #fff; }
-.v2-badge svg { transition: width .2s, opacity .2s, margin .2s; }
-/* Au survol, le bouclier vert disparaît (la couleur du badge prend le relais) */
-.v2-badges .v2-badge:hover svg, .v2-badges .v2-badge:focus svg { opacity: 0; width: 0; margin-right: -8px; }
-/* Sauf pour l'Europe : sa place reste libre pour le cercle d'étoiles */
-.v2-badges .v2-badge-europe:hover svg, .v2-badges .v2-badge-europe:focus svg { width: 16px; margin-right: 0; }
 
 /* Liens de contact à côté du nom de Loïck */
 .v2-social { display: flex; gap: 8px; margin-left: 8px; }
@@ -273,3 +266,12 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 /* Les encarts cachés des badges ne doivent pas élargir la page sur mobile */
 html, body { overflow-x: clip; }
 @media (max-width: 640px) { .v2-tip { width: min(260px, 70vw); } }
+
+/* Icône du badge : bouclier vert au repos, icône du thème au survol
+   (document scellé pour le RGPD, logo en blocs pour Mistral, étoiles européennes, œil pour l'accès) */
+.v2-badge-alt { display: none; }
+.v2-badges .v2-badge:hover .v2-badge-shield, .v2-badges .v2-badge:focus .v2-badge-shield { display: none; }
+.v2-badges .v2-badge:hover .v2-badge-alt, .v2-badges .v2-badge:focus .v2-badge-alt { display: block; }
+.v2-badges .v2-badge .v2-badge-alt path, .v2-badges .v2-badge .v2-badge-alt circle { stroke: #fff; }
+.v2-badges .v2-badge .v2-badge-alt-fill path { fill: #fff; stroke: none; }
+.v2-badges .v2-badge .v2-badge-alt-stars circle { fill: #ffcc00; stroke: none; }
