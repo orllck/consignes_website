@@ -194,14 +194,19 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 #securite .v2-card p { margin: 8px 0 0; }
 @media (max-width: 700px) { #securite .v2-grid4 { grid-template-columns: 1fr; } #securite .v2-card { flex: none; } }
 
-/* Animation des icônes des tuiles du titre, à tour de rôle sur un cycle de 3,6 s :
-   le crayon écrit (petit va-et-vient), le rond Skopo pulse, la coche se dessine. */
+/* Animation des tuiles du titre, à tour de rôle sur un cycle de 3,6 s, bien visible :
+   chaque tuile saute à son tour ; le crayon griffonne, le rond Skopo pulse avec une onde,
+   la coche s'efface puis se redessine. */
+.v2-tiles-anim .tile { animation: v2-hop 3.6s cubic-bezier(.3, 1.5, .5, 1) infinite; }
+.v2-tiles-anim .tile-skopo { animation-delay: 1.2s; }
+.v2-tiles-anim .tile-check { animation-delay: 2.4s; }
+@keyframes v2-hop { 0%, 30%, 100% { transform: translateY(0) rotate(0); } 8% { transform: translateY(-14px) rotate(-6deg); } 18% { transform: translateY(0) rotate(0); } 22% { transform: translateY(-4px); } }
 .v2-tiles-anim .tile-pen svg { transform-origin: 30% 80%; animation: v2-write 3.6s ease-in-out infinite; }
-@keyframes v2-write { 0%, 32%, 100% { transform: rotate(0) translate(0, 0); } 8% { transform: rotate(-10deg) translate(-1px, 1px); } 16% { transform: rotate(6deg) translate(1px, 0); } 24% { transform: rotate(-6deg) translate(0, 1px); } }
+@keyframes v2-write { 0%, 32%, 100% { transform: rotate(0) translate(0, 0); } 6% { transform: rotate(-22deg) translate(-3px, 2px); } 12% { transform: rotate(14deg) translate(3px, 0); } 18% { transform: rotate(-16deg) translate(-2px, 2px); } 24% { transform: rotate(10deg) translate(2px, 0); } }
 .v2-tiles-anim .tile-dot { animation: v2-pulse 3.6s ease-in-out infinite 1.2s; }
-@keyframes v2-pulse { 0%, 32%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(180, 86, 47, .45); } 14% { transform: scale(1.25); box-shadow: 0 0 0 .12em rgba(180, 86, 47, 0); } }
+@keyframes v2-pulse { 0%, 32%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(180, 86, 47, .6); } 12% { transform: scale(1.5); box-shadow: 0 0 0 .25em rgba(180, 86, 47, 0); } 20% { transform: scale(.9); } }
 .v2-tiles-anim .tile-check path { stroke-dasharray: 24; animation: v2-draw 3.6s ease-in-out infinite 2.4s; }
-@keyframes v2-draw { 0% { stroke-dashoffset: 24; } 20%, 100% { stroke-dashoffset: 0; } }
+@keyframes v2-draw { 0% { stroke-dashoffset: 24; } 18%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 24; } }
 @media (prefers-reduced-motion: reduce) { .v2-tiles-anim * { animation: none !important; } }
 
 /* Badges : au survol (ou au focus), le badge prend la couleur de son thème
