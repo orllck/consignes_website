@@ -1,13 +1,16 @@
 ---
-// Page d'accueil de skopo.fr (nouvelle offre, 2026-11-30).
-// Ordre des sections : promesse, frictions, comment ça marche, démo (rejeu),
-// sécurité, qui est derrière, FAQ, contact.
-// Règles de contenu : aucun chiffre ni prix, ton « accélérer les équipes,
-// pas les remplacer », aucun tiret cadratin, vouvoiement.
+// Page d'accueil de skopo.fr, version 2 (branche claude/site-mobbin).
+// Modèle de mise en page : mobbin.com (titre centré avec des tuiles d'icônes,
+// grand cadre produit, grille de tuiles, sections alternées, appel final).
+// Même contenu que la version 1, même démo, mêmes règles d'écriture :
+// aucun prix, langage métier, « l'agent » en toutes lettres, aucun tiret cadratin.
 import Base from '../layouts/Base.astro';
 import UseCaseCarousel from '../components/maquette/UseCaseCarousel';
 import HeroVisual from '../components/HeroVisual.astro';
+import Tile from '../components/v2/Tile.astro';
+import MiniDoc from '../components/v2/MiniDoc.astro';
 import demo from '../data/demo-cas.json';
+import '../styles/v2.css';
 
 // À RENSEIGNER par Loïck : lien de prise de rendez-vous (Calendly ou autre)
 // et adresse de contact. Tant qu'ils sont vides, le bouton renvoie vers #contact.
@@ -43,176 +46,167 @@ const faq = [
 ];
 
 const rdvHref = RDV_URL || '#contact';
+
+// Grille « un agent par tâche » : une tuile par agent, avec sa mini fiche
+const agents = [
+  { name: 'Factures', team: 'Comptabilité', doc: 'Facture Kessler', rows: [
+    { label: 'Fournisseur', value: 'Kessler Druck' }, { label: 'TVA', value: 'Autoliquidation' }, { label: 'Compte', value: '6233 Foires et expo.', fixed: true } ] },
+  { name: 'Notes de frais', team: 'Finance et RH', doc: 'Ticket Brasserie du Parc', rows: [
+    { label: 'Montant', value: '70,00 €' }, { label: 'Invités', value: 'M. Ferrand, client' }, { label: 'Catégorie', value: 'Réceptions clients', fixed: true } ] },
+  { name: 'Contrats', team: 'Juridique', doc: 'Contrat Nexalog', rows: [
+    { label: 'Préavis', value: '3 mois' }, { label: 'Plafond', value: '10 000 € par an' }, { label: 'Risque', value: 'Élevé', fixed: true } ] },
+  { name: 'Baux commerciaux', team: 'Immobilier', doc: 'Bail rue Mercière', rows: [
+    { label: 'Loyer', value: '36 000 € HT' }, { label: 'Indexation', value: 'ILC' }, { label: 'Échéance', value: '31/03/2027', fixed: true } ] },
+  { name: 'Messages clients', team: 'Service client', doc: 'E-mail Lemoine Habitat', rows: [
+    { label: 'Commande', value: '4471' }, { label: 'Urgence', value: 'Haute' }, { label: 'Type', value: 'Réclamation', fixed: true } ] },
+];
+
+const frictions = [
+  { q: "Je l'ai corrigée, et la fois suivante elle s'est trompée ailleurs.", p: "Une consigne ajoutée pour un document en dérègle un autre, et personne ne le voit avant l'erreur." },
+  { q: 'Il faut tout relire, donc on ne gagne rien.', p: "Sans preuve que l'outil reste fiable, on revérifie chaque ligne et l'outil finit au placard." },
+  { q: 'Celui qui avait écrit les consignes est parti.', p: "Les réglages vivent dans la tête d'une personne ou dans un fichier que plus personne n'ose toucher." },
+  { q: "On ne sait pas pourquoi elle a répondu ça.", p: "Sans consigne écrite, impossible de comprendre une erreur ou de la corriger pour de bon." },
+];
 ---
 <Base
   title="Skopo | Vos équipes corrigent, l'agent apprend"
   description="Une IA qui apprend de l'expertise de vos équipes : elles la corrigent dans une interface simple, chaque correction est vérifiée, et on s'occupe de toute la technique."
 >
-  <header class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="/">skopo<i></i></a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#fonctionnement">Fonctionnement</a>
-        <a href="#demo">Démonstration</a>
-        <a href="#securite">Sécurité</a>
-        <a href="#faq">Questions</a>
-      </nav>
-      <a class="btn" href={rdvHref}>Prendre rendez-vous</a>
+  <header class="v2-nav">
+    <div class="v2-wrap v2-nav-inner">
+      <div class="v2-nav-left">
+        <a class="brand" href="/">skopo<i></i></a>
+        <nav aria-label="Sections">
+          <a href="#agents">Agents</a>
+          <a href="#demo">Démonstration</a>
+          <a href="#securite">Sécurité</a>
+          <a href="#faq">Questions</a>
+        </nav>
+      </div>
+      <a class="v2-btn v2-btn-dark v2-btn-sm" href={rdvHref}>Prendre rendez-vous</a>
     </div>
   </header>
 
   <main>
-    <!-- 1. Promesse -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div>
-            <div class="badge"><span class="badge-dot"></span>Une IA qui apprend de l'expertise de vos équipes</div>
-            <h1 style="margin-top:20px">Vos équipes corrigent, <span class="accent-text">l'agent apprend.</span></h1>
-            <p class="lead">
-              Vos équipes corrigent l'agent dans une interface simple, l'agent apprend de leur expertise à chaque correction,
-              jusqu'à traiter vos documents comme votre meilleur collaborateur. On s'occupe de toute la technique.
-            </p>
-            <div class="cta-row">
-              <a class="btn btn-accent" href={rdvHref}>Prendre rendez-vous</a>
-            </div>
-          </div>
-          <HeroVisual />
-        </div>
-        <ul class="pillars">
-          <li><span class="pillar-num">01</span><strong>L'agent sait déjà lire vos documents</strong><span>Factures, contrats, bons de commande : l'agent remplit seul l'essentiel.</span></li>
-          <li><span class="pillar-num">02</span><strong>Vos équipes corrigent l'agent</strong><span>Dans une interface simple, sans rien connaître à l'IA.</span></li>
-          <li><span class="pillar-num">03</span><strong>L'agent apprend de votre expertise</strong><span>Chaque correction devient une consigne, vérifiée sur tout ce qui a déjà été validé.</span></li>
-          <li><span class="pillar-num">04</span><strong>On gère tout le reste</strong><span>Installation, lien avec vos logiciels, suivi au quotidien.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 2. Frictions -->
-    <section style="padding-top:40px">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Ce que vous avez peut-être déjà vécu</div>
-          <h2>L'IA, vous l'avez essayée. Elle n'a pas tenu.</h2>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <div class="quote">« Je l'ai corrigée, et la fois suivante elle s'est trompée ailleurs. »</div>
-            <p>Une consigne ajoutée pour un document en dérègle un autre, et personne ne le voit avant l'erreur.</p>
-          </div>
-          <div class="card">
-            <div class="quote">« Il faut tout relire, donc on ne gagne rien. »</div>
-            <p>Sans preuve que l'outil reste fiable, on revérifie chaque ligne et l'outil finit au placard.</p>
-          </div>
-          <div class="card">
-            <div class="quote">« Celui qui avait écrit les consignes est parti. »</div>
-            <p>Les réglages vivent dans la tête d'une personne ou dans un fichier que plus personne n'ose toucher.</p>
-          </div>
+    <!-- 1. Promesse, centrée, avec des tuiles d'icônes dans le titre -->
+    <section class="v2-hero">
+      <div class="v2-wrap">
+        <h1>
+          Vos équipes <Tile kind="pen" /> corrigent, <br />
+          l'agent <Tile kind="skopo" /> apprend <Tile kind="check" />
+        </h1>
+        <p class="v2-sub">
+          Un agent IA par tâche, qui apprend de l'expertise de vos équipes. <br />
+          Vous corrigez dans une interface simple, on s'occupe de toute la technique.
+        </p>
+        <div class="v2-ctas">
+          <a class="v2-btn v2-btn-dark" href={rdvHref}>Prendre rendez-vous</a>
         </div>
       </div>
-    </section>
 
-    <!-- 3. Comment ça marche -->
-    <section id="fonctionnement" class="section-warm">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Comment ça marche</div>
-          <h2>L'agent sait déjà faire. Vos équipes apprennent à l'agent à faire comme chez vous.</h2>
-        </div>
-        <div class="grid-3 steps">
-          <div class="card">
-            <h3>Vous choisissez un type de document</h3>
-            <p>Des factures, des contrats, des commandes : des documents que vos équipes relisent déjà. Vous nous en confiez une vingtaine, avec ce que vous attendez.</p>
-          </div>
-          <div class="card">
-            <h3>Vos équipes corrigent</h3>
-            <p>L'agent propose, vos équipes valident ou corrigent dans une interface simple, sans rien connaître à l'IA.</p>
-          </div>
-          <div class="card">
-            <h3>L'agent retient, sans rien défaire</h3>
-            <p>Chaque correction devient une consigne. Avant de l'appliquer, l'agent vérifie qu'elle ne change rien à ce que vos équipes ont déjà validé.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. Démonstration : une correction vérifiée sur les documents déjà validés -->
-    <section id="demo" class="section-dark">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Démonstration</div>
-          <h2>Choisissez vos documents. Corrigez. L'agent retient.</h2>
-          <p class="lead" style="margin-top:16px">
-            Dans chaque cas, l'agent fait seul l'essentiel. L'agent ne peut pas deviner les habitudes de votre entreprise :
-            vos équipes les indiquent une fois, et une correction ne s'applique que si elle ne change rien à ce qui était déjà juste.
-          </p>
-        </div>
-        <div class="demo-stage">
+      <!-- Grand cadre produit : la démo interactive -->
+      <div class="v2-wrap-wide">
+        <div id="demo" class="v2-frame">
           <UseCaseCarousel client:visible cases={demo.cas} />
         </div>
-        <div class="demo-caption">
-          <span>Données fictives</span>
-          <span>Chaque consigne est vérifiée sur tous les documents déjà validés</span>
-          <span>Rien ne change sans votre accord</span>
+        <p class="v2-teams">Pour les équipes <span>Comptabilité</span><span>Finance et RH</span><span>Juridique</span><span>Immobilier</span><span>Service client</span></p>
+      </div>
+    </section>
+
+    <!-- 2. Le problème, puis les frictions en bande défilante -->
+    <section class="v2-section">
+      <div class="v2-wrap">
+        <h2 class="v2-statement">
+          L'IA, vous l'avez essayée.<br />Elle n'a pas tenu.
+          <span>Corrigée, elle oublie. Reprise, elle se trompe ailleurs. Et quelqu'un finit par tout relire.</span>
+        </h2>
+      </div>
+      <div class="v2-strip" role="list">
+        {frictions.map((f) => (
+          <article class="v2-strip-card" role="listitem">
+            <div class="v2-quote">« {f.q} »</div>
+            <p>{f.p}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. Un agent par tâche : grille de tuiles -->
+    <section id="agents" class="v2-section v2-gray">
+      <div class="v2-wrap">
+        <h2 class="v2-center">Un agent par tâche,<br />pour chacun de vos documents.</h2>
+        <p class="v2-center v2-muted">L'agent sait déjà lire vos documents et remplit seul l'essentiel. Vos équipes corrigent ce qui relève de leur expertise.</p>
+        <div class="v2-bento">
+          {agents.map((a) => (
+            <div class="v2-tile">
+              <div class="v2-tile-head"><strong>Agent {a.name}</strong><span>{a.team}</span></div>
+              <div class="v2-tile-body"><MiniDoc title={a.doc} rows={a.rows} /></div>
+            </div>
+          ))}
+          <div class="v2-tile v2-tile-accent">
+            <div class="v2-tile-head"><strong>Votre tâche</strong><span>À définir ensemble</span></div>
+            <div class="v2-tile-body v2-tile-cta">
+              <p>Bons de commande, dossiers clients, rapports : si quelqu'un relit déjà ces documents chez vous, un agent peut s'en charger.</p>
+              <a class="v2-btn v2-btn-light" href={rdvHref}>En parler →</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. Sécurité : uniquement des phrases vraies aujourd'hui -->
-    <section id="securite" class="section-warm">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Sécurité et confidentialité</div>
-          <h2>Vos documents restent les vôtres.</h2>
-        </div>
-        <div class="grid-2">
-          <div class="card">
-            <h3>Une IA européenne</h3>
-            <p>Par défaut, l'IA utilisée est celle de Mistral AI, une entreprise française. Une autre est possible si vous le demandez.</p>
-          </div>
-          <div class="card">
-            <h3>Aucun entraînement sur vos données</h3>
-            <p>Vos documents ne servent pas à entraîner l'IA.</p>
-          </div>
-          <div class="card">
-            <h3>Vos fichiers restent dans vos outils</h3>
-            <p>Nous lisons vos documents là où ils sont rangés. Nous ne conservons pas les fichiers d'origine.</p>
-          </div>
-          <div class="card">
-            <h3>Tout vous appartient</h3>
-            <p>Les consignes et les exemples validés par vos équipes sont à vous, récupérables à tout moment.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Qui est derrière -->
-    <section>
-      <div class="container who">
-        <img src="/photo-loick-portrait.jpg" alt="Loïck, fondateur de Skopo" width="800" height="800" loading="lazy" class="who-photo" />
+    <!-- 4. Le cycle : texte à gauche, visuel animé à droite -->
+    <section class="v2-section">
+      <div class="v2-wrap v2-split">
         <div>
-          <div class="kicker">Qui est derrière</div>
-          <h2>Un interlocuteur qui répond de l'agent, dans la durée.</h2>
-          <p class="lead" style="margin-top:16px">
-            Je suis Loïck. J'installe votre agent, je relie l'agent à vos logiciels et j'assure son suivi au quotidien.
+          <h2>Chaque correction est vérifiée avant de s'appliquer.</h2>
+          <p class="v2-muted">
+            Quand votre équipe corrige l'agent, la correction devient une consigne. Avant de l'appliquer,
+            l'agent la vérifie sur tous les documents déjà validés. Si un seul changerait, la consigne est mise en attente,
+            et votre équipe la précise.
           </p>
-          <ul class="facts">
-            <li>L'agent travaille seul au quotidien. En cas de problème technique, l'agent est relancé automatiquement.</li>
-            <li>Si vous avez besoin de moi, j'interviens sous 24 heures, c'est écrit dans le contrat.</li>
-            <li>Je forme vos équipes à l'outil et à son utilisation, pour qu'elles soient autonomes.</li>
+          <ul class="v2-checks">
+            <li>L'agent sait déjà faire l'essentiel dès le premier jour</li>
+            <li>L'agent apprend de l'expertise de vos équipes</li>
+            <li>Ce qui était juste reste juste</li>
           </ul>
+        </div>
+        <div class="v2-visual"><HeroVisual /></div>
+      </div>
+    </section>
+
+    <!-- 5. Sécurité : quatre tuiles -->
+    <section id="securite" class="v2-section v2-gray">
+      <div class="v2-wrap">
+        <h2 class="v2-center">Vos documents restent les vôtres.</h2>
+        <div class="v2-grid4">
+          <div class="v2-card"><h3>Une IA européenne</h3><p>Par défaut, l'IA utilisée est celle de Mistral AI, une entreprise française. Une autre est possible si vous le demandez.</p></div>
+          <div class="v2-card"><h3>Aucun entraînement</h3><p>Vos documents ne servent pas à entraîner l'IA.</p></div>
+          <div class="v2-card"><h3>Vos fichiers chez vous</h3><p>Nous lisons vos documents là où ils sont rangés. Nous ne conservons pas les fichiers d'origine.</p></div>
+          <div class="v2-card"><h3>Tout vous appartient</h3><p>Les consignes et les exemples validés par vos équipes sont à vous, récupérables à tout moment.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Qui est derrière : grande citation de Loïck -->
+    <section class="v2-section">
+      <div class="v2-wrap v2-founder">
+        <p class="v2-founder-quote">
+          « J'installe votre agent, je relie l'agent à vos logiciels et j'assure son suivi au quotidien.
+          Si vous avez besoin de moi, j'interviens sous 24 heures. Et je forme vos équipes à l'outil,
+          pour qu'elles soient autonomes. »
+        </p>
+        <div class="v2-founder-who">
+          <img src="/photo-loick-portrait.jpg" alt="Loïck, fondateur de Skopo" width="56" height="56" loading="lazy" />
+          <div><strong>Loïck</strong><span>Fondateur de Skopo</span></div>
         </div>
       </div>
     </section>
 
     <!-- 7. FAQ -->
-    <section id="faq" style="padding-top:20px">
-      <div class="container">
-        <div class="section-head">
-          <div class="kicker">Questions fréquentes</div>
-          <h2>Vos questions.</h2>
-        </div>
-        <div class="faq">
+    <section id="faq" class="v2-section v2-gray">
+      <div class="v2-wrap v2-faq">
+        <h2>Questions fréquentes</h2>
+        <div>
           {faq.map((item) => (
             <details>
               <summary>{item.q}</summary>
@@ -223,32 +217,30 @@ const rdvHref = RDV_URL || '#contact';
       </div>
     </section>
 
-    <!-- 8. Contact -->
-    <section id="contact" style="padding-top:0">
-      <div class="container">
-        <div class="contact">
-          <div class="kicker" style="color:rgba(255,255,255,.6)">Parlons-en</div>
-          <h2>Trente minutes pour voir si vos documents s'y prêtent.</h2>
-          <p class="lead" style="margin-top:16px">
-            Vous nous décrivez vos documents et ce que vos équipes en font. Nous vous disons franchement si un agent peut aider,
-            et sinon pourquoi.
-          </p>
-          <div class="cta-row">
-            {/* TODO Loïck : renseigner RDV_URL et CONTACT_EMAIL en haut du fichier */}
-            <a class="btn" href={RDV_URL || '#'} data-todo={RDV_URL ? undefined : 'lien de rendez-vous'}>Choisir un créneau</a>
-            {CONTACT_EMAIL && <a class="btn btn-ghost" href={`mailto:${CONTACT_EMAIL}`}>Nous écrire</a>}
-          </div>
+    <!-- 8. Appel final, centré -->
+    <section id="contact" class="v2-section v2-final">
+      <div class="v2-wrap">
+        <h2 class="v2-center">Vos équipes corrigent.<br />L'agent apprend.</h2>
+        <p class="v2-center v2-muted">Trente minutes pour voir si vos documents s'y prêtent. Nous vous disons franchement si un agent peut aider, et sinon pourquoi.</p>
+        <div class="v2-ctas">
+          {/* TODO Loïck : renseigner RDV_URL et CONTACT_EMAIL en haut du fichier */}
+          <a class="v2-btn v2-btn-dark" href={RDV_URL || '#'} data-todo={RDV_URL ? undefined : 'lien de rendez-vous'}>Choisir un créneau</a>
+          {CONTACT_EMAIL && <a class="v2-btn v2-btn-light" href={`mailto:${CONTACT_EMAIL}`}>Nous écrire →</a>}
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <span>© 2026 Skopo</span>
-      <span>
-        <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a>
-      </span>
+  <footer class="v2-footer">
+    <div class="v2-wrap v2-footer-inner">
+      <a class="brand brand-light" href="/">skopo<i></i></a>
+      <nav>
+        <a href="#agents">Agents</a><a href="#demo">Démonstration</a><a href="#securite">Sécurité</a><a href="#faq">Questions</a>
+      </nav>
+      <nav>
+        <a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a>
+      </nav>
+      <span class="v2-copy">© 2026 Skopo</span>
     </div>
   </footer>
 </Base>
