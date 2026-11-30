@@ -296,7 +296,7 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 
 /* Icônes des champs, reprises du titre : crayon noir (à corriger), coche verte (validé) */
 .mq-icon { grid-column: 3; width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-.mq-icon-pen { stroke: var(--ink); }
+.mq-icon-pen { stroke: var(--bad); fill: var(--bad); }
 .mq-icon-check { stroke: var(--good); }
 .mq-agent-done { display: flex; gap: 8px; align-items: flex-start; }
 .mq-agent-done .mq-icon { flex: none; margin-top: 2px; }
