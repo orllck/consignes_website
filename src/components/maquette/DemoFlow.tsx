@@ -55,7 +55,9 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
   const [progress, setProgress] = useState(0); // nombre de documents déjà vérifiés
   // Correction automatique : texte affiché dans le champ pendant qu'il s'efface puis se réécrit
   const [typed, setTyped] = useState<string | null>(null);
-  const [phase, setPhase] = useState<'idle' | 'erase' | 'type' | 'done'>('idle');
+  const [phase, setPhase] = useState<'idle' | 'scan' | 'flag' | 'explain' | 'erase' | 'type' | 'done'>('idle');
+  const [scanned, setScanned] = useState(0); // nombre de lignes déjà vérifiées par l'agent (animation)
+  const [expTyped, setExpTyped] = useState(''); // phrase d'expertise en cours d'écriture (animation)
 
   // Fiche corrigée = proposition de l'agent + champs modifiés par l'équipe
   const corrected = { ...data.sortie_agent, ...data.correction.champs };
@@ -81,14 +83,27 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
     return () => clearTimeout(t);
   }, [step, progress, cases.length]);
 
-  // Correction automatique, en trois temps : on laisse lire, la valeur de l'agent s'efface,
-  // la valeur de l'expertise métier s'écrit ; le crayon devient une coche, puis on passe au cas suivant.
+  // Démonstration automatique, étape par étape :
+  // 1. scan : chaque ligne reçoit sa coche, une par une ; la ligne fausse clignote en rouge ;
+  // 2. explain : la phrase « Votre expertise métier » s'écrit dans l'encart ;
+  // 3. erase puis type : la valeur de l'agent s'efface, la bonne valeur s'écrit ;
+  // 4. done : la ligne clignote en vert, une seconde d'attente, puis le cas suivant.
   const wrongValue = data.sortie_agent[flagged] ?? '';
   const rightValue = data.correction.champs[flagged] ?? '';
+  const expertise = data.correction.expertise;
+  const rowCount = data.schema.length;
   useEffect(() => {
     if (!autoCorrect || step !== 'lecture') return;
     let t: ReturnType<typeof setTimeout>;
-    if (phase === 'idle') t = setTimeout(() => { setTyped(wrongValue); setPhase('erase'); }, 2200);
+    if (phase === 'idle') t = setTimeout(() => setPhase('scan'), 600);
+    else if (phase === 'scan') {
+      t = scanned < rowCount ? setTimeout(() => setScanned(scanned + 1), 260) : setTimeout(() => setPhase('flag'), 300);
+    } else if (phase === 'flag') t = setTimeout(() => setPhase('explain'), 900);
+    else if (phase === 'explain') {
+      t = expTyped.length < expertise.length
+        ? setTimeout(() => setExpTyped(expertise.slice(0, expTyped.length + 2)), 22)
+        : setTimeout(() => { setTyped(wrongValue); setPhase('erase'); }, 1200);
+    }
     else if (phase === 'erase') {
       t = typed && typed.length > 0
         ? setTimeout(() => setTyped(typed.slice(0, -1)), 28)
@@ -97,9 +112,9 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
       t = (typed ?? '').length < rightValue.length
         ? setTimeout(() => setTyped(rightValue.slice(0, (typed ?? '').length + 1)), 45)
         : setTimeout(() => setPhase('done'), 200);
-    } else if (phase === 'done') t = setTimeout(() => onAutoDone?.(), 2600);
+    } else if (phase === 'done') t = setTimeout(() => onAutoDone?.(), 1900); // clignotement vert, puis 1 s
     return () => clearTimeout(t);
-  }, [autoCorrect, step, phase, typed]);
+  }, [autoCorrect, step, phase, typed, scanned, expTyped]);
 
   // Mode vidéo : avance seul d'une étape à l'autre
   useEffect(() => {
@@ -119,7 +134,13 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
   const activeIndex = STEPPER.findIndex((x) => x.steps.includes(step));
   const showList = ['test1', 'bloque', 'test2', 'applique'].includes(step);
   // À la lecture, tous les champs sauf celui à corriger sont marqués justes
-  const okFields = step === 'lecture' ? data.schema.map((f) => f.cle).filter((k) => k !== flagged) : [];
+  // Pendant l'animation, seules les lignes déjà vérifiées sont affichées comme telles
+  const animating = autoCorrect && step === 'lecture';
+  const seen = animating ? data.schema.slice(0, scanned).map((f) => f.cle) : data.schema.map((f) => f.cle);
+  const okFields = step === 'lecture' ? seen.filter((k) => k !== flagged) : [];
+  const flagShown = !animating || seen.includes(flagged);
+  const showPanelText = !animating || !['idle', 'scan'].includes(phase);
+  const expertiseText = animating ? expTyped : expertise;
   // Valeurs affichées à la lecture : celles de l'agent, sauf pendant la correction automatique
   const lectureValues = typed === null ? data.sortie_agent : { ...data.sortie_agent, [flagged]: typed };
   const autoDone = phase === 'done';
@@ -159,7 +180,7 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
           <OutputFields
             schema={data.schema}
             values={step === 'lecture' ? lectureValues : corrected}
-            wrong={step === 'lecture' && !autoDone ? [flagged] : []}
+            wrong={step === 'lecture' && !autoDone && flagShown ? [flagged] : []}
             fixed={step === 'lecture' ? (autoDone ? [flagged] : []) : changed}
             ok={okFields}
             typing={phase === 'erase' || phase === 'type' ? [flagged] : []}
@@ -170,10 +191,12 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
               <>
                 {/* Deux temps bien distincts : ce que l'agent sait déjà faire,
                     puis ce que seule l'expertise de l'équipe peut apporter */}
-                <p className="mq-agent-done"><CheckIcon /> {data.correction.agent_fait}</p>
-                <div className="mq-expertise">
+                {/* Pendant l'animation, le texte n'apparaît qu'une fois la fiche vérifiée */}
+                <p className={showPanelText ? 'mq-agent-done' : 'mq-agent-done mq-hidden'}><CheckIcon /> {data.correction.agent_fait}</p>
+                <div className={showPanelText ? 'mq-expertise' : 'mq-expertise mq-hidden'}>
                   <span className="mq-expertise-label">Votre expertise métier</span>
-                  <p>{data.correction.expertise}</p>
+                  {/* Le texte complet réserve la place, le texte en cours d'écriture s'affiche par-dessus */}
+                  <p className="mq-typewrap"><span className="mq-typeghost" aria-hidden="true">{expertise}</span><span className="mq-typed">{expertiseText}</span></p>
                 </div>
                 <button className="mq-btn" onClick={() => go('correction')}>{data.correction.bouton}</button>
               </>

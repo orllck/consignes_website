@@ -315,3 +315,16 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .uc-tab-pop { animation: uc-pop .45s ease-out; }
 @keyframes uc-pop { 0% { transform: scale(.92); } 60% { transform: scale(1.06); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .uc-enter, .uc-tab-pop { animation: none; } }
+
+/* Démonstration automatique : apparition des coches, clignotements, texte qui s'écrit */
+.mq-field.is-ok .mq-icon-check { animation: mq-tick .3s ease-out; }
+@keyframes mq-tick { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+.mq-field.is-wrong { animation: mq-flash-red .9s ease-in-out 1; }
+@keyframes mq-flash-red { 0%, 50%, 100% { background: #fdf1ef; } 25%, 75% { background: #f8c9c1; } }
+.mq-field.is-fixed { animation: mq-flash-green .9s ease-in-out 1; }
+@keyframes mq-flash-green { 0%, 50%, 100% { background: #eff7f1; } 25%, 75% { background: #c9e9d3; } }
+.mq-hidden { visibility: hidden; }
+.mq-typewrap { position: relative; }
+.mq-typeghost { visibility: hidden; }
+.mq-typed { position: absolute; inset: 0; }
+@media (prefers-reduced-motion: reduce) { .mq-field.is-ok .mq-icon-check, .mq-field.is-wrong, .mq-field.is-fixed { animation: none; } }
