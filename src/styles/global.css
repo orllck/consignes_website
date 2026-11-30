@@ -161,7 +161,6 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-field-value { font-weight: 500; overflow-wrap: anywhere; }
 .mq-empty { color: var(--muted); font-weight: 400; font-style: italic; }
 .mq-field.is-wrong { border-color: var(--bad); background: #fdf1ef; }
-.mq-field.is-ok .mq-field-value::after { content: ' ✓'; color: var(--good); font-weight: 600; }
 .mq-field.is-fixed { border-color: var(--good); background: #eff7f1; }
 .mq-link { background: none; border: 0; color: var(--muted); font: 12px var(--sans); cursor: pointer; text-decoration: underline; }
 @media (max-width: 420px) { .mq-field { grid-template-columns: 1fr auto; } .mq-field-value { grid-column: 1 / -1; grid-row: 2; } }
@@ -294,3 +293,10 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-tag { grid-column: 3; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
 .mq-tag-wrong { background: #fbe3df; color: var(--bad); }
 .mq-tag-fixed { background: #e2f1e7; color: var(--good); }
+
+/* Icônes des champs, reprises du titre : crayon noir (à corriger), coche verte (validé) */
+.mq-icon { grid-column: 3; width: 18px; height: 18px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mq-icon-pen { stroke: var(--ink); }
+.mq-icon-check { stroke: var(--good); }
+.mq-agent-done { display: flex; gap: 8px; align-items: flex-start; }
+.mq-agent-done .mq-icon { flex: none; margin-top: 2px; }

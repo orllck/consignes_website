@@ -12,7 +12,7 @@
 
 import { useEffect, useState } from 'react';
 import DocumentPreview, { type DocumentData } from './DocumentPreview';
-import OutputFields, { type Field } from './OutputFields';
+import OutputFields, { type Field, CheckIcon } from './OutputFields';
 import ReplayList, { type ReplayCase } from './ReplayList';
 
 type DemoData = {
@@ -136,7 +136,7 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
               <>
                 {/* Deux temps bien distincts : ce que l'agent sait déjà faire,
                     puis ce que seule l'expertise de l'équipe peut apporter */}
-                <p className="mq-agent-done">✓ {data.correction.agent_fait}</p>
+                <p className="mq-agent-done"><CheckIcon /> {data.correction.agent_fait}</p>
                 <div className="mq-expertise">
                   <span className="mq-expertise-label">Votre expertise métier</span>
                   <p>{data.correction.expertise}</p>
