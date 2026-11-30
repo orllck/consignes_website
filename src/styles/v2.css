@@ -53,9 +53,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 
 /* Grande phrase « problème » : noir puis gris */
 .v2-statement { font-size: clamp(30px, 4.2vw, 48px); max-width: 900px; }
-/* Phrase grise : une seule phrase, sur une ligne (elle peut passer à la ligne sur mobile) */
-.v2-statement span { display: block; margin-top: 18px; color: #a39e95; font-size: .6em; }
-@media (min-width: 900px) { .v2-statement span:not(.v2-grawlix) { white-space: nowrap; } }
+.v2-statement span { display: block; margin-top: 18px; color: #a39e95; }
 
 .v2-strip-card { flex: 0 0 min(360px, 82vw); scroll-snap-align: start; background: var(--v2-gray); border-radius: 24px; padding: 28px; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; }
 .v2-quote { font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
