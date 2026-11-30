@@ -300,3 +300,9 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-icon-check { stroke: var(--good); }
 .mq-agent-done { display: flex; gap: 8px; align-items: flex-start; }
 .mq-agent-done .mq-icon { flex: none; margin-top: 2px; }
+
+/* Icône du métier dans chaque onglet de la démo (même tracé que la bande des métiers) */
+.uc-tab { display: flex; align-items: center; gap: 10px; }
+.uc-tab-text { display: grid; gap: 2px; }
+.uc-tab-icon { width: 20px; height: 20px; padding: 6px; box-sizing: content-box; border-radius: 10px; background: rgba(180, 86, 47, .1); fill: none; stroke: #b4562f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.uc-tab.is-active .uc-tab-icon { background: rgba(255, 255, 255, .15); stroke: #fff; }
