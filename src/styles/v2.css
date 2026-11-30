@@ -412,3 +412,11 @@ html, body { overflow-x: clip; }
 .v2-mark path { fill: none; stroke: #b8322a; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: v2-underline .9s cubic-bezier(.6, 0, .3, 1) .5s forwards; }
 @keyframes v2-underline { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .v2-mark path { animation: none; stroke-dashoffset: 0; } }
+
+/* Mobile : on retire ce qui serait illisible sur un petit écran.
+   La démo (fiches détaillées) et le schéma du cycle sont réservés aux écrans larges ;
+   sur mobile, les tuiles des agents et la liste à puces portent le même message. */
+@media (max-width: 760px) {
+  #demo { display: none; }
+  .v2-visual { display: none; }
+}
