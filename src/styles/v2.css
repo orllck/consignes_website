@@ -254,3 +254,10 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-founder-id .v2-social { margin: 10px 0 0; display: flex; }
 .v2-social a { width: 36px; height: 36px; border-radius: 10px; }
 .v2-social svg { width: 20px; height: 20px; }
+
+/* Bouton de rendez-vous (réglage final) : hauteur fixe ; au survol, la photo
+   occupe toute la hauteur du bouton, collée à gauche, dans l'arrondi. */
+.v2-cta { height: 48px; padding: 0 22px; overflow: hidden; }
+.v2-cta-face { height: 48px; box-shadow: none; }
+.v2-cta:hover, .v2-cta:focus-visible { padding-left: 0; }
+.v2-cta:hover .v2-cta-face, .v2-cta:focus-visible .v2-cta-face { width: 48px; margin-right: 12px; }
