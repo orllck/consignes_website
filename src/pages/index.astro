@@ -51,15 +51,15 @@ const rdvHref = RDV_URL || '#contact';
 // Grille « un agent par tâche » : une tuile par agent, avec sa mini fiche
 const agents = [
   { name: 'Factures', team: 'Comptabilité', doc: 'Facture Kessler', rows: [
-    { label: 'Fournisseur', value: 'Kessler Druck' }, { label: 'TVA', value: 'Autoliquidation' }, { label: 'Compte', value: '6233 Foires et expo.', fixed: true } ] },
+    { label: 'Fournisseur', value: 'Kessler Druck' }, { label: 'TVA', value: 'Autoliquidation' }, { label: 'Compte', value: '6233 Foires et expo.', wrong: '6236 Catalogues', fixed: true } ] },
   { name: 'Notes de frais', team: 'Finance et RH', doc: 'Ticket Brasserie du Parc', rows: [
-    { label: 'Montant', value: '70,00 €' }, { label: 'Invités', value: 'M. Ferrand, client' }, { label: 'Catégorie', value: 'Réceptions clients', fixed: true } ] },
+    { label: 'Montant', value: '70,00 €' }, { label: 'Invités', value: 'M. Ferrand, client' }, { label: 'Catégorie', value: 'Réceptions clients', wrong: 'Repas', fixed: true } ] },
   { name: 'Contrats', team: 'Juridique', doc: 'Contrat Nexalog', rows: [
-    { label: 'Préavis', value: '3 mois' }, { label: 'Plafond', value: '10 000 € par an' }, { label: 'Risque', value: 'Élevé', fixed: true } ] },
+    { label: 'Préavis', value: '3 mois' }, { label: 'Plafond', value: '10 000 € par an' }, { label: 'Risque', value: 'Élevé', wrong: 'Faible', fixed: true } ] },
   { name: 'Baux commerciaux', team: 'Immobilier', doc: 'Bail rue Mercière', rows: [
-    { label: 'Loyer', value: '36 000 € HT' }, { label: 'Indexation', value: 'ILC' }, { label: 'Échéance', value: '31/03/2028', fixed: true } ] },
+    { label: 'Loyer', value: '36 000 € HT' }, { label: 'Indexation', value: 'ILC' }, { label: 'Échéance', value: '31/03/2028', wrong: '01/04/2025', fixed: true } ] },
   { name: 'Messages clients', team: 'Service client', doc: 'E-mail Lemoine Habitat', rows: [
-    { label: 'Commande', value: '4471' }, { label: 'Urgence', value: 'Haute' }, { label: 'Type', value: 'Réclamation', fixed: true } ] },
+    { label: 'Commande', value: '4471' }, { label: 'Urgence', value: 'Haute' }, { label: 'Type', value: 'Réclamation', wrong: 'Information', fixed: true } ] },
 ];
 
 // Chaque agent reçoit l'icône de son métier (même ordre que les cas de la démo)

@@ -1,36 +1,107 @@
 ---
 // Miniature d'une fiche remplie par l'agent, pour les tuiles de la grille
-// « un agent par tâche ». Chaque ligne a une coche verte, sauf la ligne
-// corrigée par l'équipe, marquée en terracotta.
+// « un agent par tâche ». Elle rejoue en boucle la correction de la démo :
+// 1. les lignes reçoivent leur coche verte une par une ;
+// 2. la ligne qui relève de l'expertise de l'équipe clignote en rouge (crayon) ;
+// 3. la valeur de l'agent s'efface, la bonne valeur s'écrit ;
+// 4. la ligne clignote en vert et prend sa coche.
+// Chaque fiche démarre avec un décalage au hasard : les agents travaillent
+// en parallèle, chacun à son rythme. Sans animation (moins de mouvement
+// demandé), la fiche s'affiche directement corrigée.
 interface Props {
   title: string; // nom du document, ex. « Facture Kessler »
-  rows: { label: string; value: string; fixed?: boolean }[];
+  rows: { label: string; value: string; wrong?: string; fixed?: boolean }[];
+  // value = bonne valeur ; wrong = valeur proposée par l'agent avant correction
 }
 const { title, rows } = Astro.props;
 ---
 <div class="mini">
   <div class="mini-head"><span class="mini-dot"></span>{title}</div>
   {rows.map((r) => (
-    <div class={r.fixed ? 'mini-row is-fixed' : 'mini-row'}>
+    <div class={r.fixed ? 'mini-row is-fixed' : 'mini-row'} data-right={r.value} data-wrong={r.wrong}>
       <span class="mini-label">{r.label}</span>
       <span class="mini-value">{r.value}</span>
-      {/* Icônes du titre : crayon pour la ligne corrigée par l'équipe, coche pour les lignes validées */}
-      {r.fixed
-        ? <svg class="mini-icon mini-pen" viewBox="0 0 24 24" aria-label="corrigé"><path d="M5 19l1-4L16 5l3 3L9 18z" /></svg>
-        : <svg class="mini-icon mini-check" viewBox="0 0 24 24" aria-label="validé"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
+      {/* Crayon rouge pendant la correction, coche verte une fois la ligne juste */}
+      <span class="mini-icons">
+        <svg class="mini-icon mini-check" viewBox="0 0 24 24" aria-label="validé"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        <svg class="mini-icon mini-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z" /></svg>
+      </span>
     </div>
   ))}
 </div>
+
+<script>
+  // Petite boucle d'animation par fiche. On ne modifie que des classes et le texte
+  // de la ligne corrigée : tout le visuel est dans le CSS ci-dessous.
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  const rand = (min: number, max: number) => min + Math.random() * (max - min);
+
+  async function play(mini: HTMLElement) {
+    const rows = [...mini.querySelectorAll<HTMLElement>('.mini-row')];
+    const fix = mini.querySelector<HTMLElement>('.mini-row.is-fixed');
+    const val = fix?.querySelector<HTMLElement>('.mini-value');
+    if (!fix || !val) return;
+    const right = fix.dataset.right ?? '';
+    const wrong = fix.dataset.wrong ?? right;
+    for (;;) {
+      // Départ : fiche remplie par l'agent, rien de vérifié
+      rows.forEach((r) => r.classList.remove('is-ok', 'is-wrong', 'is-done', 'is-typing'));
+      val.textContent = wrong;
+      await wait(rand(400, 3500)); // décalage au hasard : chaque agent a son rythme
+      // 1. Vérification ligne par ligne
+      for (const r of rows) {
+        await wait(320);
+        r.classList.add(r === fix ? 'is-wrong' : 'is-ok');
+      }
+      await wait(900);
+      // 2. Correction : on efface, puis on écrit la bonne valeur
+      fix.classList.add('is-typing');
+      while (val.textContent!.length) { val.textContent = val.textContent!.slice(0, -1); await wait(35); }
+      await wait(200);
+      for (let i = 1; i <= right.length; i++) { val.textContent = right.slice(0, i); await wait(55); }
+      fix.classList.remove('is-typing', 'is-wrong');
+      // 3. Ligne juste : flash vert et coche
+      fix.classList.add('is-done');
+      await wait(rand(2500, 4000));
+    }
+  }
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('.mini').forEach((m) => {
+      m.classList.add('is-anim');
+      play(m);
+    });
+  }
+</script>
 
 <style>
   .mini { background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 18px 40px -24px rgba(0,0,0,.35); font-size: 12.5px; width: 100%; max-width: 300px; }
   .mini-head { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 10px; }
   .mini-dot { width: 8px; height: 8px; border-radius: 50%; background: #b4562f; }
-  .mini-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; }
+  .mini-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; transition: background .3s, box-shadow .3s; }
   .mini-label { color: #8a857c; }
-  .mini-value { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mini-icon { width: 15px; height: 15px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .mini-value { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.2em; }
+  .mini-icons { display: grid; width: 15px; height: 15px; }
+  .mini-icon { grid-area: 1 / 1; width: 15px; height: 15px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .mini-check { stroke: #2f7d4f; }
-  .mini-pen { stroke: #b8322a; fill: #b8322a; }
-  .mini-row.is-fixed { background: rgba(180, 86, 47, .08); box-shadow: inset 0 0 0 1px rgba(180, 86, 47, .35); }
+  .mini-pen { stroke: #b8322a; fill: #b8322a; opacity: 0; }
+
+  /* Sans animation : la fiche est affichée corrigée, ligne juste en vert */
+  .mini-row.is-fixed { background: #eff7f1; box-shadow: inset 0 0 0 1px rgba(47, 125, 79, .3); }
+
+  /* Avec animation : on part d'une fiche sans coche, puis les états s'enchaînent */
+  .mini.is-anim .mini-row.is-fixed { background: transparent; box-shadow: none; }
+  .mini.is-anim .mini-check { opacity: 0; transform: scale(.4); transition: opacity .25s, transform .25s; }
+  .mini.is-anim .mini-row.is-ok .mini-check, .mini.is-anim .mini-row.is-done .mini-check { opacity: 1; transform: none; }
+  /* Ligne à corriger : fond rouge clair qui clignote, crayon rouge */
+  .mini.is-anim .mini-row.is-wrong { background: #fdf1ef; box-shadow: inset 0 0 0 1px rgba(184, 50, 42, .35); animation: mini-red .9s ease-in-out 1; }
+  .mini.is-anim .mini-row.is-wrong .mini-pen { opacity: 1; }
+  @keyframes mini-red { 0%, 50%, 100% { background: #fdf1ef; } 25%, 75% { background: #f8c9c1; } }
+  /* Pendant la frappe : curseur clignotant après le texte */
+  .mini.is-anim .mini-row.is-typing { background: #fff; box-shadow: inset 0 0 0 1px #b4562f; }
+  .mini.is-anim .mini-row.is-typing .mini-value::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 1px; vertical-align: -2px; background: #b4562f; animation: mini-caret .8s steps(1) infinite; }
+  @keyframes mini-caret { 50% { opacity: 0; } }
+  /* Ligne corrigée : flash vert puis fond vert clair */
+  .mini.is-anim .mini-row.is-done { background: #eff7f1; box-shadow: inset 0 0 0 1px rgba(47, 125, 79, .3); animation: mini-green .9s ease-in-out 1; }
+  @keyframes mini-green { 0%, 50%, 100% { background: #eff7f1; } 25%, 75% { background: #c9e9d3; } }
 </style>
