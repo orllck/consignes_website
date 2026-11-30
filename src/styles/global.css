@@ -300,3 +300,9 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .uc-tab-text { display: grid; gap: 2px; }
 .uc-tab-icon { width: 20px; height: 20px; padding: 6px; box-sizing: content-box; border-radius: 10px; background: rgba(180, 86, 47, .1); fill: none; stroke: #b4562f; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .uc-tab.is-active .uc-tab-icon { background: rgba(255, 255, 255, .15); stroke: #fff; }
+
+/* Correction automatique de la démo : curseur qui clignote pendant la réécriture */
+.mq-field.is-typing, .mq-field.is-wrong.is-typing { border-color: var(--accent); background: #fff; }
+.mq-field.is-typing .mq-field-value::after { content: ''; display: inline-block; width: 2px; height: 1.05em; margin-left: 2px; vertical-align: -2px; background: var(--accent); animation: mq-caret .8s steps(1) infinite; }
+@keyframes mq-caret { 50% { opacity: 0; } }
+.mq-field.is-fixed { transition: background .3s, border-color .3s; }

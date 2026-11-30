@@ -5,7 +5,7 @@
 // Changer d'onglet remonte une démo neuve (clé `key`), qui repart de la
 // lecture du document. Les données viennent de src/data/demo-cas.json.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import DemoFlow from './DemoFlow';
 
 type UseCase = {
@@ -20,12 +20,18 @@ type UseCase = {
 export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
   const [index, setIndex] = useState(0);
   const current = cases[index];
+  // Démonstration automatique : chaque cas se corrige seul, puis le suivant apparaît.
+  // Elle s'arrête dès que le visiteur touche à la démo, ou s'il a demandé moins de mouvement.
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setAuto(false);
+  }, []);
 
   // Passer au cas précédent ou suivant, en boucle
   const move = (delta: number) => setIndex((index + delta + cases.length) % cases.length);
 
   return (
-    <div className="uc">
+    <div className="uc" onPointerDown={() => setAuto(false)} onKeyDown={() => setAuto(false)}>
       {/* Onglets : défilent horizontalement sur mobile */}
       <div className="uc-tabs" role="tablist" aria-label="Cas d'usage">
         {cases.map((c, i) => (
@@ -54,7 +60,7 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
         </div>
       </div>
 
-      <DemoFlow key={current.id} data={current as any} />
+      <DemoFlow key={current.id} data={current as any} autoCorrect={auto} onAutoDone={() => auto && move(1)} />
     </div>
   );
 }

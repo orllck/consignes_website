@@ -32,11 +32,13 @@ type Props = {
   fixed?: string[];
   // champs justes du premier coup (petite coche verte)
   ok?: string[];
+  // champs en cours de réécriture (curseur clignotant)
+  typing?: string[];
   // clic sur « Corriger » à côté d'un champ (absent = boutons masqués)
   onCorrect?: (cle: string) => void;
 };
 
-export default function OutputFields({ schema, values, wrong = [], fixed = [], ok = [], onCorrect }: Props) {
+export default function OutputFields({ schema, values, wrong = [], fixed = [], ok = [], typing = [], onCorrect }: Props) {
   return (
     <div className="mq-fields">
       {schema.map((f) => {
@@ -44,9 +46,9 @@ export default function OutputFields({ schema, values, wrong = [], fixed = [], o
         const state = wrong.includes(f.cle) ? 'is-wrong' : fixed.includes(f.cle) ? 'is-fixed' : ok.includes(f.cle) ? 'is-ok' : '';
         const value = values[f.cle];
         return (
-          <div key={f.cle} className={`mq-field ${state}`}>
+          <div key={f.cle} className={`mq-field ${state} ${typing.includes(f.cle) ? 'is-typing' : ''}`}>
             <span className="mq-field-label">{f.libelle}</span>
-            <span className={value ? 'mq-field-value' : 'mq-field-value mq-empty'}>{value || 'vide'}</span>
+            <span className={value || typing.includes(f.cle) ? 'mq-field-value' : 'mq-field-value mq-empty'}>{value || (typing.includes(f.cle) ? '' : 'vide')}</span>
             {/* Icônes reprises du titre du site : crayon = à corriger ; coche = validé ou corrigé */}
             {state === 'is-wrong' && <PenIcon />}
             {(state === 'is-fixed' || state === 'is-ok') && <CheckIcon />}

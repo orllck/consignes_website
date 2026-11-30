@@ -43,9 +43,19 @@ const STEPPER = [
   { label: 'Appliqué', steps: ['applique'] },
 ];
 
-export default function DemoFlow({ data, autoplay = false }: { data: DemoData; autoplay?: boolean }) {
+type Props = {
+  data: DemoData;
+  autoplay?: boolean; // mode vidéo : enchaîne toutes les étapes seul
+  autoCorrect?: boolean; // démonstration automatique : la valeur se corrige sous les yeux du visiteur
+  onAutoDone?: () => void; // appelé quand la correction automatique est terminée (passer au cas suivant)
+};
+
+export default function DemoFlow({ data, autoplay = false, autoCorrect = false, onAutoDone }: Props) {
   const [step, setStep] = useState<Step>('lecture');
   const [progress, setProgress] = useState(0); // nombre de documents déjà vérifiés
+  // Correction automatique : texte affiché dans le champ pendant qu'il s'efface puis se réécrit
+  const [typed, setTyped] = useState<string | null>(null);
+  const [phase, setPhase] = useState<'idle' | 'erase' | 'type' | 'done'>('idle');
 
   // Fiche corrigée = proposition de l'agent + champs modifiés par l'équipe
   const corrected = { ...data.sortie_agent, ...data.correction.champs };
@@ -71,6 +81,26 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
     return () => clearTimeout(t);
   }, [step, progress, cases.length]);
 
+  // Correction automatique, en trois temps : on laisse lire, la valeur de l'agent s'efface,
+  // la valeur de l'expertise métier s'écrit ; le crayon devient une coche, puis on passe au cas suivant.
+  const wrongValue = data.sortie_agent[flagged] ?? '';
+  const rightValue = data.correction.champs[flagged] ?? '';
+  useEffect(() => {
+    if (!autoCorrect || step !== 'lecture') return;
+    let t: ReturnType<typeof setTimeout>;
+    if (phase === 'idle') t = setTimeout(() => { setTyped(wrongValue); setPhase('erase'); }, 2200);
+    else if (phase === 'erase') {
+      t = typed && typed.length > 0
+        ? setTimeout(() => setTyped(typed.slice(0, -1)), 28)
+        : setTimeout(() => setPhase('type'), 250);
+    } else if (phase === 'type') {
+      t = (typed ?? '').length < rightValue.length
+        ? setTimeout(() => setTyped(rightValue.slice(0, (typed ?? '').length + 1)), 45)
+        : setTimeout(() => setPhase('done'), 200);
+    } else if (phase === 'done') t = setTimeout(() => onAutoDone?.(), 2600);
+    return () => clearTimeout(t);
+  }, [autoCorrect, step, phase, typed]);
+
   // Mode vidéo : avance seul d'une étape à l'autre
   useEffect(() => {
     if (!autoplay) return;
@@ -90,6 +120,9 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
   const showList = ['test1', 'bloque', 'test2', 'applique'].includes(step);
   // À la lecture, tous les champs sauf celui à corriger sont marqués justes
   const okFields = step === 'lecture' ? data.schema.map((f) => f.cle).filter((k) => k !== flagged) : [];
+  // Valeurs affichées à la lecture : celles de l'agent, sauf pendant la correction automatique
+  const lectureValues = typed === null ? data.sortie_agent : { ...data.sortie_agent, [flagged]: typed };
+  const autoDone = phase === 'done';
 
   return (
     <div className="mq-app" aria-live="polite">
@@ -125,10 +158,11 @@ export default function DemoFlow({ data, autoplay = false }: { data: DemoData; a
           <div className="mq-col-title">{step === 'lecture' ? 'Rempli par l’agent' : 'Après correction'}</div>
           <OutputFields
             schema={data.schema}
-            values={step === 'lecture' ? data.sortie_agent : corrected}
-            wrong={step === 'lecture' ? [flagged] : []}
-            fixed={step === 'lecture' ? [] : changed}
+            values={step === 'lecture' ? lectureValues : corrected}
+            wrong={step === 'lecture' && !autoDone ? [flagged] : []}
+            fixed={step === 'lecture' ? (autoDone ? [flagged] : []) : changed}
             ok={okFields}
+            typing={phase === 'erase' || phase === 'type' ? [flagged] : []}
           />
 
           <div className="mq-panel">
