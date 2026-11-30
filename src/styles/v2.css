@@ -429,3 +429,7 @@ html, body { overflow-x: clip; }
 /* Points de fin de phrase du titre : même couleur que le point du logo « consignes. » */
 .v2-dot { color: #b4562f; }
 
+
+/* Logo « consignes. » un peu plus grand dans l'en-tête et le pied de page (point agrandi en proportion) */
+.v2-nav .brand, .v2-footer .brand { font-size: 27px; gap: 3px; }
+.v2-nav .brand i, .v2-footer .brand i { width: 7px; height: 7px; }
