@@ -281,3 +281,11 @@ html, body { overflow-x: clip; }
 .v2-statement .v2-grawlix { display: inline-block; margin-top: 14px; color: #b4562f; font-size: 1.15em; letter-spacing: .04em; transform: rotate(-3deg); animation: v2-grumble 2.8s ease-in-out infinite; }
 @keyframes v2-grumble { 0%, 86%, 100% { transform: rotate(-3deg); } 90% { transform: rotate(2deg) translateX(2px); } 94% { transform: rotate(-5deg) translateX(-2px); } }
 @media (prefers-reduced-motion: reduce) { .v2-statement .v2-grawlix { animation: none; } }
+
+/* Bouton de l'en-tête de navigation : même animation, en plus petit */
+.v2-nav .v2-cta { height: 40px; padding: 0 16px; font-size: 14px; }
+.v2-nav .v2-cta-face { height: 40px; }
+.v2-nav .v2-cta:hover, .v2-nav .v2-cta:focus-visible { padding-left: 0; }
+.v2-nav .v2-cta:hover .v2-cta-face, .v2-nav .v2-cta:focus-visible .v2-cta-face { width: 40px; margin-right: 10px; }
+.v2-nav .v2-cta-cam { height: 18px; }
+.v2-nav .v2-cta:hover .v2-cta-cam, .v2-nav .v2-cta:focus-visible .v2-cta-cam { width: 18px; margin-left: 8px; }
