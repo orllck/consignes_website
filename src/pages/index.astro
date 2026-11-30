@@ -62,6 +62,9 @@ const agents = [
     { label: 'Commande', value: '4471' }, { label: 'Urgence', value: 'Haute' }, { label: 'Type', value: 'Réclamation', fixed: true } ] },
 ];
 
+// Chaque agent reçoit l'icône de son métier (même ordre que les cas de la démo)
+agents.forEach((a, i) => { (a as any).icon = demo.cas[i].icone; });
+
 const frictions = [
   { q: "Je l'ai corrigée, et la fois suivante elle s'est trompée ailleurs.", p: "Une consigne ajoutée pour un document en dérègle un autre, et personne ne le voit avant l'erreur." },
   { q: 'Il faut tout relire, donc on ne gagne rien.', p: "Sans preuve que l'outil reste fiable, on revérifie chaque ligne et l'outil finit au placard." },
@@ -188,11 +191,14 @@ const frictions = [
         <div class="v2-bento">
           {agents.map((a) => (
             <div class="v2-tile">
+              {/* Icône du métier, la même que dans les onglets de la démo */}
+              <span class="v2-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={a.icon} /></svg></span>
               <div class="v2-tile-head"><strong>Agent {a.name}</strong><span>{a.team}</span></div>
               <div class="v2-tile-body"><MiniDoc title={a.doc} rows={a.rows} /></div>
             </div>
           ))}
           <div class="v2-tile v2-tile-accent">
+            <span class="v2-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14 M5 12h14" /></svg></span>
             <div class="v2-tile-head"><strong>Votre tâche</strong><span>À définir ensemble</span></div>
             <div class="v2-tile-body v2-tile-cta">
               <p>Bons de commande, dossiers clients, rapports : si quelqu'un relit déjà ces documents chez vous, un agent peut s'en charger.</p>
