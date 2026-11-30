@@ -81,7 +81,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 @media (max-width: 900px) { .v2-split { grid-template-columns: 1fr; } }
 .v2-split .v2-muted { margin-top: 20px; }
-.v2-visual { background: var(--v2-gray); border-radius: 28px; padding: 18px; }
+.v2-visual { padding: 0; } /* sans fond : le schéma du cycle est posé directement sur la page */
 .v2-visual .hv { margin: 0 auto; }
 .v2-checks { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; font-weight: 500; }
 .v2-checks li { padding-left: 32px; position: relative; }
