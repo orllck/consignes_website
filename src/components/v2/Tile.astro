@@ -19,7 +19,10 @@ const { kind } = Astro.props;
 </span>
 
 <style>
-  .tile { display: inline-grid; place-items: center; width: .86em; height: .86em; border-radius: .22em; vertical-align: -.06em; margin: 0 .04em; box-shadow: 0 .08em .2em rgba(0,0,0,.12), inset 0 -.04em 0 rgba(0,0,0,.12); }
+  /* Tuile centrée sur la hauteur des majuscules : en bloc vide, sa ligne de base
+     est son bord bas, qu'on place un peu sous la ligne de base du texte */
+  .tile { display: inline-block; position: relative; width: .8em; height: .8em; border-radius: .2em; vertical-align: -.04em; margin: 0 .04em; box-shadow: 0 .08em .2em rgba(0,0,0,.12), inset 0 -.04em 0 rgba(0,0,0,.12); }
+  .tile svg, .tile-dot { position: absolute; inset: 0; margin: auto; }
   .tile svg { width: 58%; height: 58%; }
   .tile-doc { background: linear-gradient(160deg, #d0703f, #a34e28); }
   .tile-pen { background: linear-gradient(160deg, #3a3631, #0d0c0b); }
