@@ -289,3 +289,8 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-expertise { background: #fff; border: 1px solid rgba(180, 86, 47, .35); border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 12px; margin: 0 0 12px; }
 .mq-expertise-label { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
 .mq-expertise p { margin: 0; font-weight: 600; color: var(--ink); }
+
+/* Étiquettes des champs : « à corriger » (proposition de l'agent) et « corrigé » */
+.mq-tag { grid-column: 3; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.mq-tag-wrong { background: #fbe3df; color: var(--bad); }
+.mq-tag-fixed { background: #e2f1e7; color: var(--good); }

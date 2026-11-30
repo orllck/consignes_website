@@ -29,6 +29,9 @@ export default function OutputFields({ schema, values, wrong = [], fixed = [], o
           <div key={f.cle} className={`mq-field ${state}`}>
             <span className="mq-field-label">{f.libelle}</span>
             <span className={value ? 'mq-field-value' : 'mq-field-value mq-empty'}>{value || 'vide'}</span>
+            {/* Étiquette qui explique l'encadré : rouge = proposé par l'agent, à corriger ; vert = corrigé */}
+            {state === 'is-wrong' && <span className="mq-tag mq-tag-wrong">à corriger</span>}
+            {state === 'is-fixed' && <span className="mq-tag mq-tag-fixed">corrigé</span>}
             {onCorrect && (
               <button type="button" className="mq-link" onClick={() => onCorrect(f.cle)}>
                 Corriger
