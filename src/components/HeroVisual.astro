@@ -97,9 +97,9 @@ const H = 52;
 
     <!-- Skopo, au centre -->
     <circle class="hv-pulse" cx={CX} cy={CY - 14} r="38" fill="none" stroke="#b4562f" stroke-width="2" />
-    <!-- Le rond terracotta de Skopo, à plat, avec le nom en blanc -->
+    <!-- Le rond terracotta de la marque, à plat, avec le nom en blanc (Consignes) -->
     <circle cx={CX} cy={CY - 14} r="38" fill="#b4562f" />
-    <text x={CX} y={CY - 8} text-anchor="middle" font-size="18" font-weight="600" letter-spacing="-.5" font-family="Inter Tight, sans-serif" fill="#fff">skopo</text>
+    <text x={CX} y={CY - 9} text-anchor="middle" font-size="13.5" font-weight="600" letter-spacing="-.3" font-family="Inter Tight, sans-serif" fill="#fff">consignes</text>
     <!-- Nom de l'agent : un texte par agent, un seul visible à la fois -->
     {agents.map((ag, k) => (
       <text class="hv-var" data-k={k} style={`--k-delay:${agentDelay(k)}s`} x={CX} y={CY + 44} text-anchor="middle" font-size="15" font-weight="600" font-family="Inter Tight, sans-serif" fill="#0d0c0b">{ag.name}</text>
