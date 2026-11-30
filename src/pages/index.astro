@@ -403,7 +403,14 @@ const frictions = [
             <span class="v2-cta-labels"><span class="v2-cta-a">Choisir un créneau</span><span class="v2-cta-b" aria-hidden="true">30 min en visio avec Loïck</span></span>
             <svg class="v2-cta-cam" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3" /><path d="M16 10.5l5-3v9l-5-3z" /></svg>
           </a>
-          {CONTACT_EMAIL && <a class="v2-btn v2-btn-light" href={`mailto:${CONTACT_EMAIL}`}>Nous écrire →</a>}
+          {CONTACT_EMAIL && <a class="v2-btn v2-btn-light v2-mail" href={`mailto:${CONTACT_EMAIL}`}>
+            {/* Au survol : la flèche s'en va, une enveloppe arrive et « s'envoie » (petit envol puis retour) */}
+            Nous écrire
+            <span class="v2-mail-ic" aria-hidden="true">
+              <span class="v2-mail-arrow">→</span>
+              <svg class="v2-mail-env" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M4 7l8 6 8-6" /></svg>
+            </span>
+          </a>}
         </div>
       </div>
     </section>
