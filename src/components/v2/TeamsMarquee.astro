@@ -81,11 +81,12 @@ const teams = [
   .tm-tip ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
   .tm-tip li { white-space: normal; }
   .tm-tip strong { font-weight: 650; }
-  /* Icônes des métiers : une vague légère les fait se soulever une à une (cycle de 7 s, décalage --i),
+  /* Icônes des métiers : une vague légère fait bouger le dessin de chaque icône, une à une, dans son carré (cycle de 7 s, décalage --i),
      et l'icône survolée fait un petit hochement. Rien ne bouge si le visiteur demande moins de mouvement. */
-  .tm-pill svg { animation: tm-wave 7s ease-in-out infinite; animation-delay: calc(var(--i) * .25s); }
-  @keyframes tm-wave { 0%, 12%, 100% { transform: translateY(0) rotate(0); } 5% { transform: translateY(-3px) rotate(-6deg); } 9% { transform: translateY(0) rotate(3deg); } }
-  .tm-pill:hover svg, .tm-pill:focus svg { animation: tm-nod .5s ease-in-out; }
+  /* Seul le dessin bouge, à l'intérieur du carré : le carré de fond reste immobile */
+  .tm-pill path { transform-box: fill-box; transform-origin: center; animation: tm-wave 7s ease-in-out infinite; animation-delay: calc(var(--i) * .25s); }
+  @keyframes tm-wave { 0%, 12%, 100% { transform: translateY(0) rotate(0) scale(1); } 5% { transform: translateY(-1.5px) rotate(-8deg) scale(1.08); } 9% { transform: translateY(0) rotate(4deg) scale(1); } }
+  .tm-pill:hover path, .tm-pill:focus path { animation: tm-nod .5s ease-in-out; }
   @keyframes tm-nod { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 65% { transform: rotate(6deg); } }
-  @media (prefers-reduced-motion: reduce) { .tm-pill svg { animation: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .tm-pill path { animation: none !important; } }
 </style>
