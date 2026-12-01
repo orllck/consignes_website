@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skopo.fr/sitemap.xml
+Sitemap: https://consign.es/sitemap.xml

@@ -27,7 +27,7 @@ const {
   jsonLd = [],
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://skopo.fr');
+const site = Astro.site ?? new URL('https://consign.es');
 const canonical = new URL(Astro.url.pathname, site).href;
 const imageUrl = new URL(image, site).href;
 ---

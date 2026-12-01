@@ -836,7 +836,7 @@
     .ba-row { height: 56px; font-size: 14px; }
     .ba-frame { height: 440px; }
     .ba-head { padding: 16px 18px 12px; }
-    /* seul le nom de fichier / la signature Skopo reste : c'est ce qui
+    /* seul le nom de fichier / la signature Consignes reste : c'est ce qui
        distingue les deux panneaux, et ça tient sur une ligne */
     .ba-head-title { display: none; }
     .ba-head-note { font-size: 11px; }
