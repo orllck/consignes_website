@@ -3,7 +3,7 @@
 Site de **Consignes** : des agents IA qui suivent les consignes de vos équipes, et les retiennent.
 Construit avec Astro (pages statiques) et React (démo interactive).
 
-Adresse en ligne aujourd'hui : https://skopo.fr (passage prévu sur consign.es, voir l'issue #19 du vault).
+Adresse en ligne : https://consign.es
 
 ## Où lire quoi
 
