@@ -229,8 +229,10 @@ const frictions = [
       </div>
     </section>
 
-    <!-- 2. Le problème, puis les frictions en bande défilante -->
-    <section class="v2-section">
+    <!-- 2. Le problème, puis les frictions en bande défilante.
+         Dans cette section, le curseur devient une petite bulle de juron censuré (voir le script en bas de page) -->
+    <section class="v2-section v2-rant">
+      <span class="v2-rant-cursor" aria-hidden="true">#</span>
       <div class="v2-wrap">
         <h2 class="v2-statement">
           L'IA, vous l'avez essayée.<br />Elle n'a pas tenu.
@@ -425,4 +427,38 @@ const frictions = [
       <span class="v2-copy">© 2026 Consignes</span>
     </div>
   </footer>
+  <script>
+    // Curseur « juron censuré » dans la section du problème :
+    // la flèche disparaît, une petite bulle rouge suit la souris et fait défiler #, @, $, %, &, !
+    // Seulement avec une souris (pas sur écran tactile) et si le visiteur accepte les animations.
+    const zone = document.querySelector<HTMLElement>('.v2-rant');
+    const bubble = document.querySelector<HTMLElement>('.v2-rant-cursor');
+    const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (zone && bubble && mouse && !calm) {
+      zone.classList.add('has-rant-cursor');
+      const symbols = ['#', '@', '$', '%', '&', '!'];
+      let n = 0;
+      let timer: number | undefined;
+      zone.addEventListener('mousemove', (e) => {
+        // left/top plutôt qu'un transform : le petit zoom du « pop » ne doit pas fausser la position
+        bubble.style.left = e.clientX + 'px';
+        bubble.style.top = e.clientY + 'px';
+      });
+      zone.addEventListener('mouseenter', () => {
+        bubble.classList.add('is-on');
+        timer = window.setInterval(() => {
+          n = (n + 1) % symbols.length;
+          bubble.textContent = symbols[n];
+          bubble.classList.remove('is-pop');
+          void bubble.offsetWidth; // relance la petite animation de « pop »
+          bubble.classList.add('is-pop');
+        }, 160);
+      });
+      zone.addEventListener('mouseleave', () => {
+        bubble.classList.remove('is-on');
+        window.clearInterval(timer);
+      });
+    }
+  </script>
 </Base>
