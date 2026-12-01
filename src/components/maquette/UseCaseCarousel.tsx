@@ -21,7 +21,8 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
   const [index, setIndex] = useState(0);
   const current = cases[index];
   // Démonstration automatique : chaque cas se corrige seul, puis le suivant apparaît.
-  // Elle s'arrête dès que le visiteur touche à la démo, ou s'il a demandé moins de mouvement.
+  // Cliquer sur un onglet ou une flèche change de cas sans arrêter l'animation : le cas choisi
+  // se joue, puis la démo continue. Elle reste immobile seulement si le visiteur a demandé moins de mouvement.
   const [auto, setAuto] = useState(true);
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setAuto(false);
@@ -31,7 +32,7 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
   const move = (delta: number) => setIndex((index + delta + cases.length) % cases.length);
 
   return (
-    <div className="uc" onPointerDown={() => setAuto(false)} onKeyDown={() => setAuto(false)}>
+    <div className="uc">
       {/* Onglets : défilent horizontalement sur mobile */}
       <div className="uc-tabs" role="tablist" aria-label="Cas d'usage">
         {cases.map((c, i) => (
