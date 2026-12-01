@@ -1,6 +1,6 @@
 ---
 // Bloc « Pour les équipes métier » : des exemples d'équipes, chacune avec une
-// petite icône de son métier. Immobile (le haut de page a déjà assez d'animations) :
+// petite icône de son métier, animée à sa façon (voir `art`). Les pastilles ne bougent pas :
 // tous les métiers sont visibles d'un coup, centrés, sur autant de lignes que nécessaire.
 // Les icônes sont dessinées en SVG (traits fins), comme le reste du site.
 
@@ -25,13 +25,96 @@ const teams = [
   { name: 'Contrôle de gestion', ex: ['Reporting d\'un site : chiffres clés remis au format du groupe', 'Facture importante : imputation analytique et commentaire', 'Note d\'un responsable : points clés pour la clôture'], d: 'M12 3a9 9 0 1 0 9 9h-9z M14 3.2A8 8 0 0 1 20.8 10H14z' },
   { name: 'Qualité', ex: ['Fiche de non-conformité : cause, gravité, action proposée', 'Certificat fournisseur : norme, périmètre, date de validité', 'Réclamation qualité : produit, défaut, lot concerné'], d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z' },
 ];
+// Dessin animé de chaque icône, découpé en morceaux : chaque morceau a sa classe d'animation (voir le CSS).
+// k = rang du morceau dans son animation (touches de calculatrice, barres du graphique) ; len = trait qui se dessine.
+type Part = { d: string; c?: string; k?: number; len?: boolean };
+const art: Record<string, Part[]> = {
+  // Calculatrice : les touches s'allument l'une après l'autre, comme si on tapait un montant
+  'Comptabilité': [
+    { d: 'M6 3h12v18H6z M9 7h6' },
+    { d: 'M9 11h1', c: 'a-key', k: 0 }, { d: 'M12 11h0', c: 'a-key', k: 1 }, { d: 'M15 11h0', c: 'a-key', k: 2 },
+    { d: 'M9 14h1', c: 'a-key', k: 3 }, { d: 'M12 14h0', c: 'a-key', k: 4 }, { d: 'M15 14h0', c: 'a-key', k: 5 },
+    { d: 'M9 17h1', c: 'a-key', k: 6 }, { d: 'M12 17h0', c: 'a-key', k: 7 }, { d: 'M15 17h0', c: 'a-key', k: 8 },
+  ],
+  // Balance : le fléau penche d'un côté puis de l'autre, comme si on posait un poids sur chaque plateau
+  'Juridique': [
+    { d: 'M12 4v16 M8 20h8' },
+    { d: 'M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z', c: 'a-scale' },
+  ],
+  // Graphique : les barres montent une à une, puis la courbe se trace
+  'Finance': [
+    { d: 'M4 20h16' },
+    { d: 'M7 16v-4', c: 'a-bar', k: 0 }, { d: 'M12 16V8', c: 'a-bar', k: 1 }, { d: 'M17 16v-7', c: 'a-bar', k: 2 },
+    { d: 'M6 9l5-4 4 3 4-4', c: 'a-draw', len: true },
+  ],
+  // Deux personnes : la seconde fait un petit signe de tête
+  'Ressources humaines': [
+    { d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3 3-5 6-5s6 2 6 5' },
+    { d: 'M16 11a2.5 2.5 0 1 0 0-5 M17 15c2 .5 4 2 4 5', c: 'a-hello' },
+  ],
+  // Maison : la porte s'ouvre puis se referme
+  'Immobilier': [
+    { d: 'M4 21V9l8-5 8 5v12 M4 21h16' },
+    { d: 'M9 21v-6h6v6', c: 'a-door' },
+  ],
+  // Casque : le micro se tend vers la bouche, comme si on parlait
+  'Service client': [
+    { d: 'M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z' },
+    { d: 'M19 18c0 2-2 3-5 3', c: 'a-draw', len: true },
+  ],
+  // Chariot : un colis tombe dedans
+  'Achats': [
+    { d: 'M3 4h3l2 11h11l2-8H7 M10 20a1 1 0 1 0 0-.1 M18 20a1 1 0 1 0 0-.1' },
+    { d: 'M12 8h4v4h-4z', c: 'a-drop' },
+  ],
+  // Colis : le couvercle se soulève puis se referme
+  'Administration des ventes': [
+    { d: 'M4 8v8l8 4 8-4V8 M4 8l8 4 8-4 M12 12v8' },
+    { d: 'M4 8l8-4 8 4', c: 'a-lid' },
+  ],
+  // Bouclier : la coche se dessine
+  'Assurance et sinistres': [
+    { d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z' },
+    { d: 'M9 12l2 2 4-4', c: 'a-draw', len: true },
+  ],
+  // Porte-bloc : la coche se dessine, puis la ligne en dessous
+  'Conformité': [
+    { d: 'M8 4h8v3H8z M6 6h12v15H6z' },
+    { d: 'M9 12l2 2 4-4', c: 'a-draw', len: true },
+    { d: 'M9 17h6', c: 'a-draw a-late', len: true },
+  ],
+  // Camion : il roule, avec des traits de vitesse qui défilent derrière lui
+  'Logistique': [
+    { d: 'M3 7h11v10H3z M14 10h4l3 3v4h-7 M7 19a1.5 1.5 0 1 0 0-.1 M17 19a1.5 1.5 0 1 0 0-.1', c: 'a-bump' },
+    { d: 'M0 10h1.5 M-.5 13.5h1.5', c: 'a-speed' },
+  ],
+  // Carte de paie : le montant s'inscrit
+  'Paie': [
+    { d: 'M3 7h18v11H3z M3 11h18' },
+    { d: 'M7 15h3', c: 'a-draw', len: true },
+    { d: 'M13 15h4', c: 'a-draw a-late', len: true },
+  ],
+  // Camembert : une part se détache puis revient
+  'Contrôle de gestion': [
+    { d: 'M12 3a9 9 0 1 0 9 9h-9z' },
+    { d: 'M14 3.2A8 8 0 0 1 20.8 10H14z', c: 'a-slice' },
+  ],
+  // Étoile : elle tourne d'un cinquième de tour et scintille
+  'Qualité': [
+    { d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z', c: 'a-star' },
+  ],
+};
 ---
 <div class="tm">
   <p class="tm-label">Pour les équipes métier</p>
   <ul class="tm-list">
     {teams.map((t, i) => (
       <li class="tm-pill v2-badge" tabindex="0" style={`--i:${i}`}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          {(art[t.name] ?? [{ d: t.d }]).map((p) => (
+            <path d={p.d} class={p.c} pathLength={p.len ? 1 : undefined} style={p.k !== undefined ? `--k:${p.k}` : undefined} />
+          ))}
+        </svg>
         {t.name}
         <span class="v2-tip tm-tip" role="tooltip">
           <b>Un document, une fiche vérifiée</b>
@@ -81,12 +164,44 @@ const teams = [
   .tm-tip ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
   .tm-tip li { white-space: normal; }
   .tm-tip strong { font-weight: 650; }
-  /* Icônes des métiers : une vague légère fait bouger le dessin de chaque icône, une à une, dans son carré (cycle de 7 s, décalage --i),
-     et l'icône survolée fait un petit hochement. Rien ne bouge si le visiteur demande moins de mouvement. */
-  /* Seul le dessin bouge, à l'intérieur du carré : le carré de fond reste immobile */
-  .tm-pill path { transform-box: fill-box; transform-origin: center; animation: tm-wave 7s ease-in-out infinite; animation-delay: calc(var(--i) * .25s); }
-  @keyframes tm-wave { 0%, 12%, 100% { transform: translateY(0) rotate(0) scale(1); } 5% { transform: translateY(-1.5px) rotate(-8deg) scale(1.08); } 9% { transform: translateY(0) rotate(4deg) scale(1); } }
-  .tm-pill:hover path, .tm-pill:focus path { animation: tm-nod .5s ease-in-out; }
-  @keyframes tm-nod { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 65% { transform: rotate(6deg); } }
+  /* Animation propre à chaque icône, à tour de rôle : cycle de 7 s, chaque métier décalé de 0,5 s (--i).
+     Seuls les morceaux du dessin bougent, le carré de fond reste fixe. */
+  .tm-pill path { transform-box: fill-box; animation-duration: 7s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-delay: calc(var(--i) * .5s); }
+  /* Calculatrice : touches qui s'allument */
+  .tm-pill .a-key { animation-name: a-key; animation-delay: calc(var(--i) * .5s + var(--k) * .08s); }
+  @keyframes a-key { 0%, 30%, 100% { opacity: 1; } 8% { opacity: .15; } }
+  /* Balance : penche à gauche, puis à droite */
+  .tm-pill .a-scale { transform-origin: 50% 0%; animation-name: a-scale; }
+  @keyframes a-scale { 0%, 36%, 100% { transform: rotate(0); } 8% { transform: rotate(-12deg); } 20% { transform: rotate(10deg); } 30% { transform: rotate(-3deg); } }
+  /* Graphique : barres qui montent depuis le bas */
+  .tm-pill .a-bar { transform-origin: 50% 100%; animation-name: a-bar; animation-delay: calc(var(--i) * .5s + var(--k) * .12s); }
+  @keyframes a-bar { 0%, 100% { transform: scaleY(1); } 2% { transform: scaleY(.1); } 14% { transform: scaleY(1.1); } 18% { transform: scaleY(1); } }
+  /* Trait qui se dessine (courbe, coche, micro, montant) */
+  .tm-pill .a-draw { stroke-dasharray: 1; animation-name: a-draw; }
+  .tm-pill .a-late { animation-delay: calc(var(--i) * .5s + .4s); }
+  @keyframes a-draw { 0%, 100% { stroke-dashoffset: 0; } 2% { stroke-dashoffset: 1; } 20% { stroke-dashoffset: 0; } }
+  /* Personne qui fait signe */
+  .tm-pill .a-hello { transform-origin: 30% 100%; animation-name: a-hello; }
+  @keyframes a-hello { 0%, 30%, 100% { transform: rotate(0); } 8% { transform: rotate(10deg) translateY(-1px); } 16% { transform: rotate(-4deg); } 22% { transform: rotate(6deg); } }
+  /* Porte qui s'ouvre (pivote sur son bord gauche) */
+  .tm-pill .a-door { transform-origin: 0% 50%; animation-name: a-door; }
+  @keyframes a-door { 0%, 34%, 100% { transform: scaleX(1); } 10%, 22% { transform: scaleX(.25); } }
+  /* Colis qui tombe dans le chariot */
+  .tm-pill .a-drop { animation-name: a-drop; }
+  @keyframes a-drop { 0% { transform: translateY(0); opacity: 1; } 2% { transform: translateY(-8px); opacity: 0; } 6% { opacity: 1; } 14% { transform: translateY(1px); } 18%, 100% { transform: translateY(0); opacity: 1; } }
+  /* Couvercle qui se soulève */
+  .tm-pill .a-lid { transform-origin: 0% 100%; animation-name: a-lid; }
+  @keyframes a-lid { 0%, 30%, 100% { transform: translateY(0) rotate(0); } 10%, 20% { transform: translateY(-3px) rotate(-12deg); } }
+  /* Camion qui roule : petits cahots et traits de vitesse */
+  .tm-pill .a-bump { animation-name: a-bump; }
+  @keyframes a-bump { 0%, 32%, 100% { transform: translateY(0); } 6%, 18% { transform: translateY(-1px); } 12%, 24% { transform: translateY(.5px); } }
+  .tm-pill .a-speed { animation-name: a-speed; }
+  @keyframes a-speed { 0%, 34%, 100% { opacity: 0; transform: translateX(0); } 4% { opacity: 1; } 16% { opacity: 1; transform: translateX(-2px); } 30% { opacity: 0; transform: translateX(-3px); } }
+  /* Part de camembert qui se détache */
+  .tm-pill .a-slice { animation-name: a-slice; }
+  @keyframes a-slice { 0%, 34%, 100% { transform: translate(0, 0); } 10%, 22% { transform: translate(1.8px, -1.8px); } }
+  /* Étoile qui tourne d'un cinquième de tour et scintille */
+  .tm-pill .a-star { transform-origin: 50% 55%; animation-name: a-star; }
+  @keyframes a-star { 0%, 100% { transform: rotate(0) scale(1); } 16% { transform: rotate(72deg) scale(1.15); } 24% { transform: rotate(72deg) scale(1); } 24.01% { transform: rotate(0) scale(1); } }
   @media (prefers-reduced-motion: reduce) { .tm-pill path { animation: none !important; } }
 </style>
