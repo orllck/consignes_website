@@ -94,7 +94,7 @@ const H = 52;
       <circle cx={CX} cy={CY - R} r="11" fill="#b4562f" opacity=".2" />
     </g>
 
-    <!-- Skopo, au centre -->
+    <!-- Consignes, au centre -->
     <circle class="hv-pulse" cx={CX} cy={CY - 14} r="38" fill="none" stroke="#b4562f" stroke-width="2" />
     <!-- Le rond terracotta de la marque, à plat, avec le nom en blanc (Consignes) -->
     <circle cx={CX} cy={CY - 14} r="38" fill="#b4562f" />
@@ -176,7 +176,7 @@ const H = 52;
     100% { transform: rotate(360deg); }
   }
 
-  /* Le rond Skopo émet une onde */
+  /* Le rond Consignes émet une onde */
   .hv-pulse { transform-origin: 260px 191px; transform-box: view-box; animation: hv-pulse 2.4s ease-out infinite; }
   @keyframes hv-pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(1.9); opacity: 0; } }
 

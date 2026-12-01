@@ -1,8 +1,8 @@
 ---
 // Petite tuile d'icône glissée dans le titre (comme les icônes d'applis du
 // modèle mobbin.com). Dessinée en SVG : aucune image à charger.
-// kind : 'doc' (document), 'pen' (correction), 'skopo' (rond Skopo), 'check' (validé)
-interface Props { kind: 'doc' | 'pen' | 'skopo' | 'check' }
+// kind : 'doc' (document), 'pen' (correction), 'consignes' (rond Consignes), 'check' (validé)
+interface Props { kind: 'doc' | 'pen' | 'consignes' | 'check' }
 const { kind } = Astro.props;
 ---
 <span class={`tile tile-${kind}`} aria-hidden="true">
@@ -12,7 +12,7 @@ const { kind } = Astro.props;
   {kind === 'pen' && (
     <svg viewBox="0 0 24 24"><path d="M5 19l1-4L16 5l3 3L9 18z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
   )}
-  {kind === 'skopo' && <span class="tile-dot"></span>}
+  {kind === 'consignes' && <span class="tile-dot"></span>}
   {kind === 'check' && (
     <svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   )}
@@ -26,7 +26,7 @@ const { kind } = Astro.props;
   .tile svg { width: 58%; height: 58%; }
   .tile-doc { background: linear-gradient(160deg, #d0703f, #a34e28); }
   .tile-pen { background: linear-gradient(160deg, #3a3631, #0d0c0b); }
-  .tile-skopo { background: #f3ece6; }
+  .tile-consignes { background: #f3ece6; }
   .tile-dot { width: 46%; height: 46%; border-radius: 50%; background: #b4562f; }
   .tile-check { background: linear-gradient(160deg, #46a06a, #2f7d4f); }
 </style>

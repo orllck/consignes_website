@@ -10,7 +10,7 @@
   --ink-2: #3b3833;
   --muted: #77736b;
   --line: rgba(13, 12, 11, .1);
-  --accent: #b4562f;      /* terracotta Skopo, gardé de l'ancien site */
+  --accent: #b4562f;      /* terracotta Consignes, gardé de l'ancien site */
   --good: #2f7d4f;
   --bad: #b8322a;
   --sans: 'Inter Tight', Helvetica, Arial, sans-serif;
@@ -200,7 +200,7 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .uc-arrows button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(13,12,11,.12); background: #fff; cursor: pointer; font-size: 16px; }
 @media (max-width: 640px) { .uc-intro { flex-direction: column; gap: 10px; } }
 
-/* ---------- Couleur et relief (accent terracotta Skopo) ---------- */
+/* ---------- Couleur et relief (accent terracotta Consignes) ---------- */
 .hero { position: relative; overflow: hidden; }
 /* Halo terracotta et grille de points derrière l'en-tête */
 .hero::before {
@@ -226,7 +226,7 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 
 /* ================================================================
    Palette unifiée (2026-11-30) : la même famille partout.
-   Blanc, crème chaud, encre, et le terracotta Skopo en dégradé,
+   Blanc, crème chaud, encre, et le terracotta Consignes en dégradé,
    sur le modèle du bloc « Parlons-en ».
    ================================================================ */
 :root {
