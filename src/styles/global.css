@@ -319,8 +319,8 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 /* Démonstration automatique : apparition des coches, clignotements, texte qui s'écrit */
 .mq-field.is-ok .mq-icon-check { animation: mq-tick .3s ease-out; }
 /* Ligne validée : la coche apparaît et la ligne clignote en vert, comme la ligne à corriger clignote en rouge */
-.mq-field.is-ok { animation: mq-flash-ok .7s ease-in-out 1; }
-@keyframes mq-flash-ok { 0%, 100% { background: transparent; } 25%, 75% { background: #c9e9d3; } 50% { background: #eff7f1; } }
+.mq-field.is-ok { animation: mq-flash-ok .35s ease-out 1; } /* un seul flash, court */
+@keyframes mq-flash-ok { 0%, 100% { background: transparent; } 35% { background: #c9e9d3; } }
 @keyframes mq-tick { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 .mq-field.is-wrong { animation: mq-flash-red .9s ease-in-out 1; }
 @keyframes mq-flash-red { 0%, 50%, 100% { background: #fdf1ef; } 25%, 75% { background: #f8c9c1; } }

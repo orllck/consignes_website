@@ -114,8 +114,8 @@ const { doc: title, rows } = examples[0];
   .mini.is-anim .mini-check { opacity: 0; transform: scale(.4); transition: opacity .25s, transform .25s; }
   .mini.is-anim .mini-row.is-ok .mini-check, .mini.is-anim .mini-row.is-done .mini-check { opacity: 1; transform: none; }
   /* Ligne validée : clignotement vert au moment où la coche apparaît (même principe que le rouge pour la ligne à corriger) */
-  .mini.is-anim .mini-row.is-ok { animation: mini-ok .7s ease-in-out 1; }
-  @keyframes mini-ok { 0%, 100% { background: transparent; } 25%, 75% { background: #c9e9d3; } 50% { background: #eff7f1; } }
+  .mini.is-anim .mini-row.is-ok { animation: mini-ok .35s ease-out 1; } /* un seul flash, court */
+  @keyframes mini-ok { 0%, 100% { background: transparent; } 35% { background: #c9e9d3; } }
   /* Ligne à corriger : fond rouge clair qui clignote, crayon rouge */
   .mini.is-anim .mini-row.is-wrong { background: #fdf1ef; box-shadow: inset 0 0 0 1px rgba(184, 50, 42, .35); animation: mini-red .9s ease-in-out 1; }
   .mini.is-anim .mini-row.is-wrong .mini-pen { opacity: 1; }
