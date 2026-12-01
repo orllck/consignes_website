@@ -29,8 +29,8 @@ const teams = [
 <div class="tm">
   <p class="tm-label">Pour les équipes métier</p>
   <ul class="tm-list">
-    {teams.map((t) => (
-      <li class="tm-pill v2-badge" tabindex="0">
+    {teams.map((t, i) => (
+      <li class="tm-pill v2-badge" tabindex="0" style={`--i:${i}`}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={t.d} /></svg>
         {t.name}
         <span class="v2-tip tm-tip" role="tooltip">
@@ -81,4 +81,11 @@ const teams = [
   .tm-tip ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
   .tm-tip li { white-space: normal; }
   .tm-tip strong { font-weight: 650; }
+  /* Icônes des métiers : une vague légère les fait se soulever une à une (cycle de 7 s, décalage --i),
+     et l'icône survolée fait un petit hochement. Rien ne bouge si le visiteur demande moins de mouvement. */
+  .tm-pill svg { animation: tm-wave 7s ease-in-out infinite; animation-delay: calc(var(--i) * .25s); }
+  @keyframes tm-wave { 0%, 12%, 100% { transform: translateY(0) rotate(0); } 5% { transform: translateY(-3px) rotate(-6deg); } 9% { transform: translateY(0) rotate(3deg); } }
+  .tm-pill:hover svg, .tm-pill:focus svg { animation: tm-nod .5s ease-in-out; }
+  @keyframes tm-nod { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(-10deg); } 65% { transform: rotate(6deg); } }
+  @media (prefers-reduced-motion: reduce) { .tm-pill svg { animation: none !important; } }
 </style>
