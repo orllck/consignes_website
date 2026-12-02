@@ -1,0 +1,50 @@
+---
+// Gabarit des pages de texte : mentions légales, confidentialité, fiche sécurité.
+// Il reprend l'en-tête et le pied de page de l'accueil, puis affiche :
+// une petite étiquette (kicker), le titre, la date de mise à jour, et le texte de la page (<slot />).
+//
+// Valeurs à compléter : dans les pages, entourer une valeur manquante de
+// <span class="doc-todo">...</span>. Elle s'affiche en orange : impossible de l'oublier.
+// Avant la mise en ligne définitive, chercher « doc-todo » dans src/pages/ : il ne doit plus en rester.
+import Base from './Base.astro';
+import Footer from '../components/v2/Footer.astro';
+import '../styles/v2.css';
+
+interface Props {
+  title: string; // titre de l'onglet et du partage
+  description: string; // description pour Google et le partage
+  kicker: string; // petite étiquette au-dessus du titre
+  heading: string; // titre affiché dans la page
+  updated: string; // date de dernière mise à jour, en toutes lettres
+  noindex?: boolean; // true = Google n'affiche pas la page dans ses résultats
+}
+const { title, description, kicker, heading, updated, noindex = false } = Astro.props;
+---
+<Base title={title} description={description} noindex={noindex}>
+  <header class="v2-nav">
+    <div class="v2-wrap v2-nav-inner">
+      <div class="v2-nav-left">
+        <a class="brand" href="/">consignes<i></i></a>
+        <nav aria-label="Sections">
+          <a href="/#agents">Agents métier</a>
+          <a href="/#methode">Comment ça marche</a>
+          <a href="/#tarif">Tarif</a>
+          <a href="/#securite">Sécurité</a>
+          <a href="/#faq">Questions</a>
+        </nav>
+      </div>
+      <a class="v2-btn v2-btn-dark v2-btn-sm" href="/#contact">Prendre rendez-vous</a>
+    </div>
+  </header>
+
+  <main class="v2-doc">
+    <div class="v2-wrap v2-doc-wrap">
+      <p class="v2-eyebrow">{kicker}</p>
+      <h1>{heading}</h1>
+      <p class="v2-doc-updated">Dernière mise à jour : {updated}</p>
+      <slot />
+    </div>
+  </main>
+
+  <Footer />
+</Base>

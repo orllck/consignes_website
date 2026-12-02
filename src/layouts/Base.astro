@@ -18,6 +18,7 @@ interface Props {
   image?: string; // image de partage, chemin depuis public/ (1200 x 630 px)
   imageAlt?: string; // description de l'image, pour l'accessibilité
   jsonLd?: object[]; // données structurées (schema.org) à insérer dans la page
+  noindex?: boolean; // true = page exclue des résultats de Google (pages légales)
 }
 const {
   title,
@@ -25,6 +26,7 @@ const {
   image = '/og-image.png',
   imageAlt = 'consignes. Des agents IA qui suivent vos consignes. Et les retiennent.',
   jsonLd = [],
+  noindex = false,
 } = Astro.props;
 
 const site = Astro.site ?? new URL('https://consign.es');
@@ -39,7 +41,7 @@ const imageUrl = new URL(image, site).href;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="author" content="Loïck Orville" />
     <meta name="theme-color" content="#ffffff" />
 

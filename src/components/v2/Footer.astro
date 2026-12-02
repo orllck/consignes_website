@@ -1,0 +1,30 @@
+---
+// Pied de page commun à toutes les pages (accueil, mentions légales, confidentialité, sécurité).
+// Les liens vers les sections de l'accueil commencent par « / » pour marcher
+// aussi depuis les autres pages (ex. /#faq ramène à la FAQ de l'accueil).
+// Ajouter une page légale = une ligne dans `legal` ci-dessous.
+const sections = [
+  ['/#agents', 'Agents métier'],
+  ['/#methode', 'Comment ça marche'],
+  ['/#tarif', 'Tarif'],
+  ['/#securite', 'Sécurité'],
+  ['/#faq', 'Questions'],
+];
+const legal = [
+  ['/securite/', 'Fiche sécurité'],
+  ['/confidentialite/', 'Confidentialité'],
+  ['/mentions-legales/', 'Mentions légales'],
+];
+---
+<footer class="v2-footer">
+  <div class="v2-wrap v2-footer-inner">
+    <a class="brand brand-light" href="/">consignes<i></i></a>
+    <nav aria-label="Sections du site">
+      {sections.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <nav aria-label="Informations légales">
+      {legal.map(([href, label]) => <a href={href}>{label}</a>)}
+    </nav>
+    <span class="v2-copy">© 2026 Consignes</span>
+  </div>
+</footer>

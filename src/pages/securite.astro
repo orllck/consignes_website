@@ -1,0 +1,136 @@
+---
+// Page « Fiche sécurité » : consign.es/securite/
+// Notre position sur les données des clients : trajet, traitement par l'IA, entraînement,
+// hébergement, conservation, contrat. Elle détaille les engagements des badges de l'accueil
+// et de la section « Sécurité » (issue #18 du vault : chaque engagement doit être vrai et
+// prouvé avant le premier client en production ; trajet des données : issue #16).
+// Les valeurs entre <span class="doc-todo"> sont à compléter ou à vérifier (en orange).
+// Conditions de Mistral AI et de Scaleway vérifiées le 2026-12-02 (voir les issues #16 et #18 du vault).
+// Deux fournisseurs de modèles branchés sur la passerelle : Mistral AI en direct, et Scaleway (modèles servis à Paris).
+// Contrairement aux pages légales, cette page est indexée par Google : c'est un argument de vente.
+import Doc from '../layouts/Doc.astro';
+import { securityBrief } from '../data/securite'; // les 5 points « En bref »
+
+// Trajet d'un document, en 4 étapes volontairement simples : [étape, notre engagement].
+// Pas de vocabulaire interne (moteur, passerelle) : la page rassure sans décrire la mécanique du produit (choix du 2026-12-02).
+const steps = [
+  ['1. Vos outils', "Nous lisons vos documents là où ils sont rangés, en lecture seule, limitée aux dossiers utiles. Vous pouvez couper l'accès à tout moment."],
+  ['2. Nos serveurs à Paris', "Les données personnelles sont masquées avant l'envoi à l'IA. Le fichier d'origine n'est pas conservé."],
+  ["3. L'IA", "Des modèles Mistral AI, en Europe. Le texte masqué ne sert jamais à l'entraînement."],
+  ['4. Vos équipes', "Elles valident la fiche proposée par l'agent avant toute écriture dans vos outils."],
+];
+---
+<Doc
+  title="Fiche sécurité : vos données chez Consignes"
+  description="Où vont vos documents, ce que l'IA voit, pourquoi vos données n'entraînent aucune IA, où elles sont hébergées et combien de temps elles sont gardées."
+  kicker="Fiche sécurité"
+  heading="Vos documents restent les vôtres."
+  updated="2 décembre 2026"
+>
+  <div class="v2-doc-lead">
+    <p><strong>En bref.</strong></p>
+    <ul>{securityBrief.map((s) => <li>{s}</li>)}</ul>
+  </div>
+
+  <h2>Le trajet d'un document</h2>
+  <p>
+    De l'arrivée d'un document à la fiche validée par vos équipes, voici où passent vos
+    données et ce que nous nous engageons à faire à chaque étape.
+  </p>
+  <div class="v2-doc-table">
+    <table>
+      <thead><tr><th>Étape</th><th>Notre engagement</th></tr></thead>
+      <tbody>
+        {steps.map(([step, promise]) => <tr><td><strong>{step}</strong></td><td>{promise}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Ce que l'IA voit</h2>
+  <p>
+    Avant d'envoyer un document au modèle d'IA, le moteur remplace les données personnelles
+    par des pseudonymes : « PERSONNE_1 » au lieu d'un nom, par exemple. Sont masqués par
+    défaut les e-mails, téléphones, IBAN, numéros de sécurité sociale et de carte bancaire.
+    Avec vous, nous listons dans la fiche de la tâche les autres informations à masquer.
+  </p>
+  <p>
+    Les vraies valeurs sont remises à leur place au retour, chez nous, pour que la fiche
+    écrite dans vos outils soit juste. La table de correspondance est chiffrée avec une clé
+    propre à chaque client.
+  </p>
+
+  <h2>Aucun entraînement</h2>
+  <p>
+    Vos documents servent uniquement à traiter votre tâche. Nous n'entraînons aucun modèle
+    d'IA avec. Chez Scaleway, les données ne servent jamais à l'entraînement et ne sont pas
+    accessibles aux créateurs des modèles. Chez Mistral AI, nous désactivons l'utilisation des
+    données pour l'entraînement, et nous n'utilisons que des modèles en version définitive :
+    les modèles en préversion ne permettent pas ce réglage, nous les écartons.
+  </p>
+  <p>
+    L'agent apprend autrement : chaque correction de vos équipes devient une consigne écrite,
+    lisible, propre à votre tâche. Vos consignes et vos exemples ne sont jamais partagés avec
+    un autre client.
+  </p>
+
+  <h2>Hébergement et sous-traitants</h2>
+  <p>
+    Le moteur, la passerelle vers l'IA et vos données sont hébergés chez Scaleway, à Paris,
+    sous le droit européen. Les modèles d'IA sont ceux de Mistral AI, une entreprise
+    française : nous choisissons pour chaque tâche le modèle qui donne le bon résultat, servi
+    par Scaleway à Paris ou par Mistral AI. Un autre fournisseur reste possible si vous le
+    demandez : il est alors inscrit au contrat.
+  </p>
+  <div class="v2-doc-table">
+    <table>
+      <thead><tr><th>Sous-traitant</th><th>Rôle</th><th>Localisation</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Scaleway</strong></td><td>Serveurs du moteur et des données ; modèles d'IA servis à Paris</td><td>France</td></tr>
+        <tr><td><strong>Mistral AI</strong></td><td>Modèles d'IA, pour les tâches qui demandent ses plus grands modèles</td><td>Espace économique européen</td></tr>
+        <tr><td><strong>OVH</strong></td><td>Boîte e-mail qui reçoit les documents envoyés à l'agent</td><td>France</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Le site que vous lisez est hébergé à part, sans aucune donnée client.</p>
+
+  <h2>Combien de temps nous gardons quoi</h2>
+  <ul>
+    <li><strong>Fichiers d'origine :</strong> non conservés. Ils restent dans vos outils.</li>
+    <li><strong>Texte extrait et documents reçus par e-mail :</strong> supprimés 30 jours après traitement, le temps de pouvoir relancer un traitement si besoin.</li>
+    <li><strong>Chez le fournisseur du modèle :</strong> rien n'est conservé chez Scaleway. Mistral AI garde les requêtes 30 jours pour détecter les abus, puis les supprime ; elles ne servent jamais à l'entraînement.</li>
+    <li><strong>Journaux techniques :</strong> coût, durée et volume des appels à l'IA, sans le contenu des documents.</li>
+    <li><strong>Consignes, exemples validés, historique des corrections :</strong> conservés pendant le contrat, car ils font la mémoire de votre agent.</li>
+    <li><strong>En fin de contrat :</strong> nous vous remettons tout dans un format ouvert, puis nous supprimons tout et vous le confirmons par écrit.</li>
+  </ul>
+
+  <h2>Accès et traçabilité</h2>
+  <ul>
+    <li>Seul Loïck Orville, qui opère votre agent, accède à vos données, et seulement pour le faire fonctionner.</li>
+    <li>Chaque action est tracée : quel document, quelle fiche proposée, qui a corrigé, qui a validé, et quand.</li>
+    <li>Les échanges sont chiffrés (HTTPS), les données stockées aussi (base de données, fichiers et disques).</li>
+    <li>Rien n'est écrit dans vos outils sans la validation de vos équipes.</li>
+  </ul>
+
+  <h2>Ce que le contrat garantit</h2>
+  <ul>
+    <li>Un contrat de sous-traitance (article 28 du RGPD) : finalité, mesures de sécurité, sous-traitants, effacement.</li>
+    <li>La liste des sous-traitants, et votre accord avant tout changement.</li>
+    <li>En cas d'incident sur vos données, une alerte sous 24 heures, bien avant le délai légal de 72 heures.</li>
+    <li>La réversibilité : vos consignes, exemples et historique vous sont remis à tout moment.</li>
+  </ul>
+
+  <h2>Ce que nous ne promettons pas</h2>
+  <p>
+    Nous préférons être précis plutôt que rassurants. Le masquage réduit fortement le risque,
+    mais aucune détection automatique n'est parfaite : nous la testons sur des cas contenant
+    des données connues. Et Consignes, qui opère votre agent, peut lire vos données : c'est
+    nécessaire pour écrire la bonne valeur dans vos outils. C'est pourquoi l'accès est
+    limité, tracé et encadré par le contrat.
+  </p>
+
+  <h2>Une question ?</h2>
+  <p>
+    Votre DSI, votre DPO ou votre avocat veut en savoir plus : écrivez à <a href="mailto:contact@consign.es">contact@consign.es</a>, ou <a href="/#contact">prenons rendez-vous</a>.
+    Nous répondons point par point.
+  </p>
+</Doc>

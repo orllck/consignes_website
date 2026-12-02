@@ -3,20 +3,22 @@
 // Modèle de mise en page : mobbin.com (titre centré avec des tuiles d'icônes,
 // grand cadre produit, grille de tuiles, sections alternées, appel final).
 // Même contenu que la version 1, même démo, mêmes règles d'écriture :
-// aucun prix, langage métier, « l'agent » en toutes lettres, aucun tiret cadratin.
+// un seul prix (section Tarif), langage métier, « l'agent » en toutes lettres, aucun tiret cadratin.
 import Base from '../layouts/Base.astro';
 import UseCaseCarousel from '../components/maquette/UseCaseCarousel';
 import HeroVisual from '../components/HeroVisual.astro';
 import Tile from '../components/v2/Tile.astro';
 import MiniDoc from '../components/v2/MiniDoc.astro';
 import TeamsMarquee from '../components/v2/TeamsMarquee.astro';
+import Footer from '../components/v2/Footer.astro';
+import { securityBrief } from '../data/securite';
 import demo from '../data/demo-cas.json';
 import '../styles/v2.css';
 
 // À RENSEIGNER par Loïck : lien de prise de rendez-vous (Calendly ou autre)
 // et adresse de contact. Tant qu'ils sont vides, le bouton renvoie vers #contact.
 const RDV_URL = '';
-const CONTACT_EMAIL = 'loick.orville@gmail.com'; // adresse provisoire, à remplacer par l'adresse Consignes
+const CONTACT_EMAIL = 'contact@consign.es'; // adresse de contact de Consignes (décision du 2026-12-02)
 
 // Questions fréquentes : une entrée = une question et sa réponse
 const faq = [
@@ -153,6 +155,7 @@ const frictions = [
         <nav aria-label="Sections">
           <a href="#agents">Agents métier</a>
           <a href="#methode">Comment ça marche</a>
+          <a href="#tarif">Tarif</a>
           <a href="#securite">Sécurité</a>
           <a href="#faq">Questions</a>
         </nav>
@@ -328,6 +331,50 @@ const frictions = [
       </div>
     </section>
 
+    <!-- 5 bis. Tarif. Règle (décision du 2026-12-02, issue #26 du vault) : UN SEUL chiffre sur le site,
+         « mise en place à partir de 3 420 € HT, puis abonnement mensuel pour la maintenance,
+         le support et les évolutions ». Ni prix de l'abonnement, ni durée, ni engagement, ni fourchette. -->
+    <section id="tarif" class="v2-section">
+      <div class="v2-wrap">
+        <p class="v2-eyebrow">Tarif</p>
+        <h2 class="v2-center">Un prix clair, avant même de nous parler.</h2>
+        <div class="v2-price">
+          <div class="v2-price-card v2-price-main">
+            <p class="v2-price-label">Mise en place</p>
+            <p class="v2-price-amount"><span>à partir de</span> 3 420 € HT</p>
+            <ul>
+              <li>L'étude de votre tâche avec vos équipes</li>
+              <li>La connexion de l'agent à vos outils</li>
+              <li>La mise au point sur vos vrais documents</li>
+              <li>La formation de vos équipes et la mise en service</li>
+            </ul>
+          </div>
+          <div class="v2-price-card">
+            <p class="v2-price-label">Puis un abonnement mensuel</p>
+            <p class="v2-price-amount v2-price-sub">pour la maintenance, le support et les évolutions</p>
+            <ul>
+              <li>Le suivi de l'agent au quotidien</li>
+              <li>Un interlocuteur direct : celui qui a construit l'agent</li>
+              <li>Les nouvelles consignes et les évolutions de la tâche</li>
+              <li>L'utilisation de l'IA incluse, et visible à tout moment</li>
+            </ul>
+          </div>
+        </div>
+        <p class="v2-center v2-muted v2-price-demo">
+          Avant de signer, nous faisons une démonstration gratuite, en direct, sur vos vrais
+          documents, sous accord de confidentialité.
+        </p>
+        <div class="v2-ctas">
+          {/* Même bouton que l'en-tête et l'appel final : au survol, photo de Loïck, « 30 min en visio avec Loïck », icône visio */}
+          <a class="v2-btn v2-btn-dark v2-cta" href={rdvHref}>
+            <img class="v2-cta-face" src="/photo-loick-portrait.jpg" alt="" width="28" height="28" />
+            <span class="v2-cta-labels"><span class="v2-cta-a">Prendre rendez-vous</span><span class="v2-cta-b" aria-hidden="true">30 min en visio avec Loïck</span></span>
+            <svg class="v2-cta-cam" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3" /><path d="M16 10.5l5-3v9l-5-3z" /><circle class="v2-cta-rec" cx="27.5" cy="12" r="2" /></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- 6. Sécurité : quatre tuiles (même ordre que le menu) -->
     <section id="securite" class="v2-section v2-gray">
       <div class="v2-wrap">
@@ -336,8 +383,21 @@ const frictions = [
         <div class="v2-grid4">
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon sec-eu"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sec-ring"><path class="sec-star" style="--s:0" d="M12.00 1.60 L12.56 3.03 L14.09 3.12 L12.90 4.09 L13.29 5.58 L12.00 4.75 L10.71 5.58 L11.10 4.09 L9.91 3.12 L11.44 3.03z"/><path class="sec-star" style="--s:1" d="M16.10 2.70 L16.66 4.13 L18.19 4.22 L17.00 5.19 L17.39 6.68 L16.10 5.85 L14.81 6.68 L15.20 5.19 L14.01 4.22 L15.54 4.13z"/><path class="sec-star" style="--s:2" d="M19.10 5.70 L19.66 7.13 L21.19 7.22 L20.00 8.19 L20.39 9.68 L19.10 8.85 L17.81 9.68 L18.20 8.19 L17.01 7.22 L18.54 7.13z"/><path class="sec-star" style="--s:3" d="M20.20 9.80 L20.76 11.23 L22.29 11.32 L21.10 12.29 L21.49 13.78 L20.20 12.95 L18.91 13.78 L19.30 12.29 L18.11 11.32 L19.64 11.23z"/><path class="sec-star" style="--s:4" d="M19.10 13.90 L19.66 15.33 L21.19 15.42 L20.00 16.39 L20.39 17.88 L19.10 17.05 L17.81 17.88 L18.20 16.39 L17.01 15.42 L18.54 15.33z"/><path class="sec-star" style="--s:5" d="M16.10 16.90 L16.66 18.33 L18.19 18.42 L17.00 19.39 L17.39 20.88 L16.10 20.05 L14.81 20.88 L15.20 19.39 L14.01 18.42 L15.54 18.33z"/><path class="sec-star" style="--s:6" d="M12.00 18.00 L12.56 19.43 L14.09 19.52 L12.90 20.49 L13.29 21.98 L12.00 21.15 L10.71 21.98 L11.10 20.49 L9.91 19.52 L11.44 19.43z"/><path class="sec-star" style="--s:7" d="M7.90 16.90 L8.46 18.33 L9.99 18.42 L8.80 19.39 L9.19 20.88 L7.90 20.05 L6.61 20.88 L7.00 19.39 L5.81 18.42 L7.34 18.33z"/><path class="sec-star" style="--s:8" d="M4.90 13.90 L5.46 15.33 L6.99 15.42 L5.80 16.39 L6.19 17.88 L4.90 17.05 L3.61 17.88 L4.00 16.39 L2.81 15.42 L4.34 15.33z"/><path class="sec-star" style="--s:9" d="M3.80 9.80 L4.36 11.23 L5.89 11.32 L4.70 12.29 L5.09 13.78 L3.80 12.95 L2.51 13.78 L2.90 12.29 L1.71 11.32 L3.24 11.23z"/><path class="sec-star" style="--s:10" d="M4.90 5.70 L5.46 7.13 L6.99 7.22 L5.80 8.19 L6.19 9.68 L4.90 8.85 L3.61 9.68 L4.00 8.19 L2.81 7.22 L4.34 7.13z"/><path class="sec-star" style="--s:11" d="M7.90 2.70 L8.46 4.13 L9.99 4.22 L8.80 5.19 L9.19 6.68 L7.90 5.85 L6.61 6.68 L7.00 5.19 L5.81 4.22 L7.34 4.13z"/></g></svg></span></div><div class="v2-card-text"><h3>Une IA européenne</h3><p>Par défaut, l'IA utilisée est celle de Mistral AI, une entreprise française. Une autre est possible si vous le demandez.</p></div></div>
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3 M15 3v3 M9 18v3 M15 18v3 M3 9h3 M3 15h3 M18 9h3 M18 15h3"/><path class="sec-strike" pathLength="1" d="M4 4l16 16"/></svg></span></div><div class="v2-card-text"><h3>Aucun entraînement</h3><p>Vos documents ne servent pas à entraîner l'IA. Ils sont utilisés uniquement pour traiter votre tâche, et ne sont jamais partagés avec d'autres clients.</p></div></div>
-          <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sec-shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11"/><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M12 15v2.5"/><circle cx="12" cy="15" r="1"/></svg></span></div><div class="v2-card-text"><h3>Vos fichiers chez vous</h3><p>Nous lisons vos documents là où ils sont rangés. Nous ne conservons pas les fichiers d'origine.</p></div></div>
+          <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="15" rx="2.5"/><path d="M6.5 18.5v2 M17.5 18.5v2 M3.5 8h1.5 M3.5 14h1.5"/><g class="sec-dial"><circle cx="13" cy="11" r="3.5"/><path d="M13 7.5v1.6 M13 12.9v1.6 M9.5 11h1.6 M14.9 11h1.6"/></g></svg></span></div><div class="v2-card-text"><h3>Vos fichiers chez vous</h3><p>Nous lisons vos documents là où ils sont rangés. Nous ne conservons pas les fichiers d'origine.</p></div></div>
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sec-arrow" d="M12 3.5v11 M7.5 10l4.5 4.5 4.5-4.5"/><path class="sec-tray" d="M4 15.5v2.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></svg></span></div><div class="v2-card-text"><h3>Tout vous appartient</h3><p>Les consignes et les exemples validés par vos équipes sont à vous, récupérables à tout moment.</p></div></div>
+        </div>
+        <!-- Lien vers le détail : src/pages/securite.astro. Un <div> et non un <p> : une liste (l'encart) ne peut pas être dans un paragraphe -->
+        <div class="v2-center v2-sec-more">
+          {/* Au survol : un cadenas apparaît à droite du texte (comme l'avion de « Nous écrire ») et se ferme */}
+          <a class="v2-btn v2-btn-light v2-mail v2-lock" href="/securite/">
+            Lire la fiche sécurité
+            <span class="v2-mail-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="v2-lock-shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11" /><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M12 15v2.5" /></svg></span>
+            {/* Encart au survol ou au focus (comme les métiers) : les 5 points « En bref » de la fiche sécurité */}
+            <span class="v2-tip v2-sec-tip" role="tooltip">
+              <b>En bref</b>
+              <ul>{securityBrief.map((s) => <li>{s}</li>)}</ul>
+            </span>
+          </a>
         </div>
       </div>
     </section>
@@ -413,16 +473,6 @@ const frictions = [
     </section>
   </main>
 
-  <footer class="v2-footer">
-    <div class="v2-wrap v2-footer-inner">
-      <a class="brand brand-light" href="/">consignes<i></i></a>
-      <nav>
-        <a href="#agents">Agents métier</a><a href="#methode">Comment ça marche</a><a href="#securite">Sécurité</a><a href="#faq">Questions</a>
-      </nav>
-      <nav>
-        <a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a>
-      </nav>
-      <span class="v2-copy">© 2026 Consignes</span>
-    </div>
-  </footer>
+  <!-- Pied de page commun à toutes les pages : src/components/v2/Footer.astro -->
+  <Footer />
 </Base>

@@ -40,7 +40,8 @@ Prérequis : dans les réglages du dépôt, Pages > Source = « GitHub Actions �
 
 ## Règles de contenu
 
-- Dépôt public : aucun prix, aucun document interne (prospects, stratégie).
+- Un seul chiffre sur le site : « mise en place à partir de 3 420 € HT, puis abonnement mensuel pour la maintenance, le support et les évolutions » (décision du 2026-12-02, issue #26 du vault). Aucun autre prix.
+- Dépôt public : aucun document interne (prospects, stratégie, grille de prix).
 - N'annoncer que ce que Consignes sait faire aujourd'hui : un document en entrée, une fiche vérifiée en sortie.
 - Aucun tiret cadratin dans les textes.
 - Le site doit rester lisible sur mobile.
