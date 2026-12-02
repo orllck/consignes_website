@@ -20,31 +20,65 @@ import '../styles/v2.css';
 const RDV_URL = '';
 const CONTACT_EMAIL = 'contact@consign.es'; // adresse de contact de Consignes (décision du 2026-12-02)
 
-// Questions fréquentes : une entrée = une question et sa réponse
+// Questions fréquentes, regroupées par thème dans l'ordre où un dirigeant se les pose :
+// comprendre le service, démarrer, l'usage au quotidien, puis ses données.
+// Une entrée = une question (q) et sa réponse (r). Ajouter une question = l'insérer dans le bon thème.
 const faq = [
   {
-    q: 'Faut-il une équipe technique chez nous ?',
-    r: "Non. Nous nous occupons de toute la technique : l'installation, le lien avec vos logiciels, le suivi au quotidien. Vos équipes, elles, se contentent de relire et de corriger.",
+    theme: 'Le service',
+    items: [
+      {
+        q: 'Quels documents confier à l’agent ?',
+        r: "Des documents répétitifs que quelqu'un relit déjà chez vous : factures, contrats, bons de commande, dossiers clients, pièces comptables. Un type de document à la fois, choisi avec vous.",
+      },
+      {
+        q: 'Faut-il une équipe technique chez nous ?',
+        r: "Non. Nous nous occupons de toute la technique : l'installation, le lien avec vos logiciels, le suivi au quotidien. Vos équipes, elles, se contentent de relire et de corriger.",
+      },
+      {
+        q: "Est-ce que l'agent remplace nos collaborateurs ?",
+        r: "Non. L'agent prépare, vos équipes valident. L'agent prend en charge la lecture et la saisie répétitives pour que vos équipes passent leur temps sur ce qui demande leur jugement.",
+      },
+    ],
   },
   {
-    q: "Est-ce que l'agent remplace nos collaborateurs ?",
-    r: "Non. L'agent prépare, vos équipes valident. L'agent prend en charge la lecture et la saisie répétitives pour que vos équipes passent leur temps sur ce qui demande leur jugement.",
+    theme: 'Pour démarrer',
+    items: [
+      {
+        q: 'Peut-on voir ce que ça donne avant de s’engager ?',
+        r: "Oui. Avant de signer, nous faisons une démonstration gratuite, en direct, sur vos vrais documents, sous accord de confidentialité. Vous voyez l'agent travailler et apprendre d'une correction.",
+      },
+      {
+        q: 'Combien de documents faut-il pour démarrer ?',
+        r: "Une vingtaine de vrais documents, avec ce que vous attendez en sortie. Dès le départ, l'agent sait lire une facture ou un contrat : ces exemples servent à transmettre à l'agent l'expertise de vos équipes.",
+      },
+    ],
   },
   {
-    q: 'Comment l’agent apprend de nos corrections ?',
-    r: "Chaque correction devient une consigne écrite. Avant de l'appliquer, l'agent la vérifie sur tous les documents que vos équipes ont déjà validés. Si un seul de ces documents changerait, la consigne est mise en attente et vous la précisez.",
+    theme: 'Au quotidien',
+    items: [
+      {
+        q: 'Comment l’agent apprend de nos corrections ?',
+        r: "Chaque correction devient une consigne écrite. Avant de l'appliquer, l'agent la vérifie sur tous les documents que vos équipes ont déjà validés. Si un seul de ces documents changerait, la consigne est mise en attente et vous la précisez.",
+      },
+      {
+        q: "Et si l'agent se trompe ?",
+        r: "Rien n'est écrit dans vos outils sans la validation de vos équipes. Des contrôles automatiques repèrent les incohérences, comme un total qui ne tombe pas juste. Et quand vos équipes corrigent, la correction devient une consigne que l'agent applique ensuite.",
+      },
+    ],
   },
   {
-    q: 'Combien de documents faut-il pour démarrer ?',
-    r: "Une vingtaine de vrais documents, avec ce que vous attendez en sortie. Dès le départ, l'agent sait lire une facture ou un contrat : ces exemples servent à transmettre à l'agent l'expertise de vos équipes.",
-  },
-  {
-    q: 'À qui appartiennent les consignes ?',
-    r: 'À vous. Les consignes et les exemples validés par vos équipes vous appartiennent, et vous pouvez les récupérer à tout moment.',
-  },
-  {
-    q: 'Quels documents confier à l’agent ?',
-    r: "Des documents répétitifs que quelqu'un relit déjà chez vous : factures, contrats, bons de commande, dossiers clients, pièces comptables. Un type de document à la fois, choisi avec vous.",
+    theme: 'Vos données',
+    items: [
+      {
+        q: "Nos documents servent-ils à entraîner l'IA ?",
+        r: "Non, jamais. Vos documents servent uniquement à traiter votre tâche. Ils sont traités sur nos serveurs à Paris, et les données personnelles sont masquées avant l'envoi à l'IA. Le détail est dans notre fiche sécurité.",
+      },
+      {
+        q: 'Et si on arrête ?',
+        r: "Tout vous appartient : les consignes, les exemples validés par vos équipes et l'historique des corrections. Nous vous remettons tout, puis nous supprimons vos données et vous le confirmons par écrit.",
+      },
+    ],
   },
 ];
 
@@ -128,7 +162,8 @@ const jsonLd = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faq.map((item) => ({
+    // La FAQ est regroupée par thème : on remet toutes les questions à plat pour Google
+    mainEntity: faq.flatMap((group) => group.items).map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.r },
@@ -157,7 +192,7 @@ const frictions = [
           <a href="#methode">Comment ça marche</a>
           <a href="#tarif">Tarif</a>
           <a href="#securite">Sécurité</a>
-          <a href="#faq">Questions</a>
+          <a href="#faq">FAQ</a>
         </nav>
       </div>
       <a class="v2-btn v2-btn-dark v2-btn-sm v2-cta" href={rdvHref}>
@@ -443,11 +478,16 @@ const frictions = [
       <div class="v2-wrap v2-faq">
         <h2>Questions fréquentes</h2>
         <div>
-          {faq.map((item) => (
-            <details>
-              <summary>{item.q}</summary>
-              <p>{item.r}</p>
-            </details>
+          {faq.map((group) => (
+            <div class="v2-faq-group">
+              <h3>{group.theme}</h3>
+              {group.items.map((item) => (
+                <details>
+                  <summary>{item.q}</summary>
+                  <p>{item.r}</p>
+                </details>
+              ))}
+            </div>
           ))}
         </div>
       </div>
