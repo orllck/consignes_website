@@ -9,21 +9,70 @@
 //      Règle : seulement ce que Consignes sait faire aujourd'hui, UN document en entrée et UNE fiche en sortie,
 //      vérifiée par l'équipe. Pas de tâche qui croise plusieurs documents ou sources (pas encore construit),
 //      ni de calcul ou de suivi de dates qu'un simple programme ferait mieux.
+import { makeTr, type Lang } from '../../i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'fr' } = Astro.props;
+const tr = makeTr(lang);
+
+// name = nom français, sert de clé pour l'animation (voir `art`) ; label = nom affiché dans la langue de la page
 const teams = [
-  { name: 'Comptabilité', ex: ['Facture fournisseur : tiers, montants, TVA, compte comptable', 'Avoir reçu : facture d\'origine, montant, motif', 'Ticket ou justificatif : nature de la dépense, TVA récupérable'], d: 'M6 3h12v18H6z M9 7h6 M9 11h1 M12 11h0 M15 11h0 M9 14h1 M12 14h0 M15 14h0 M9 17h1 M12 17h0 M15 17h0' },
-  { name: 'Juridique', ex: ['Contrat fournisseur : clauses à risque, durée, préavis, reconduction', 'Accord de confidentialité : durée, périmètre, points à négocier', 'Conditions générales reçues : écarts avec vos règles internes'], d: 'M12 4v16 M8 20h8 M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z' },
-  { name: 'Finance', ex: ['Note de frais : montants, justificatif, respect de la politique', 'Réponse à une relance : litige, promesse de paiement ou erreur', 'Contrat client : conditions de paiement et pénalités'], d: 'M4 20h16 M7 16v-4 M12 16V8 M17 16v-7 M6 9l5-4 4 3 4-4' },
-  { name: 'Ressources humaines', ex: ['Arrêt de travail : salarié, dates, type d\'arrêt', 'E-mail d\'un salarié : sujet (congés, mutuelle) et réponse préparée', 'Pièce d\'un dossier salarié : type, validité, informations à saisir'], d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3 3-5 6-5s6 2 6 5 M16 11a2.5 2.5 0 1 0 0-5 M17 15c2 .5 4 2 4 5' },
-  { name: 'Immobilier', ex: ['Bail commercial : loyer, indexation, échéances, clauses inhabituelles', 'Avenant : ce qui change dans le bail', 'Courrier de locataire : demande, urgence, suite à donner'], d: 'M4 21V9l8-5 8 5v12 M9 21v-6h6v6 M4 21h16' },
-  { name: 'Service client', ex: ['E-mail entrant : motif, urgence, commande, équipe concernée', 'Réclamation : faits, demande du client, réponse préparée', 'Avis client : sujet, ton, réponse préparée'], d: 'M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z M19 18c0 2-2 3-5 3' },
-  { name: 'Achats', ex: ['Devis fournisseur : prix, délais, conditions, points à négocier', 'Bon de commande : informations à contrôler avant validation', 'Fiche fournisseur reçue : informations à saisir, pièces manquantes'], d: 'M3 4h3l2 11h11l2-8H7 M10 20a1 1 0 1 0 0-.1 M18 20a1 1 0 1 0 0-.1' },
-  { name: 'Administration des ventes', ex: ['Commande reçue par e-mail ou en PDF : articles, quantités, livraison', 'Demande de retour : motif, articles, avoir à préparer', 'Bon de commande client : conditions particulières à signaler'], d: 'M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8' },
-  { name: 'Assurance et sinistres', ex: ['Déclaration de sinistre : faits, date, lieu, garanties concernées', 'Rapport d\'expert : montant retenu, réserves, suite à donner', 'Courrier d\'assuré : demande et pièces manquantes'], d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4' },
-  { name: 'Conformité', ex: ['Kbis ou attestation Urssaf : entreprise, date, validité', 'Questionnaire fournisseur : réponses manquantes ou à risque', 'Pièce justificative d\'un nouveau client : informations, points d\'alerte'], d: 'M8 4h8v3H8z M6 6h12v15H6z M9 12l2 2 4-4 M9 17h6' },
-  { name: 'Logistique', ex: ['Bon de livraison : articles, quantités, réserves notées', 'Document de transport : expéditeur, destinataire, poids, incidents', 'Réclamation transporteur : faits, montant, pièces jointes'], d: 'M3 7h11v10H3z M14 10h4l3 3v4h-7 M7 19a1.5 1.5 0 1 0 0-.1 M17 19a1.5 1.5 0 1 0 0-.1' },
-  { name: 'Paie', ex: ['Arrêt de travail : dates et type, à reporter en paie', 'E-mail d\'un manager : primes et heures du mois à saisir', 'Question d\'un salarié sur son bulletin : sujet et réponse préparée'], d: 'M3 7h18v11H3z M3 11h18 M7 15h3' },
-  { name: 'Contrôle de gestion', ex: ['Reporting d\'un site : chiffres clés remis au format du groupe', 'Facture importante : imputation analytique et commentaire', 'Note d\'un responsable : points clés pour la clôture'], d: 'M12 3a9 9 0 1 0 9 9h-9z M14 3.2A8 8 0 0 1 20.8 10H14z' },
-  { name: 'Qualité', ex: ['Fiche de non-conformité : cause, gravité, action proposée', 'Certificat fournisseur : norme, périmètre, date de validité', 'Réclamation qualité : produit, défaut, lot concerné'], d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z' },
+  { name: 'Comptabilité', label: tr('Comptabilité', 'Accounting'),
+    ex: tr(['Facture fournisseur : tiers, montants, TVA, compte comptable', 'Avoir reçu : facture d\'origine, montant, motif', 'Ticket ou justificatif : nature de la dépense, TVA récupérable'],
+      ['Supplier invoice : party, amounts, VAT, ledger account', 'Credit note received : original invoice, amount, reason', 'Receipt or voucher : type of expense, recoverable VAT']),
+    d: 'M6 3h12v18H6z M9 7h6 M9 11h1 M12 11h0 M15 11h0 M9 14h1 M12 14h0 M15 14h0 M9 17h1 M12 17h0 M15 17h0' },
+  { name: 'Juridique', label: tr('Juridique', 'Legal'),
+    ex: tr(['Contrat fournisseur : clauses à risque, durée, préavis, reconduction', 'Accord de confidentialité : durée, périmètre, points à négocier', 'Conditions générales reçues : écarts avec vos règles internes'],
+      ['Supplier contract : risky clauses, term, notice, renewal', 'Non-disclosure agreement : term, scope, points to negotiate', 'Terms and conditions received : gaps with your internal rules']),
+    d: 'M12 4v16 M8 20h8 M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z' },
+  { name: 'Finance', label: tr('Finance', 'Finance'),
+    ex: tr(['Note de frais : montants, justificatif, respect de la politique', 'Réponse à une relance : litige, promesse de paiement ou erreur', 'Contrat client : conditions de paiement et pénalités'],
+      ['Expense report : amounts, receipt, policy compliance', 'Reply to a payment reminder : dispute, promise to pay or error', 'Client contract : payment terms and penalties']),
+    d: 'M4 20h16 M7 16v-4 M12 16V8 M17 16v-7 M6 9l5-4 4 3 4-4' },
+  { name: 'Ressources humaines', label: tr('Ressources humaines', 'Human resources'),
+    ex: tr(['Arrêt de travail : salarié, dates, type d\'arrêt', 'E-mail d\'un salarié : sujet (congés, mutuelle) et réponse préparée', 'Pièce d\'un dossier salarié : type, validité, informations à saisir'],
+      ['Sick note : employee, dates, type of leave', 'Employee email : topic (leave, health cover) and drafted reply', 'Employee file document : type, validity, data to enter']),
+    d: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20c0-3 3-5 6-5s6 2 6 5 M16 11a2.5 2.5 0 1 0 0-5 M17 15c2 .5 4 2 4 5' },
+  { name: 'Immobilier', label: tr('Immobilier', 'Real estate'),
+    ex: tr(['Bail commercial : loyer, indexation, échéances, clauses inhabituelles', 'Avenant : ce qui change dans le bail', 'Courrier de locataire : demande, urgence, suite à donner'],
+      ['Commercial lease : rent, indexation, key dates, unusual clauses', 'Amendment : what changes in the lease', 'Tenant letter : request, urgency, next step']),
+    d: 'M4 21V9l8-5 8 5v12 M9 21v-6h6v6 M4 21h16' },
+  { name: 'Service client', label: tr('Service client', 'Customer service'),
+    ex: tr(['E-mail entrant : motif, urgence, commande, équipe concernée', 'Réclamation : faits, demande du client, réponse préparée', 'Avis client : sujet, ton, réponse préparée'],
+      ['Incoming email : reason, urgency, order, team in charge', 'Complaint : facts, customer request, drafted reply', 'Customer review : topic, tone, drafted reply']),
+    d: 'M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z M19 18c0 2-2 3-5 3' },
+  { name: 'Achats', label: tr('Achats', 'Procurement'),
+    ex: tr(['Devis fournisseur : prix, délais, conditions, points à négocier', 'Bon de commande : informations à contrôler avant validation', 'Fiche fournisseur reçue : informations à saisir, pièces manquantes'],
+      ['Supplier quote : prices, lead times, terms, points to negotiate', 'Purchase order : details to check before approval', 'Supplier form received : data to enter, missing documents']),
+    d: 'M3 4h3l2 11h11l2-8H7 M10 20a1 1 0 1 0 0-.1 M18 20a1 1 0 1 0 0-.1' },
+  { name: 'Administration des ventes', label: tr('Administration des ventes', 'Sales operations'),
+    ex: tr(['Commande reçue par e-mail ou en PDF : articles, quantités, livraison', 'Demande de retour : motif, articles, avoir à préparer', 'Bon de commande client : conditions particulières à signaler'],
+      ['Order received by email or PDF : items, quantities, delivery', 'Return request : reason, items, credit note to prepare', 'Customer purchase order : special terms to flag']),
+    d: 'M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8' },
+  { name: 'Assurance et sinistres', label: tr('Assurance et sinistres', 'Insurance and claims'),
+    ex: tr(['Déclaration de sinistre : faits, date, lieu, garanties concernées', 'Rapport d\'expert : montant retenu, réserves, suite à donner', 'Courrier d\'assuré : demande et pièces manquantes'],
+      ['Claim report : facts, date, location, coverage involved', 'Loss adjuster\'s report : amount accepted, reservations, next step', 'Policyholder letter : request and missing documents']),
+    d: 'M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z M9 12l2 2 4-4' },
+  { name: 'Conformité', label: tr('Conformité', 'Compliance'),
+    ex: tr(['Kbis ou attestation Urssaf : entreprise, date, validité', 'Questionnaire fournisseur : réponses manquantes ou à risque', 'Pièce justificative d\'un nouveau client : informations, points d\'alerte'],
+      ['Company registration or tax certificate : company, date, validity', 'Supplier questionnaire : missing or risky answers', 'New client\'s supporting document : details, red flags']),
+    d: 'M8 4h8v3H8z M6 6h12v15H6z M9 12l2 2 4-4 M9 17h6' },
+  { name: 'Logistique', label: tr('Logistique', 'Logistics'),
+    ex: tr(['Bon de livraison : articles, quantités, réserves notées', 'Document de transport : expéditeur, destinataire, poids, incidents', 'Réclamation transporteur : faits, montant, pièces jointes'],
+      ['Delivery note : items, quantities, reservations noted', 'Shipping document : shipper, consignee, weight, incidents', 'Carrier claim : facts, amount, attachments']),
+    d: 'M3 7h11v10H3z M14 10h4l3 3v4h-7 M7 19a1.5 1.5 0 1 0 0-.1 M17 19a1.5 1.5 0 1 0 0-.1' },
+  { name: 'Paie', label: tr('Paie', 'Payroll'),
+    ex: tr(['Arrêt de travail : dates et type, à reporter en paie', 'E-mail d\'un manager : primes et heures du mois à saisir', 'Question d\'un salarié sur son bulletin : sujet et réponse préparée'],
+      ['Sick note : dates and type, to carry over to payroll', 'Manager\'s email : bonuses and hours for the month to enter', 'Employee question about a payslip : topic and drafted reply']),
+    d: 'M3 7h18v11H3z M3 11h18 M7 15h3' },
+  { name: 'Contrôle de gestion', label: tr('Contrôle de gestion', 'Management control'),
+    ex: tr(['Reporting d\'un site : chiffres clés remis au format du groupe', 'Facture importante : imputation analytique et commentaire', 'Note d\'un responsable : points clés pour la clôture'],
+      ['Site report : key figures put into the group\'s format', 'Large invoice : cost allocation and comment', 'Manager\'s memo : key points for the closing']),
+    d: 'M12 3a9 9 0 1 0 9 9h-9z M14 3.2A8 8 0 0 1 20.8 10H14z' },
+  { name: 'Qualité', label: tr('Qualité', 'Quality'),
+    ex: tr(['Fiche de non-conformité : cause, gravité, action proposée', 'Certificat fournisseur : norme, périmètre, date de validité', 'Réclamation qualité : produit, défaut, lot concerné'],
+      ['Non-conformity report : cause, severity, proposed action', 'Supplier certificate : standard, scope, expiry date', 'Quality complaint : product, defect, batch concerned']),
+    d: 'M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z' },
 ];
 // Dessin animé de chaque icône, découpé en morceaux : chaque morceau a sa classe d'animation (voir le CSS).
 // k = rang du morceau dans son animation (touches de calculatrice, barres du graphique) ; len = trait qui se dessine.
@@ -106,7 +155,7 @@ const art: Record<string, Part[]> = {
 };
 ---
 <div class="tm">
-  <p class="tm-label">Pour les équipes métier</p>
+  <p class="tm-label">{tr('Pour les équipes métier', 'For business teams')}</p>
   <ul class="tm-list">
     {teams.map((t, i) => (
       <li class="tm-pill v2-badge" tabindex="0" style={`--i:${i}`}>
@@ -115,10 +164,10 @@ const art: Record<string, Part[]> = {
             <path d={p.d} class={p.c} pathLength={p.len ? 1 : undefined} style={p.k !== undefined ? `--k:${p.k}` : undefined} />
           ))}
         </svg>
-        {t.name}
+        {t.label}
         <span class="v2-tip tm-tip" role="tooltip">
-          <b>Un document, une fiche vérifiée</b>
-          <ul>{t.ex.map((e) => { const [doc, out] = e.split(' : '); return <li><strong>{doc}</strong> : {out}</li>; })}</ul>
+          <b>{tr('Un document, une fiche vérifiée', 'One document, one verified record')}</b>
+          <ul>{t.ex.map((e) => { const [doc, out] = e.split(' : '); return <li><strong>{doc}</strong>{tr(' : ', ': ')}{out}</li>; })}</ul>
         </span>
       </li>
     ))}

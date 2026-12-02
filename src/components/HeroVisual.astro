@@ -9,7 +9,14 @@
 // visiteur a demandé moins de mouvement (on reste alors sur l'agent Factures).
 
 // Métier et icône de chaque agent : les mêmes que dans les onglets de la démo
-import demo from '../data/demo-cas.json';
+import demoFr from '../data/demo-cas.json';
+import demoEn from '../data/demo-cas.en.json';
+import { makeTr, type Lang } from '../i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'fr' } = Astro.props;
+const tr = makeTr(lang);
+const demo = lang === 'en' ? demoEn : demoFr;
 
 const CX = 260; // centre du cercle
 const CY = 205;
@@ -18,11 +25,21 @@ const CYCLE = 7.5; // durée d'un tour, en secondes (1,5 s par étape)
 
 // Les agents qui se succèdent : nom, document qui arrive, et documents déjà validés
 const agents = [
-  { name: 'Agent Factures', arrive: 'Une facture arrive', source: 'PDF, e-mail ou scan', valides: 'sur les factures déjà validées' },
-  { name: 'Agent Notes de frais', arrive: 'Un ticket arrive', source: 'photo prise au restaurant', valides: 'sur les notes déjà validées' },
-  { name: 'Agent Contrats', arrive: 'Un contrat arrive', source: 'PDF de 30 pages', valides: 'sur les contrats déjà validés' },
-  { name: 'Agent Baux', arrive: 'Un bail arrive', source: 'bail signé et avenants', valides: 'sur les baux déjà validés' },
-  { name: 'Agent Messages clients', arrive: 'Un e-mail arrive', source: 'boîte du service client', valides: 'sur les e-mails déjà validés' },
+  tr(
+    { name: 'Agent Factures', arrive: 'Une facture arrive', source: 'PDF, e-mail ou scan', valides: 'sur les factures déjà validées' },
+    { name: 'Invoices agent', arrive: 'An invoice arrives', source: 'PDF, email or scan', valides: 'against validated invoices' }),
+  tr(
+    { name: 'Agent Notes de frais', arrive: 'Un ticket arrive', source: 'photo prise au restaurant', valides: 'sur les notes déjà validées' },
+    { name: 'Expenses agent', arrive: 'A receipt arrives', source: 'photo taken at a restaurant', valides: 'against validated expenses' }),
+  tr(
+    { name: 'Agent Contrats', arrive: 'Un contrat arrive', source: 'PDF de 30 pages', valides: 'sur les contrats déjà validés' },
+    { name: 'Contracts agent', arrive: 'A contract arrives', source: '30-page PDF', valides: 'against validated contracts' }),
+  tr(
+    { name: 'Agent Baux', arrive: 'Un bail arrive', source: 'bail signé et avenants', valides: 'sur les baux déjà validés' },
+    { name: 'Leases agent', arrive: 'A lease arrives', source: 'signed lease and amendments', valides: 'against validated leases' }),
+  tr(
+    { name: 'Agent Messages clients', arrive: 'Un e-mail arrive', source: 'boîte du service client', valides: 'sur les e-mails déjà validés' },
+    { name: 'Customer messages agent', arrive: 'An email arrives', source: 'customer service inbox', valides: 'against validated emails' }),
 ];
 // Titre au-dessus du cycle : le métier concerné et son icône, dans l'ordre des agents
 const trades = demo.cas.map((c) => ({ team: c.equipe, task: c.onglet, icon: c.icone }));
@@ -36,10 +53,10 @@ const agentDelay = (k: number) => (k === 0 ? 0 : -(TOTAL - k * CYCLE));
 // champ de l'agent afficher (titre ou sous-titre).
 const steps = [
   { title: 'arrive', sub: 'source', vary: true },
-  { title: "L'agent remplit", sub: 'toute la fiche, seul' },
-  { title: 'Votre équipe corrige', sub: 'avec son expertise métier' },
-  { title: "L'agent vérifie", sub: 'valides', varySub: true },
-  { title: "L'agent retient", sub: 'la consigne s’applique' },
+  { title: tr("L'agent remplit", 'The agent fills in'), sub: tr('toute la fiche, seul', 'the whole record, on its own') },
+  { title: tr('Votre équipe corrige', 'Your team corrects'), sub: tr('avec son expertise métier', 'with its business expertise') },
+  { title: tr("L'agent vérifie", 'The agent checks'), sub: 'valides', varySub: true },
+  { title: tr("L'agent retient", 'The agent remembers'), sub: tr('la consigne s’applique', 'the instruction applies') },
 ];
 
 // Position de chaque étape : on part du haut et on tourne dans le sens horaire
@@ -103,7 +120,7 @@ const H = 52;
     {agents.map((ag, k) => (
       <text class="hv-var" data-k={k} style={`--k-delay:${agentDelay(k)}s`} x={CX} y={CY + 44} text-anchor="middle" font-size="15" font-weight="600" font-family="Inter Tight, sans-serif" fill="#0d0c0b">{ag.name}</text>
     ))}
-    <text x={CX} y={CY + 61} text-anchor="middle" font-size="10.5" font-family="Inter Tight, sans-serif" fill="#77736b">un agent dédié à une tâche</text>
+    <text x={CX} y={CY + 61} text-anchor="middle" font-size="10.5" font-family="Inter Tight, sans-serif" fill="#77736b">{tr('un agent dédié à une tâche', 'one agent per task')}</text>
 
     <!-- Les cinq étapes : chacune s'allume à son tour -->
     {placed.map((p) => (

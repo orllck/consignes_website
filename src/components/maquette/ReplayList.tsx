@@ -10,9 +10,12 @@ export type ReplayCase = {
   apres?: string;
 };
 
-type Props = { cases: ReplayCase[]; progress: number };
+import { makeTr, type Lang } from '../../i18n';
 
-export default function ReplayList({ cases, progress }: Props) {
+type Props = { cases: ReplayCase[]; progress: number; lang?: Lang };
+
+export default function ReplayList({ cases, progress, lang = 'fr' }: Props) {
+  const tr = makeTr(lang);
   return (
     <ol className="mq-replay">
       {cases.map((c, i) => {
@@ -23,12 +26,12 @@ export default function ReplayList({ cases, progress }: Props) {
             <span className="mq-case-dot" aria-hidden="true" />
             <span className="mq-case-name">{c.cas}</span>
             <span className="mq-case-status">
-              {!done ? 'à vérifier' : broken ? 'changerait' : 'inchangé'}
+              {!done ? tr('à vérifier', 'to check') : broken ? tr('changerait', 'would change') : tr('inchangé', 'unchanged')}
             </span>
             {/* Avant / après du champ qui changerait */}
             {broken && (
               <span className="mq-case-diff">
-                {c.champ} : <s>{c.avant}</s> devient <strong>{c.apres}</strong>
+                {c.champ}{tr(' : ', ': ')}<s>{c.avant}</s> {tr('devient', 'becomes')} <strong>{c.apres}</strong>
               </span>
             )}
           </li>

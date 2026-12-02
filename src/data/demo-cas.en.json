@@ -1,0 +1,631 @@
+{
+  "_commentaire": "Version anglaise de demo-cas.json, fabriquée par traduction de l'interface : les documents (bloc document) et les noms propres restent tels quels. Toute modification de demo-cas.json doit être reportée ici.",
+  "cas": [
+    {
+      "id": "factures",
+      "onglet": "Supplier invoices",
+      "equipe": "Accounting",
+      "tache": "Purchase invoices",
+      "documents": "your invoices",
+      "intro": "The agent reads an invoice from a German printer and fills in the accounting record on its own, foreign VAT and reverse charge included. What it can't guess is a habit specific to your company: your team points it out once.",
+      "document": {
+        "fichier": "facture-kessler-2026-0418.pdf",
+        "titre": "Kessler Druck GmbH",
+        "sous_titre": [
+          "Landsberger Straße 112, 80339 München, Allemagne",
+          "USt-IdNr. DE287450113"
+        ],
+        "meta": [
+          "Facture 2026-0418",
+          "12/11/2026"
+        ],
+        "lignes": [
+          {
+            "texte": "Facturé à : Atelier Delmas, Lyon",
+            "discret": true
+          },
+          {
+            "texte": "Plaquettes pour le salon Batimat, 500 ex.",
+            "valeur": "860,00 €"
+          },
+          {
+            "texte": "Kakémonos pour le salon Batimat, 2 ex.",
+            "valeur": "380,00 €"
+          },
+          {
+            "texte": "Total HT",
+            "valeur": "1 240,00 €",
+            "fort": true
+          },
+          {
+            "texte": "Autoliquidation, article 196 de la directive 2006/112/CE",
+            "discret": true
+          },
+          {
+            "texte": "Total TTC",
+            "valeur": "1 240,00 €",
+            "fort": true
+          }
+        ]
+      },
+      "schema": [
+        {
+          "cle": "fournisseur",
+          "libelle": "Supplier"
+        },
+        {
+          "cle": "pays",
+          "libelle": "Country"
+        },
+        {
+          "cle": "siren",
+          "libelle": "SIREN (French company ID)"
+        },
+        {
+          "cle": "tva_intracom",
+          "libelle": "VAT number"
+        },
+        {
+          "cle": "date",
+          "libelle": "Date"
+        },
+        {
+          "cle": "montant_ht",
+          "libelle": "Amount excl. VAT"
+        },
+        {
+          "cle": "tva",
+          "libelle": "VAT"
+        },
+        {
+          "cle": "compte",
+          "libelle": "Ledger account"
+        }
+      ],
+      "sortie_agent": {
+        "fournisseur": "Kessler Druck GmbH",
+        "pays": "Germany",
+        "siren": "Not applicable, foreign supplier",
+        "tva_intracom": "DE287450113",
+        "date": "12/11/2026",
+        "montant_ht": "€1,240.00",
+        "tva": "Reverse charge, €0.00",
+        "compte": "6236 Catalogues et imprimés"
+      },
+      "correction": {
+        "champ_signale": "compte",
+        "agent_fait": "The agent filled in everything on its own, German VAT number and reverse charge included.",
+        "expertise": "At your company, anything used for trade shows goes to “Foires et expositions” (trade shows).",
+        "bouton": "Correct the account",
+        "champs": {
+          "compte": "6233 Foires et expositions"
+        },
+        "regle_premiere": "Printed materials go to account 6233 Foires et expositions.",
+        "regle_precisee": "Printed materials ordered for a trade show go to account 6233 Foires et expositions. Other printed materials stay in 6236."
+      },
+      "deja_valides": [
+        {
+          "cas": "Imprimerie Martin, letterhead",
+          "statut": "casse",
+          "champ": "Ledger account",
+          "avant": "6236 Catalogues et imprimés",
+          "apres": "6233 Foires et expositions"
+        },
+        {
+          "cas": "Bureau Vallée, office supplies",
+          "statut": "ok"
+        },
+        {
+          "cas": "OVHcloud, hosting",
+          "statut": "ok"
+        },
+        {
+          "cas": "Studio Graphik, Brussels",
+          "statut": "ok"
+        },
+        {
+          "cas": "Transports Ferrand",
+          "statut": "ok"
+        },
+        {
+          "cas": "Martin credit note, no. A-112",
+          "statut": "ok"
+        },
+        {
+          "cas": "Lyreco, office supplies",
+          "statut": "ok"
+        },
+        {
+          "cas": "EDF, electricity",
+          "statut": "ok"
+        },
+        {
+          "cas": "Expert Traduction, Lausanne",
+          "statut": "ok"
+        }
+      ],
+      "icone": "M6 3h12v18H6z M9 7h6 M9 11h1 M12 11h0 M15 11h0 M9 14h1 M12 14h0 M15 14h0 M9 17h1 M12 17h0 M15 17h0"
+    },
+    {
+      "id": "notes-de-frais",
+      "onglet": "Expense reports",
+      "equipe": "Finance and HR",
+      "tache": "Expense reports",
+      "documents": "your expense reports",
+      "intro": "The agent reads a restaurant receipt and fills in the expense report on its own: amount, VAT, attendees. At your company, a meal with a client isn't filed like an ordinary meal: your team tells the agent once.",
+      "document": {
+        "fichier": "ticket-brasserie-du-parc.jpg",
+        "titre": "Brasserie du Parc",
+        "sous_titre": [
+          "14 place Bellecour, 69002 Lyon"
+        ],
+        "meta": [
+          "Table 12, 2 couverts",
+          "18/11/2026, 13 h 05"
+        ],
+        "lignes": [
+          {
+            "texte": "Formule déjeuner x 2",
+            "valeur": "58,00 €"
+          },
+          {
+            "texte": "Eau minérale, cafés",
+            "valeur": "12,00 €"
+          },
+          {
+            "texte": "Total TTC",
+            "valeur": "70,00 €",
+            "fort": true
+          },
+          {
+            "texte": "dont TVA 10 %",
+            "valeur": "6,36 €",
+            "discret": true
+          },
+          {
+            "texte": "Note du salarié : déjeuner avec M. Ferrand, client Transports Ferrand",
+            "discret": true
+          }
+        ]
+      },
+      "schema": [
+        {
+          "cle": "salarie",
+          "libelle": "Employee"
+        },
+        {
+          "cle": "date",
+          "libelle": "Date"
+        },
+        {
+          "cle": "fournisseur",
+          "libelle": "Venue"
+        },
+        {
+          "cle": "montant_ttc",
+          "libelle": "Amount incl. VAT"
+        },
+        {
+          "cle": "tva",
+          "libelle": "Recoverable VAT"
+        },
+        {
+          "cle": "participants",
+          "libelle": "Attendees"
+        },
+        {
+          "cle": "categorie",
+          "libelle": "Category"
+        }
+      ],
+      "sortie_agent": {
+        "salarie": "Claire Martin",
+        "date": "18/11/2026",
+        "fournisseur": "Brasserie du Parc, Lyon",
+        "montant_ttc": "€70.00",
+        "tva": "€6.36",
+        "participants": "2, including Mr Ferrand (client)",
+        "categorie": "Travel meals"
+      },
+      "correction": {
+        "champ_signale": "categorie",
+        "agent_fait": "The agent read the receipt and the VAT, and spotted the invited client.",
+        "expertise": "At your company, a meal with a client is filed under “Client entertainment”, to track sales expenses.",
+        "bouton": "Correct the category",
+        "champs": {
+          "categorie": "Client entertainment"
+        },
+        "regle_premiere": "Restaurant meals go under Client entertainment.",
+        "regle_precisee": "A meal goes under Client entertainment only if a client attends. Otherwise, it stays under Travel meals."
+      },
+      "deja_valides": [
+        {
+          "cas": "Lunch alone, business trip to Nantes",
+          "statut": "casse",
+          "champ": "Category",
+          "avant": "Travel meals",
+          "apres": "Client entertainment"
+        },
+        {
+          "cas": "Lyon-Paris train, return trip",
+          "statut": "ok"
+        },
+        {
+          "cas": "Ibis hotel, Nantes",
+          "statut": "ok"
+        },
+        {
+          "cas": "Dinner with client Lemoine",
+          "statut": "ok"
+        },
+        {
+          "cas": "Taxi, Part-Dieu station",
+          "statut": "ok"
+        },
+        {
+          "cas": "A7 motorway toll",
+          "statut": "ok"
+        },
+        {
+          "cas": "Airport parking",
+          "statut": "ok"
+        },
+        {
+          "cas": "Stationery",
+          "statut": "ok"
+        }
+      ],
+      "icone": "M4 20h16 M7 16v-4 M12 16V8 M17 16v-7 M6 9l5-4 4 3 4-4"
+    },
+    {
+      "id": "contrats",
+      "onglet": "Contracts",
+      "equipe": "Legal",
+      "tache": "Contract review",
+      "documents": "your contracts",
+      "intro": "The agent reads a 30-page service contract and produces the summary sheet: term, notice period, renewal, liability. Your legal team has its own risk grid: it teaches it to the agent once.",
+      "document": {
+        "fichier": "contrat-prestation-nexalog.pdf",
+        "titre": "Contrat de prestation de services",
+        "sous_titre": [
+          "Entre Nexalog SAS et Atelier Delmas"
+        ],
+        "meta": [
+          "30 pages",
+          "Signé le 02/09/2026"
+        ],
+        "lignes": [
+          {
+            "texte": "Article 4. Durée : 12 mois, reconduction tacite par périodes de 12 mois."
+          },
+          {
+            "texte": "Article 5. Résiliation : préavis de 3 mois avant l'échéance."
+          },
+          {
+            "texte": "Article 9. Prix : 48 000 € HT par an."
+          },
+          {
+            "texte": "Article 12. La responsabilité de Nexalog est limitée à 10 000 € par an, tous dommages confondus."
+          },
+          {
+            "texte": "Article 18. Droit français, tribunal de commerce de Lyon.",
+            "discret": true
+          }
+        ]
+      },
+      "schema": [
+        {
+          "cle": "parties",
+          "libelle": "Service provider"
+        },
+        {
+          "cle": "duree",
+          "libelle": "Term"
+        },
+        {
+          "cle": "reconduction",
+          "libelle": "Renewal"
+        },
+        {
+          "cle": "preavis",
+          "libelle": "Notice period"
+        },
+        {
+          "cle": "prix",
+          "libelle": "Annual price"
+        },
+        {
+          "cle": "plafond",
+          "libelle": "Liability cap"
+        },
+        {
+          "cle": "risque",
+          "libelle": "Risk level"
+        }
+      ],
+      "sortie_agent": {
+        "parties": "Nexalog SAS",
+        "duree": "12 months",
+        "reconduction": "Automatic, for 12 months",
+        "preavis": "3 months before expiry",
+        "prix": "€48,000 excl. VAT",
+        "plafond": "€10,000 per year",
+        "risque": "Normal"
+      },
+      "correction": {
+        "champ_signale": "risque",
+        "agent_fait": "The agent found the right clauses in 30 pages on its own.",
+        "expertise": "Your internal grid rates any liability cap below the annual price as high risk.",
+        "bouton": "Correct the risk",
+        "champs": {
+          "risque": "High"
+        },
+        "regle_premiere": "Any clause that limits the provider's liability is high risk.",
+        "regle_precisee": "A liability limitation is high risk only if the cap is below the contract's annual price."
+      },
+      "deja_valides": [
+        {
+          "cas": "Cleanpro contract, cap at twice the annual price",
+          "statut": "casse",
+          "champ": "Risk level",
+          "avant": "Normal",
+          "apres": "High"
+        },
+        {
+          "cas": "Saga software licence",
+          "statut": "ok"
+        },
+        {
+          "cas": "Otelis lift maintenance",
+          "statut": "ok"
+        },
+        {
+          "cas": "Borel non-disclosure agreement",
+          "statut": "ok"
+        },
+        {
+          "cas": "Ferrand transport contract",
+          "statut": "ok"
+        },
+        {
+          "cas": "Brillance cleaning services",
+          "statut": "ok"
+        },
+        {
+          "cas": "Vega agency contract",
+          "statut": "ok"
+        },
+        {
+          "cas": "Autolib Pro vehicle rental",
+          "statut": "ok"
+        }
+      ],
+      "icone": "M12 4v16 M8 20h8 M5 7h14 M5 7l-3 6h6z M19 7l-3 6h6z"
+    },
+    {
+      "id": "baux",
+      "onglet": "Commercial leases",
+      "equipe": "Real estate",
+      "tache": "Lease tracking",
+      "documents": "your leases",
+      "intro": "The agent reads a commercial lease and fills in the tracking sheet: rent, indexation, term, security deposit. Your team tracks key dates its own way: it tells the agent once.",
+      "document": {
+        "fichier": "bail-commercial-rue-merciere.pdf",
+        "titre": "Bail commercial",
+        "sous_titre": [
+          "Local de 120 m², 18 rue Mercière, 69002 Lyon",
+          "Bailleur : SCI Mercière ; preneur : Atelier Delmas"
+        ],
+        "meta": [
+          "Signé le 15/03/2025",
+          "Prise d'effet 01/04/2025"
+        ],
+        "lignes": [
+          {
+            "texte": "Durée : 9 ans, jusqu'au 31/03/2034."
+          },
+          {
+            "texte": "Loyer annuel : 36 000 € HT, révisé chaque 1er avril selon l'indice des loyers commerciaux (ILC)."
+          },
+          {
+            "texte": "Le preneur peut résilier à la fin de chaque période de trois ans (31/03/2028, 31/03/2031), avec un préavis de 6 mois."
+          },
+          {
+            "texte": "Dépôt de garantie : 9 000 €, soit 3 mois de loyer."
+          }
+        ]
+      },
+      "schema": [
+        {
+          "cle": "adresse",
+          "libelle": "Premises"
+        },
+        {
+          "cle": "bailleur",
+          "libelle": "Landlord"
+        },
+        {
+          "cle": "loyer",
+          "libelle": "Annual rent"
+        },
+        {
+          "cle": "indice",
+          "libelle": "Indexation"
+        },
+        {
+          "cle": "depot",
+          "libelle": "Security deposit"
+        },
+        {
+          "cle": "fin",
+          "libelle": "Lease end"
+        },
+        {
+          "cle": "echeance",
+          "libelle": "Next key date to track"
+        }
+      ],
+      "sortie_agent": {
+        "adresse": "18 rue Mercière, Lyon",
+        "bailleur": "SCI Mercière",
+        "loyer": "€36,000 excl. VAT",
+        "indice": "ILC index, yearly",
+        "depot": "€9,000",
+        "fin": "31/03/2034",
+        "echeance": "31/03/2034, lease end"
+      },
+      "correction": {
+        "champ_signale": "echeance",
+        "agent_fait": "The agent picked out everything on its own, indexation included.",
+        "expertise": "Of all these dates, the one you track is the next possible exit: the end of the current three-year period, so you can decide in time whether to stay or leave.",
+        "bouton": "Correct the key date",
+        "champs": {
+          "echeance": "31/03/2028, end of the 3-year period (notice before 30/09/2027)"
+        },
+        "regle_premiere": "The key date to track is always the end of the current three-year period.",
+        "regle_precisee": "For a 9-year lease, the key date to track is the end of the current three-year period. For a short lease, it's the end of the lease."
+      },
+      "deja_valides": [
+        {
+          "cas": "2-year short-term lease, Vénissieux warehouse",
+          "statut": "casse",
+          "champ": "Next key date",
+          "avant": "30/06/2027, lease end",
+          "apres": "(no three-year period)"
+        },
+        {
+          "cas": "Head office lease, Lyon 6th",
+          "statut": "ok"
+        },
+        {
+          "cas": "Villeurbanne shop",
+          "statut": "ok"
+        },
+        {
+          "cas": "Rent amendment, Lyon 2nd",
+          "statut": "ok"
+        },
+        {
+          "cas": "Parking lease, Part-Dieu",
+          "statut": "ok"
+        },
+        {
+          "cas": "Business premises, Saint-Priest",
+          "statut": "ok"
+        },
+        {
+          "cas": "Renewal, Grenoble",
+          "statut": "ok"
+        }
+      ],
+      "icone": "M4 21V9l8-5 8 5v12 M9 21v-6h6v6 M4 21h16"
+    },
+    {
+      "id": "messages-clients",
+      "onglet": "Customer messages",
+      "equipe": "Customer service",
+      "tache": "Customer message triage",
+      "documents": "your customer messages",
+      "intro": "The agent reads incoming messages, understands the request and prepares the record: customer, order, request type, urgency. Your customer service team has its own priorities: it teaches them to the agent once.",
+      "document": {
+        "fichier": "message-reçu-25-11-2026.eml",
+        "titre": "Commande 4471, toujours rien",
+        "sous_titre": [
+          "De : Paul Lemoine, Lemoine Habitat"
+        ],
+        "meta": [
+          "25/11/2026, 08 h 12"
+        ],
+        "lignes": [
+          {
+            "texte": "Bonjour,"
+          },
+          {
+            "texte": "Nous attendions la commande 4471 pour lundi. Nous sommes mercredi et rien n'est arrivé. Nos poseurs sont bloqués sur le chantier."
+          },
+          {
+            "texte": "Pouvez-vous me dire quand elle sera livrée ?"
+          },
+          {
+            "texte": "Paul Lemoine",
+            "discret": true
+          }
+        ]
+      },
+      "schema": [
+        {
+          "cle": "client",
+          "libelle": "Customer"
+        },
+        {
+          "cle": "commande",
+          "libelle": "Order"
+        },
+        {
+          "cle": "resume",
+          "libelle": "Summary"
+        },
+        {
+          "cle": "type",
+          "libelle": "Request type"
+        },
+        {
+          "cle": "urgence",
+          "libelle": "Urgency"
+        }
+      ],
+      "sortie_agent": {
+        "client": "Lemoine Habitat",
+        "commande": "4471",
+        "resume": "Order expected Monday, not delivered, worksite on hold",
+        "type": "Information request",
+        "urgence": "High"
+      },
+      "correction": {
+        "champ_signale": "type",
+        "agent_fait": "The agent understood the message and how urgent it is.",
+        "expertise": "At your company, a late delivery reported by a customer is always handled as a complaint.",
+        "bouton": "Correct the type",
+        "champs": {
+          "type": "Complaint"
+        },
+        "regle_premiere": "Any message about delivery is a complaint.",
+        "regle_precisee": "A message about delivery is a complaint only if the customer reports a delay or a problem. A simple question about dates remains an information request."
+      },
+      "deja_valides": [
+        {
+          "cas": "Rossi Conseil: expected delivery date?",
+          "statut": "casse",
+          "champ": "Request type",
+          "avant": "Information request",
+          "apres": "Complaint"
+        },
+        {
+          "cas": "Martin & Fils: duplicate invoice",
+          "statut": "ok"
+        },
+        {
+          "cas": "Dupont SA: change of address",
+          "statut": "ok"
+        },
+        {
+          "cas": "Studio Graphik: damaged product",
+          "statut": "ok"
+        },
+        {
+          "cas": "Ferrand: quote request",
+          "statut": "ok"
+        },
+        {
+          "cas": "Delmas: thank-you note",
+          "statut": "ok"
+        },
+        {
+          "cas": "Borel: parcel return",
+          "statut": "ok"
+        }
+      ],
+      "icone": "M5 13v-1a7 7 0 0 1 14 0v1 M5 13h3v5H5z M16 13h3v5h-3z M19 18c0 2-2 3-5 3"
+    }
+  ]
+}

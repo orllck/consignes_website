@@ -1,0 +1,60 @@
+---
+// Sélecteur de langue, placé dans l'en-tête à côté du menu.
+// Au repos : le drapeau et le code de la langue en cours (FR ou EN).
+// Au survol (ou au clic, au clavier) : un petit menu avec les deux langues ;
+// chaque lien mène à la MÊME page dans l'autre langue (adresses dans src/i18n.ts).
+// Les drapeaux sont dessinés en SVG : les drapeaux en emoji ne s'affichent pas sous Windows.
+// Anglais = drapeau du Royaume-Uni, cohérent avec le positionnement européen (choix du 2026-12-02).
+import { pages, type Lang, type PageKey } from '../i18n';
+
+interface Props {
+  lang: Lang; // langue de la page affichée
+  page: PageKey; // quelle page (accueil, sécurité...), pour trouver son équivalent
+}
+const { lang, page } = Astro.props;
+
+const langs = [
+  { code: 'fr' as Lang, short: 'FR', name: 'Français' },
+  { code: 'en' as Lang, short: 'EN', name: 'English' },
+];
+const current = langs.find((l) => l.code === lang)!;
+
+// Drapeau dessiné en SVG selon la langue (affiché en 18 x 12 px, voir .lang-flag).
+// Inséré tel quel (set:html) : son style est donc déclaré en :global plus bas.
+const Flag = ({ code }: { code: Lang }) => code === 'fr'
+  ? `<svg class="lang-flag" viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg>`
+  : `<svg class="lang-flag" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-c"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-c)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>`;
+
+---
+<div class="lang">
+  <button class="lang-btn" type="button" aria-haspopup="true" aria-label={lang === 'en' ? 'Language' : 'Langue'}>
+    <Fragment set:html={Flag({ code: current.code })} />{current.short}
+    <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+  </button>
+  <ul class="lang-menu">
+    {langs.map((l) => (
+      <li>
+        <a href={pages[page][l.code]} hreflang={l.code} lang={l.code} aria-current={l.code === lang ? 'true' : undefined}>
+          <Fragment set:html={Flag({ code: l.code })} />{l.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  .lang { position: relative; }
+  .lang-btn { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 8px 4px; font: 500 14px var(--sans); color: var(--ink); cursor: pointer; }
+  .lang-caret { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+  /* Menu : caché au repos, visible au survol ou quand le bouton a le focus (clavier, toucher) */
+  .lang-menu { position: absolute; top: 100%; right: 0; z-index: 40; list-style: none; margin: 0; padding: 6px; min-width: 150px;
+    background: #fff; border-radius: 12px; box-shadow: 0 16px 40px -12px rgba(0,0,0,.25), 0 0 0 1px rgba(0,0,0,.06);
+    opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity .15s, transform .15s; }
+  .lang:hover .lang-menu, .lang:focus-within .lang-menu { opacity: 1; visibility: visible; transform: none; }
+  .lang:hover .lang-caret, .lang:focus-within .lang-caret { transform: rotate(180deg); }
+  .lang-menu a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; font-size: 14px; text-decoration: none; color: var(--ink); }
+  .lang-menu a:hover { background: var(--v2-gray, #f6f5f2); }
+  .lang-menu a[aria-current] { font-weight: 600; }
+  /* Drapeaux en petits rectangles arrondis */
+  :global(.lang-flag) { display: inline-block; width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); flex: none; }
+</style>

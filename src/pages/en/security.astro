@@ -1,0 +1,128 @@
+---
+// Page « Fiche sécurité » en anglais : consign.es/en/security/
+// Traduction de src/pages/securite.astro : toute modification de l'une se reporte dans l'autre.
+// Les 5 points « In short » viennent de src/data/securite.ts (version anglaise).
+import Doc from '../../layouts/Doc.astro';
+import { securityBrief } from '../../data/securite';
+import { pages } from '../../i18n';
+
+// Trajet d'un document, en 4 étapes volontairement simples : [étape, notre engagement].
+const steps = [
+  ['1. Your tools', 'We read your documents where they are stored, read-only, limited to the folders that matter. You can cut off access at any time.'],
+  ['2. Our servers in Paris', 'Personal data is masked before anything is sent to the AI. The original file is not kept.'],
+  ['3. The AI', 'Mistral AI models, in Europe. The masked text is never used for training.'],
+  ['4. Your team', 'It approves the record prepared by the agent before anything is written to your tools.'],
+];
+---
+<Doc
+  title="Security overview: your data at Consignes"
+  description="Where your documents go, what the AI sees, why your data never trains any AI, where it is hosted and how long it is kept."
+  kicker="Security overview"
+  heading="Your documents stay yours."
+  updated="December 2, 2026"
+  lang="en"
+  page="security"
+>
+  <div class="v2-doc-lead">
+    <p><strong>In short.</strong></p>
+    <ul>{securityBrief.en.map((s) => <li>{s}</li>)}</ul>
+  </div>
+
+  <h2>A document's journey</h2>
+  <p>
+    From the moment a document arrives to the record your team approves, here is where your
+    data goes and what we commit to at each step.
+  </p>
+  <div class="v2-doc-table">
+    <table>
+      <thead><tr><th>Step</th><th>Our commitment</th></tr></thead>
+      <tbody>
+        {steps.map(([step, promise]) => <tr><td><strong>{step}</strong></td><td>{promise}</td></tr>)}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the AI sees</h2>
+  <p>
+    Before a document is sent to the AI model, personal data is replaced with pseudonyms:
+    "PERSON_1" instead of a name, for example. Email addresses, phone numbers, IBANs, social
+    security numbers and card numbers are masked by default. Together, we list any other
+    information to mask in the task definition.
+  </p>
+  <p>
+    The real values are put back on our side when the answer comes back, so the record written
+    to your tools is accurate. The lookup table is encrypted with a key unique to each client.
+  </p>
+
+  <h2>No training</h2>
+  <p>
+    Your documents are used only to process your task. We never train any AI model on them.
+    At Scaleway, data is never used for training and is not accessible to the model makers.
+    At Mistral AI, we turn off the use of data for training, and we only use generally available
+    models: preview models don't offer this setting, so we leave them out.
+  </p>
+  <p>
+    The agent learns differently: every correction your team makes becomes a written, readable
+    instruction, specific to your task. Your instructions and examples are never shared with
+    another client.
+  </p>
+
+  <h2>Hosting and sub-processors</h2>
+  <p>
+    The engine, the AI gateway and your data are hosted by Scaleway in Paris, under European
+    law. The AI models come from Mistral AI, a French company: for each task, we choose the model
+    that gets the right results, served by Scaleway in Paris or by Mistral AI. Another provider
+    remains an option if you ask: it is then named in the contract.
+  </p>
+  <div class="v2-doc-table">
+    <table>
+      <thead><tr><th>Sub-processor</th><th>Role</th><th>Location</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Scaleway</strong></td><td>Servers for the engine and data; AI models served in Paris</td><td>France</td></tr>
+        <tr><td><strong>Mistral AI</strong></td><td>AI models, for tasks that need its largest models</td><td>European Economic Area</td></tr>
+        <tr><td><strong>OVH</strong></td><td>Mailbox that receives documents sent to the agent</td><td>France</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The website you are reading is hosted separately and holds no client data.</p>
+
+  <h2>What we keep, and for how long</h2>
+  <ul>
+    <li><strong>Original files:</strong> not kept. They stay in your tools.</li>
+    <li><strong>Extracted text and documents received by email:</strong> deleted 30 days after processing, so a job can be rerun if needed.</li>
+    <li><strong>At the model provider:</strong> nothing is kept at Scaleway. Mistral AI keeps requests for 30 days to detect abuse, then deletes them; they are never used for training.</li>
+    <li><strong>Technical logs:</strong> cost, duration and volume of AI calls, without the content of your documents.</li>
+    <li><strong>Instructions, validated examples, history of corrections:</strong> kept for the duration of the contract, as they make up your agent's memory.</li>
+    <li><strong>When the contract ends:</strong> we hand everything over in an open format, then delete it all and confirm it in writing.</li>
+  </ul>
+
+  <h2>Access and traceability</h2>
+  <ul>
+    <li>Only Loïck Orville, who runs your agent, has access to your data, and only to keep it running.</li>
+    <li>Every action is logged: which document, which record was proposed, who corrected it, who approved it, and when.</li>
+    <li>Data is encrypted in transit (HTTPS) and at rest (database, files and disks).</li>
+    <li>Nothing is written to your tools without your team's approval.</li>
+  </ul>
+
+  <h2>What the contract guarantees</h2>
+  <ul>
+    <li>A data processing agreement (Article 28 of the GDPR): purpose, security measures, sub-processors, erasure.</li>
+    <li>The list of sub-processors, and your consent before any change.</li>
+    <li>If an incident affects your data, an alert within 24 hours, well ahead of the 72-hour legal deadline.</li>
+    <li>Reversibility: your instructions, examples and history can be handed over at any time.</li>
+  </ul>
+
+  <h2>What we don't promise</h2>
+  <p>
+    We would rather be precise than reassuring. Masking greatly reduces the risk, but no automatic
+    detection is perfect: we test it on cases containing known data. And Consignes, which runs your
+    agent, can read your data: that is necessary to write the right value to your tools. That is
+    why access is restricted, logged and governed by the contract.
+  </p>
+
+  <h2>Any questions?</h2>
+  <p>
+    If your IT lead, DPO or lawyer wants to know more, email us at <a href="mailto:contact@consign.es">contact@consign.es</a> or <a href={`${pages.home.en}#contact`}>book a call</a>.
+    We answer point by point.
+  </p>
+</Doc>

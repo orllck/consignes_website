@@ -13,9 +13,10 @@ type Row = { label: string; value: string; wrong?: string; fixed?: boolean };
 interface Props {
   // Exemples qui tournent : nom du document et trois lignes.
   // value = bonne valeur ; wrong = valeur proposée par l'agent avant correction
-  examples: { doc: string; rows: Row[] }[];
+  examples: { doc: string; rows: Row[]   lang?: 'fr' | 'en'; // langue de la page (libellé lu par les lecteurs d'écran)
+}[];
 }
-const { examples } = Astro.props;
+const { examples, lang = 'fr' } = Astro.props;
 const { doc: title, rows } = examples[0];
 ---
 <div class="mini" data-examples={JSON.stringify(examples)}>
@@ -26,7 +27,7 @@ const { doc: title, rows } = examples[0];
       <span class="mini-value">{r.value}</span>
       {/* Crayon rouge pendant la correction, coche verte une fois la ligne juste */}
       <span class="mini-icons">
-        <svg class="mini-icon mini-check" viewBox="0 0 24 24" aria-label="validé"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        <svg class="mini-icon mini-check" viewBox="0 0 24 24" aria-label={lang === 'en' ? 'validated' : 'validé'}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
         <svg class="mini-icon mini-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z" /></svg>
       </span>
     </div>

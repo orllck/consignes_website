@@ -14,6 +14,7 @@ import { useEffect, useState } from 'react';
 import DocumentPreview, { type DocumentData } from './DocumentPreview';
 import OutputFields, { type Field, CheckIcon } from './OutputFields';
 import ReplayList, { type ReplayCase } from './ReplayList';
+import { makeTr, type Lang } from '../../i18n';
 
 type DemoData = {
   tache: string;
@@ -39,12 +40,15 @@ type Step = 'lecture' | 'correction' | 'test1' | 'bloque' | 'precision' | 'test2
 
 type Props = {
   data: DemoData;
+  lang?: Lang; // langue de la page (textes de l'écran)
   autoplay?: boolean; // mode vidéo : enchaîne toutes les étapes seul
   autoCorrect?: boolean; // démonstration automatique : la valeur se corrige sous les yeux du visiteur
   onAutoDone?: () => void; // appelé quand la correction automatique est terminée (passer au cas suivant)
 };
 
-export default function DemoFlow({ data, autoplay = false, autoCorrect = false, onAutoDone }: Props) {
+export default function DemoFlow({ data, autoplay = false, autoCorrect = false, onAutoDone, lang = 'fr' }: Props) {
+  // Textes de l'écran dans la langue de la page ; les données arrivent déjà traduites
+  const tr = makeTr(lang);
   const [step, setStep] = useState<Step>('lecture');
   const [progress, setProgress] = useState(0); // nombre de documents déjà vérifiés
   // Correction automatique : texte affiché dans le champ pendant qu'il s'efface puis se réécrit
@@ -61,7 +65,7 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
   // Deuxième vérification : tout reste inchangé, et la facture du jour rejoint les exemples
   const secondCases: ReplayCase[] = [
     ...data.deja_valides.map((c) => ({ cas: c.cas, statut: 'ok' as const })),
-    { cas: `${data.document.titre} (ajouté aux exemples)`, statut: 'ok' },
+    { cas: `${data.document.titre} ${tr('(ajouté aux exemples)', '(added to the examples)')}`, statut: 'ok' },
   ];
   const cases = step === 'test2' || step === 'applique' ? secondCases : data.deja_valides;
   const broken = data.deja_valides.filter((c) => c.statut === 'casse').length;
@@ -152,8 +156,8 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
         <div className="mq-col">
           {showList ? (
             <>
-              <div className="mq-col-title">Documents déjà validés par vos équipes</div>
-              <ReplayList cases={cases} progress={step === 'bloque' || step === 'applique' ? cases.length : progress} />
+              <div className="mq-col-title">{tr('Documents déjà validés par vos équipes', 'Documents already validated by your team')}</div>
+              <ReplayList lang={lang} cases={cases} progress={step === 'bloque' || step === 'applique' ? cases.length : progress} />
             </>
           ) : (
             <DocumentPreview doc={data.document} />
@@ -162,8 +166,9 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
 
         {/* Droite : la fiche remplie, puis l'action en cours */}
         <div className="mq-col">
-          <div className="mq-col-title">{step === 'lecture' ? 'Rempli par l’agent' : 'Après correction'}</div>
+          <div className="mq-col-title">{step === 'lecture' ? tr('Rempli par l’agent', 'Filled in by the agent') : tr('Après correction', 'After correction')}</div>
           <OutputFields
+            lang={lang}
             schema={data.schema}
             values={step === 'lecture' ? lectureValues : corrected}
             wrong={step === 'lecture' && !autoDone && flagShown ? [flagged] : []}
@@ -180,12 +185,12 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
                 {/* Pendant la vérification, l'encart montre ce que fait l'agent (aucune zone vide),
                     puis le constat et l'expertise prennent la place */}
                 {showPanelText
-                  ? <p className="mq-agent-done"><CheckIcon /> {data.correction.agent_fait}</p>
-                  : <p className="mq-agent-scan"><span className="mq-spinner" aria-hidden="true" /> L'agent relit la fiche… {Math.min(scanned, rowCount)} / {rowCount} champs</p>}
+                  ? <p className="mq-agent-done"><CheckIcon lang={lang} /> {data.correction.agent_fait}</p>
+                  : <p className="mq-agent-scan"><span className="mq-spinner" aria-hidden="true" /> {tr('L’agent relit la fiche…', 'The agent is reviewing the record…')} {Math.min(scanned, rowCount)} / {rowCount} {tr('champs', 'fields')}</p>}
                 <div className={expertiseText ? 'mq-expertise' : 'mq-expertise mq-waiting'}>
-                  <span className="mq-expertise-label">Votre expertise métier</span>
+                  <span className="mq-expertise-label">{tr('Votre expertise métier', 'Your business expertise')}</span>
                   {/* Le texte complet réserve la place, le texte en cours d'écriture s'affiche par-dessus */}
-                  <p className="mq-typewrap"><span className="mq-typeghost" aria-hidden="true">{expertise}</span><span className="mq-typed">{expertiseText ? expertiseText : <span className="mq-dots">En attente de la relecture de vos équipes<i>.</i><i>.</i><i>.</i></span>}</span></p>
+                  <p className="mq-typewrap"><span className="mq-typeghost" aria-hidden="true">{expertise}</span><span className="mq-typed">{expertiseText ? expertiseText : <span className="mq-dots">{tr('En attente de la relecture de vos équipes', 'Waiting for your team’s review')}<i>.</i><i>.</i><i>.</i></span>}</span></p>
                 </div>
                 {/* Plus de bouton « Corriger … » : la correction se joue toute seule sous les yeux du visiteur */}
               </>
@@ -193,37 +198,37 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
 
             {step === 'correction' && (
               <>
-                <div className="mq-rule-label">Consigne retenue</div>
+                <div className="mq-rule-label">{tr('Consigne retenue', 'Instruction saved')}</div>
                 <p className="mq-rule">{data.correction.regle_premiere}</p>
-                <button className="mq-btn" onClick={() => go('test1')}>Vérifier sur les documents déjà validés</button>
+                <button className="mq-btn" onClick={() => go('test1')}>{tr('Vérifier sur les documents déjà validés', 'Check against validated documents')}</button>
               </>
             )}
 
-            {(step === 'test1' || step === 'test2') && <p className="mq-muted">Vérification en cours…</p>}
+            {(step === 'test1' || step === 'test2') && <p className="mq-muted">{tr('Vérification en cours…', 'Checking…')}</p>}
 
             {step === 'bloque' && (
               <>
                 <p className="mq-verdict is-bad">
-                  Consigne mise en attente : elle changerait {broken} document déjà validé. Rien n’est appliqué.
+                  {tr(`Consigne mise en attente : elle changerait ${broken} document déjà validé. Rien n’est appliqué.`, `Instruction on hold: it would change ${broken} document already validated. Nothing is applied.`)}
                 </p>
-                <button className="mq-btn" onClick={() => go('precision')}>Préciser la consigne</button>
+                <button className="mq-btn" onClick={() => go('precision')}>{tr('Préciser la consigne', 'Refine the instruction')}</button>
               </>
             )}
 
             {step === 'precision' && (
               <>
-                <div className="mq-rule-label">Consigne précisée</div>
+                <div className="mq-rule-label">{tr('Consigne précisée', 'Refined instruction')}</div>
                 <p className="mq-rule">{data.correction.regle_precisee}</p>
-                <button className="mq-btn" onClick={() => go('test2')}>Vérifier à nouveau</button>
+                <button className="mq-btn" onClick={() => go('test2')}>{tr('Vérifier à nouveau', 'Check again')}</button>
               </>
             )}
 
             {step === 'applique' && (
               <>
                 <p className="mq-verdict is-good">
-                  Aucun document déjà validé ne change. La consigne s’applique désormais à {data.documents}.
+                  {tr(`Aucun document déjà validé ne change. La consigne s’applique désormais à ${data.documents}.`, `No validated document changes. The instruction now applies to ${data.documents}.`)}
                 </p>
-                <button className="mq-btn mq-btn-ghost" onClick={() => go('lecture')}>Revoir la démo</button>
+                <button className="mq-btn mq-btn-ghost" onClick={() => go('lecture')}>{tr('Revoir la démo', 'Replay the demo')}</button>
               </>
             )}
           </div>

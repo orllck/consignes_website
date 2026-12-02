@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from 'react';
 import DemoFlow from './DemoFlow';
+import { makeTr, type Lang } from '../../i18n';
 
 type UseCase = {
   id: string;
@@ -17,7 +18,9 @@ type UseCase = {
   [key: string]: any; // le reste est lu par DemoFlow
 };
 
-export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
+// lang : langue de la page ; les textes viennent des données (demo-cas.json ou demo-cas.en.json)
+export default function UseCaseCarousel({ cases, lang = 'fr' }: { cases: UseCase[]; lang?: Lang }) {
+  const tr = makeTr(lang);
   const [index, setIndex] = useState(0);
   const current = cases[index];
   // Démonstration automatique : chaque cas se corrige seul, puis le suivant apparaît.
@@ -34,7 +37,7 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
   return (
     <div className="uc">
       {/* Onglets : défilent horizontalement sur mobile */}
-      <div className="uc-tabs" role="tablist" aria-label="Cas d'usage">
+      <div className="uc-tabs" role="tablist" aria-label={tr("Cas d'usage", 'Use cases')}>
         {cases.map((c, i) => (
           <button
             role="tab"
@@ -57,14 +60,14 @@ export default function UseCaseCarousel({ cases }: { cases: UseCase[] }) {
       <div className="uc-intro uc-enter" key={`intro-${current.id}`}>
         <p>{current.intro}</p>
         <div className="uc-arrows">
-          <button aria-label="Cas précédent" onClick={() => move(-1)}>←</button>
+          <button aria-label={tr('Cas précédent', 'Previous case')} onClick={() => move(-1)}>←</button>
           <span>{index + 1} / {cases.length}</span>
-          <button aria-label="Cas suivant" onClick={() => move(1)}>→</button>
+          <button aria-label={tr('Cas suivant', 'Next case')} onClick={() => move(1)}>→</button>
         </div>
       </div>
 
       <div className="uc-enter uc-enter-late" key={`demo-${current.id}`}>
-        <DemoFlow data={current as any} autoCorrect={auto} onAutoDone={() => auto && move(1)} />
+        <DemoFlow data={current as any} lang={lang} autoCorrect={auto} onAutoDone={() => auto && move(1)} />
       </div>
     </div>
   );

@@ -10,6 +10,7 @@
 // - twitter:* = la même chose pour X (Twitter) ;
 // - `jsonLd` (optionnel) = données structurées lues par Google (voir la page d'accueil).
 import '../styles/fonts.css';
+import { pages, type Lang, type PageKey } from '../i18n';
 import '../styles/global.css';
 
 interface Props {
@@ -19,12 +20,18 @@ interface Props {
   imageAlt?: string; // description de l'image, pour l'accessibilité
   jsonLd?: object[]; // données structurées (schema.org) à insérer dans la page
   noindex?: boolean; // true = page exclue des résultats de Google (pages légales)
+  lang?: Lang; // langue de la page (français par défaut)
+  page?: PageKey; // quelle page : sert à indiquer à Google sa version dans l'autre langue
 }
 const {
   title,
   description,
   image = '/og-image.png',
-  imageAlt = 'consignes. Des agents IA qui suivent vos consignes. Et les retiennent.',
+  lang = 'fr',
+  page,
+  imageAlt = lang === 'en'
+    ? 'consignes. AI agents that follow your instructions. And remember them.'
+    : 'consignes. Des agents IA qui suivent vos consignes. Et les retiennent.',
   jsonLd = [],
   noindex = false,
 } = Astro.props;
@@ -34,7 +41,7 @@ const canonical = new URL(Astro.url.pathname, site).href;
 const imageUrl = new URL(image, site).href;
 ---
 <!doctype html>
-<html lang="fr">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -53,7 +60,11 @@ const imageUrl = new URL(image, site).href;
     <!-- Partage (LinkedIn, WhatsApp, Slack, Facebook) -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Consignes" />
-    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'fr_FR'} />
+
+    <!-- Versions de la page dans chaque langue : Google montre la bonne aux bons lecteurs -->
+    {page && (['fr', 'en'] as Lang[]).map((l) => <link rel="alternate" hreflang={l} href={new URL(pages[page][l], site).href} />)}
+    {page && <link rel="alternate" hreflang="x-default" href={new URL(pages[page].fr, site).href} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

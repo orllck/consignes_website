@@ -1,28 +1,35 @@
 ---
-// Pied de page commun à toutes les pages (accueil, mentions légales, confidentialité, sécurité).
-// Les liens vers les sections de l'accueil commencent par « / » pour marcher
-// aussi depuis les autres pages (ex. /#faq ramène à la FAQ de l'accueil).
-// Ajouter une page légale = une ligne dans `legal` ci-dessous.
+// Pied de page commun à toutes les pages (accueil, mentions légales, confidentialité, sécurité),
+// dans les deux langues. Les liens vers les sections de l'accueil commencent par l'adresse
+// de l'accueil (/ ou /en/) pour marcher aussi depuis les autres pages (ex. /#faq).
+// Ajouter une page légale = une ligne dans `legal` ci-dessous (et son adresse dans src/i18n.ts).
+import { pages, makeTr, type Lang } from '../../i18n';
+
+interface Props { lang?: Lang }
+const { lang = 'fr' } = Astro.props;
+const tr = makeTr(lang);
+const home = pages.home[lang];
+
 const sections = [
-  ['/#agents', 'Agents métier'],
-  ['/#methode', 'Comment ça marche'],
-  ['/#tarif', 'Tarif'],
-  ['/#securite', 'Sécurité'],
-  ['/#faq', 'FAQ'],
+  [`${home}#agents`, tr('Agents métier', 'AI agents')],
+  [`${home}#methode`, tr('Comment ça marche', 'How it works')],
+  [`${home}#tarif`, tr('Tarif', 'Pricing')],
+  [`${home}#securite`, tr('Sécurité', 'Security')],
+  [`${home}#faq`, 'FAQ'],
 ];
 const legal = [
-  ['/securite/', 'Fiche sécurité'],
-  ['/confidentialite/', 'Confidentialité'],
-  ['/mentions-legales/', 'Mentions légales'],
+  [pages.security[lang], tr('Fiche sécurité', 'Security overview')],
+  [pages.privacy[lang], tr('Confidentialité', 'Privacy policy')],
+  [pages.legal[lang], tr('Mentions légales', 'Legal notice')],
 ];
 ---
 <footer class="v2-footer">
   <div class="v2-wrap v2-footer-inner">
-    <a class="brand brand-light" href="/">consignes<i></i></a>
-    <nav aria-label="Sections du site">
+    <a class="brand brand-light" href={home}>consignes<i></i></a>
+    <nav aria-label={tr('Sections du site', 'Site sections')}>
       {sections.map(([href, label]) => <a href={href}>{label}</a>)}
     </nav>
-    <nav aria-label="Informations légales">
+    <nav aria-label={tr('Informations légales', 'Legal information')}>
       {legal.map(([href, label]) => <a href={href}>{label}</a>)}
     </nav>
     <span class="v2-copy">© 2026 Consignes</span>

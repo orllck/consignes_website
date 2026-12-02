@@ -1,0 +1,78 @@
+---
+// Page « Mentions légales » en anglais : consign.es/en/legal-notice/
+// Traduction de src/pages/mentions-legales.astro : toute modification de l'une se reporte dans l'autre.
+// En cas d'écart, la version française fait foi (dit en fin de page).
+import Doc from '../../layouts/Doc.astro';
+import { pages } from '../../i18n';
+---
+<Doc
+  title="Legal notice | Consignes"
+  description="Publisher, host and terms of use of the consign.es website."
+  kicker="Legal information"
+  heading="Legal notice"
+  updated="December 2, 2026"
+  lang="en"
+  page="legal"
+  noindex
+>
+  <h2>Website publisher</h2>
+  <p>
+    The <strong>consign.es</strong> website is published by Loïck Orville, sole proprietor.
+    Consignes is his trading name.
+  </p>
+  <dl class="v2-doc-facts">
+    <div><dt>Publisher</dt><dd>Loïck Orville</dd></div>
+    <div><dt>Legal status</dt><dd>Sole proprietorship (entrepreneur individuel, EI)</dd></div>
+    <div><dt>Trading name</dt><dd>Consignes</dd></div>
+    <div><dt>SIREN (company number)</dt><dd>887 945 657</dd></div>
+    <div><dt>SIRET (head office)</dt><dd>887 945 657 00013</dd></div>
+    <div><dt>Registration</dt><dd>French National Business Register (Registre national des entreprises, RNE)</dd></div>
+    <div><dt>Activity code (APE)</dt><dd>62.09Z, other information technology activities</dd></div>
+    <div><dt>Address</dt><dd>3 rue Ampère, 91300 Massy, France</dd></div>
+    <div><dt>Email</dt><dd><a href="mailto:contact@consign.es">contact@consign.es</a></dd></div>
+    <div><dt>EU VAT number</dt><dd>FR91 887945657</dd></div>
+    <div><dt>Publication director</dt><dd>Loïck Orville</dd></div>
+  </dl>
+
+  <h2>Web host</h2>
+  <dl class="v2-doc-facts">
+    <div><dt>Website host</dt><dd>GitHub, Inc. (GitHub Pages service)</dd></div>
+    <div><dt>Address</dt><dd>88 Colin P. Kelly Jr Street, San Francisco, CA 94107, United States</dd></div>
+    <div><dt>Contact</dt><dd><a href="https://support.github.com" rel="noopener">support.github.com</a></dd></div>
+  </dl>
+  <p>
+    This website holds no client data. Documents processed by Consignes agents never go through
+    this host: their journey is described in the <a href={pages.security.en}>security overview</a>.
+  </p>
+
+  <h2>Intellectual property</h2>
+  <p>
+    The content of this website (text, illustrations, animations, layout and code) is protected by
+    copyright. Any reproduction, in whole or in part, without prior written permission is prohibited.
+  </p>
+  <p>
+    The documents shown in the demo are fictitious. Any resemblance to an existing company or person
+    is purely coincidental.
+  </p>
+
+  <h2>Personal data and cookies</h2>
+  <p>
+    What we do with the data you share when contacting us is explained in the <a href={pages.privacy.en}>privacy policy</a>. This site sets no advertising cookies.
+  </p>
+
+  <h2>Liability</h2>
+  <p>
+    The information on this website, including the price shown (excluding VAT), is given for
+    information only and may change. It does not constitute a contractual offer: only a written,
+    signed proposal binds the parties.
+  </p>
+  <p>Links to third-party websites are the sole responsibility of their publishers.</p>
+
+  <h2>Contact us</h2>
+  <p>
+    For any question about this website, email <a href="mailto:contact@consign.es">contact@consign.es</a>.
+  </p>
+  <p>
+    This English version is provided for convenience. In case of any discrepancy, the <a href={pages.legal.fr} hreflang="fr">French version</a> prevails.
+  </p>
+</Doc>

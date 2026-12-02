@@ -1,5 +1,5 @@
 ---
-// Gabarit des pages de texte : mentions légales, confidentialité, fiche sécurité.
+// Gabarit des pages de texte : mentions légales, confidentialité, fiche sécurité, dans les deux langues.
 // Il reprend l'en-tête et le pied de page de l'accueil, puis affiche :
 // une petite étiquette (kicker), le titre, la date de mise à jour, et le texte de la page (<slot />).
 //
@@ -8,6 +8,8 @@
 // Avant la mise en ligne définitive, chercher « doc-todo » dans src/pages/ : il ne doit plus en rester.
 import Base from './Base.astro';
 import Footer from '../components/v2/Footer.astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import { pages, makeTr, type Lang, type PageKey } from '../i18n';
 import '../styles/v2.css';
 
 interface Props {
@@ -17,23 +19,28 @@ interface Props {
   heading: string; // titre affiché dans la page
   updated: string; // date de dernière mise à jour, en toutes lettres
   noindex?: boolean; // true = Google n'affiche pas la page dans ses résultats
+  lang?: Lang; // langue de la page (français par défaut)
+  page: PageKey; // quelle page : pour le sélecteur de langue et pour Google
 }
-const { title, description, kicker, heading, updated, noindex = false } = Astro.props;
+const { title, description, kicker, heading, updated, noindex = false, lang = 'fr', page } = Astro.props;
+const tr = makeTr(lang);
+const home = pages.home[lang];
 ---
-<Base title={title} description={description} noindex={noindex}>
+<Base title={title} description={description} noindex={noindex} lang={lang} page={page}>
   <header class="v2-nav">
     <div class="v2-wrap v2-nav-inner">
       <div class="v2-nav-left">
-        <a class="brand" href="/">consignes<i></i></a>
+        <a class="brand" href={home}>consignes<i></i></a>
         <nav aria-label="Sections">
-          <a href="/#agents">Agents métier</a>
-          <a href="/#methode">Comment ça marche</a>
-          <a href="/#tarif">Tarif</a>
-          <a href="/#securite">Sécurité</a>
-          <a href="/#faq">FAQ</a>
+          <a href={`${home}#agents`}>{tr('Agents métier', 'AI agents')}</a>
+          <a href={`${home}#methode`}>{tr('Comment ça marche', 'How it works')}</a>
+          <a href={`${home}#tarif`}>{tr('Tarif', 'Pricing')}</a>
+          <a href={`${home}#securite`}>{tr('Sécurité', 'Security')}</a>
+          <a href={`${home}#faq`}>FAQ</a>
         </nav>
+        <LangSwitch lang={lang} page={page} />
       </div>
-      <a class="v2-btn v2-btn-dark v2-btn-sm" href="/#contact">Prendre rendez-vous</a>
+      <a class="v2-btn v2-btn-dark v2-btn-sm" href={`${home}#contact`}>{tr('Prendre rendez-vous', 'Book a call')}</a>
     </div>
   </header>
 
@@ -41,10 +48,10 @@ const { title, description, kicker, heading, updated, noindex = false } = Astro.
     <div class="v2-wrap v2-doc-wrap">
       <p class="v2-eyebrow">{kicker}</p>
       <h1>{heading}</h1>
-      <p class="v2-doc-updated">Dernière mise à jour : {updated}</p>
+      <p class="v2-doc-updated">{tr('Dernière mise à jour :', 'Last updated:')} {updated}</p>
       <slot />
     </div>
   </main>
 
-  <Footer />
+  <Footer lang={lang} />
 </Base>

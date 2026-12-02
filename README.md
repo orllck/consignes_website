@@ -25,6 +25,16 @@ Adresse en ligne : https://consign.es (anciennement skopo.fr ; voir l'issue #19 
 - `public/` : fichiers servis tels quels (photo, icônes, image de partage `og-image.png`, pages légales, `robots.txt`, `sitemap.xml`, `CNAME` du domaine).
 - `archives/site-2026-09/` : l'ancien site (offre de cadrage), gardé pour mémoire, non publié.
 
+## Deux langues (français et anglais)
+
+- Le français est à la racine (`/`), l'anglais sous `/en/` (`/en/security/`, `/en/privacy/`, `/en/legal-notice/`).
+- `src/i18n.ts` : l'adresse de chaque page dans les deux langues, et la fonction `tr("français", "English")`.
+- `src/components/Home.astro` : la page d'accueil, une seule mise en page ; chaque texte y est écrit en français et en anglais côte à côte.
+  `src/pages/index.astro` et `src/pages/en/index.astro` ne font que l'appeler dans la bonne langue.
+- Pages légales : un fichier par langue (`src/pages/securite.astro` et `src/pages/en/security.astro`, etc.). Modifier l'une = reporter dans l'autre.
+- Démo : `src/data/demo-cas.en.json` traduit l'interface de `demo-cas.json` ; les documents eux-mêmes restent en français. Modifier l'un = reporter dans l'autre.
+- Sélecteur de langue : `src/components/LangSwitch.astro` (drapeau et code, menu au survol).
+
 ## Lancer en local
 
 ```
