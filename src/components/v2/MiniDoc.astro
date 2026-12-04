@@ -27,7 +27,7 @@ const { doc: title, rows } = examples[0];
       <span class="mini-value">{r.value}</span>
       {/* Crayon rouge pendant la correction, coche verte une fois la ligne juste */}
       <span class="mini-icons">
-        <svg class="mini-icon mini-check" viewBox="0 0 24 24" aria-label={lang === 'en' ? 'validated' : 'validé'}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        <svg class="mini-icon mini-check" viewBox="0 0 24 24" role="img" aria-label={lang === 'en' ? 'validated' : 'validé'}><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
         <svg class="mini-icon mini-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l1-4L16 5l3 3L9 18z" /></svg>
       </span>
     </div>
@@ -100,7 +100,7 @@ const { doc: title, rows } = examples[0];
   .mini-head { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 10px; }
   .mini-dot { width: 8px; height: 8px; border-radius: 50%; background: #b4562f; }
   .mini-row { display: grid; grid-template-columns: 90px 1fr auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; transition: background .3s, box-shadow .3s; }
-  .mini-label { color: #8a857c; }
+  .mini-label { color: #5f5a52; } /* lisible aussi sur les fonds rose et vert des lignes (4,7 au pire, issue #64) */
   .mini-value { font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 1.2em; }
   .mini-icons { display: grid; width: 15px; height: 15px; }
   .mini-icon { grid-area: 1 / 1; width: 15px; height: 15px; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }

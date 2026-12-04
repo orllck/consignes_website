@@ -27,6 +27,7 @@ const tr = makeTr(lang);
 const home = pages.home[lang];
 ---
 <Base title={title} description={description} noindex={noindex} lang={lang} page={page}>
+  <a class="skip-link" href="#contenu">{tr('Aller au contenu', 'Skip to content')}</a>
   <header class="v2-nav">
     <div class="v2-wrap v2-nav-inner">
       <div class="v2-nav-left">
@@ -44,7 +45,7 @@ const home = pages.home[lang];
     </div>
   </header>
 
-  <main class="v2-doc">
+  <main id="contenu" class="v2-doc">
     <div class="v2-wrap v2-doc-wrap">
       <p class="v2-eyebrow">{kicker}</p>
       <h1>{heading}</h1>

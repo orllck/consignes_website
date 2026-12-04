@@ -27,7 +27,7 @@ const Flag = ({ code }: { code: Lang }) => code === 'fr'
 
 ---
 <div class="lang">
-  <button class="lang-btn" type="button" aria-haspopup="true" aria-label={lang === 'en' ? 'Language' : 'Langue'}>
+  <button class="lang-btn" type="button" aria-haspopup="true" aria-label={`${lang === 'en' ? 'Language' : 'Langue'} ${current.short}`}>
     <Fragment set:html={Flag({ code: current.code })} />{current.short}
     <svg class="lang-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
   </button>

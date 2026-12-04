@@ -42,8 +42,9 @@ export default function DocumentPreview({ doc }: { doc: DocumentData }) {
           <tbody>
             {doc.lignes.map((l) => (
               <tr key={l.texte} className={l.fort ? 'mq-doc-total' : ''}>
-                <td className={l.discret ? 'mq-muted' : ''} colSpan={l.valeur ? 1 : 2}>{l.texte}</td>
-                {l.valeur && <td className="mq-num">{l.valeur}</td>}
+                {/* Toujours deux cellules : une cellule fusionnée en première ligne passe pour un faux titre de tableau (issue #64) */}
+                <td className={l.discret ? 'mq-muted' : ''}>{l.texte}</td>
+                <td className="mq-num">{l.valeur ?? ''}</td>
               </tr>
             ))}
           </tbody>

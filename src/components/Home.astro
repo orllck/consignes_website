@@ -244,6 +244,7 @@ const frictions = tr([
   lang={lang}
   page="home"
 >
+  <a class="skip-link" href="#contenu">{tr('Aller au contenu', 'Skip to content')}</a>
   <header class="v2-nav">
     <div class="v2-wrap v2-nav-inner">
       <div class="v2-nav-left">
@@ -266,7 +267,7 @@ const frictions = tr([
     </div>
   </header>
 
-  <main>
+  <main id="contenu">
     <!-- 1. Promesse, centrée, avec des tuiles d'icônes dans le titre -->
     <section class="v2-hero">
       <div class="v2-wrap">
@@ -343,7 +344,7 @@ const frictions = tr([
           {/* Ce que lâche l'équipe quand l'IA n'en fait qu'à sa tête, avec un juron censuré
               façon bande dessinée (on appelle ces symboles un « grawlix ») :
               les mots puis les symboles surgissent un par un, chacun décalé de --i */}
-          <span class="v2-grawlix" aria-label={tr('Suis les consignes !', 'Follow the instructions!')}><i style="--i:0">{tr('«', '“')}</i>{tr(' ', '')}<i style="--i:1">{tr('Suis', 'Follow')}</i> <i style="--i:2">{tr('les', 'the')}</i> <i style="--i:3">{tr('consignes,', 'instructions,')}</i> <i style="--i:4">#</i><i style="--i:5">@</i><i style="--i:6">$</i><i style="--i:7">%</i><i style="--i:8">&amp;</i><i style="--i:9">!</i>{tr(' ', '')}<i style="--i:10">{tr('»', '”')}</i></span>
+          <span class="v2-grawlix" role="img" aria-label={tr('Suis les consignes !', 'Follow the instructions!')}><i style="--i:0">{tr('«', '“')}</i>{tr(' ', '')}<i style="--i:1">{tr('Suis', 'Follow')}</i> <i style="--i:2">{tr('les', 'the')}</i> <i style="--i:3">{tr('consignes,', 'instructions,')}</i> <i style="--i:4">#</i><i style="--i:5">@</i><i style="--i:6">$</i><i style="--i:7">%</i><i style="--i:8">&amp;</i><i style="--i:9">!</i>{tr(' ', '')}<i style="--i:10">{tr('»', '”')}</i></span>
         </h2>
       </div>
       <!-- Bande qui défile seule de droite à gauche. Les cartes sont écrites deux

@@ -53,7 +53,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 
 /* Grande phrase « problème » : noir puis gris */
 .v2-statement { font-size: clamp(30px, 4.2vw, 48px); max-width: 900px; }
-.v2-statement span { display: block; margin-top: 18px; color: #a39e95; }
+.v2-statement span { display: block; margin-top: 18px; color: #8a857c; } /* grand titre : 3,7 de contraste (3 minimum, issue #64) */
 
 .v2-strip-card { flex: 0 0 min(360px, 82vw); scroll-snap-align: start; background: var(--v2-gray); border-radius: 24px; padding: 28px; min-height: 230px; display: flex; flex-direction: column; justify-content: space-between; }
 .v2-quote { font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.25; }
@@ -126,7 +126,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-footer nav { display: grid; gap: 10px; }
 .v2-footer a { text-decoration: none; }
 .v2-footer a:hover { color: #fff; }
-.v2-copy { grid-column: 1 / -1; margin-top: 32px; color: rgba(255,255,255,.4); }
+.v2-copy { grid-column: 1 / -1; margin-top: 32px; color: rgba(255,255,255,.55); } /* .4 donnait 3,8 de contraste, .55 donne 6 (issue #64) */
 .brand-light { color: #fff; }
 @media (max-width: 640px) { .v2-footer-inner { grid-template-columns: 1fr; } }
 
@@ -210,6 +210,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 /* Badges : au survol (ou au focus), le badge prend la couleur de son thème
    et un encart d'explication apparaît dessous. */
 .v2-badge { position: relative; cursor: default; transition: background .25s, color .25s; outline: none; }
+.v2-badge:focus-visible { outline: 2px solid #b4562f; outline-offset: 2px; } /* contour au clavier seulement, pas au clic (issue #64) */
 .v2-badge svg path { transition: stroke .25s; }
 .v2-tip {
   position: absolute; top: calc(100% + 10px); left: 50%; z-index: 20;
@@ -282,7 +283,7 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-hero .v2-ctas { margin-top: 40px; }
 /* Engagements plus discrets : pas de fond au repos, texte gris, la couleur revient au survol */
 .v2-hero .v2-badges { margin-top: 22px; gap: 4px 6px; }
-.v2-hero .v2-badges li { background: transparent; color: #8a857c; font-weight: 500; font-size: 13px; padding: 6px 12px 6px 8px; }
+.v2-hero .v2-badges li { background: transparent; color: #6b665e; /* 5,7 de contraste (issue #64) */ font-weight: 500; font-size: 13px; padding: 6px 12px 6px 8px; }
 .v2-hero .v2-badges svg { width: 16px; height: 16px; }
 /* Grand espace avant les équipes métier, qui introduisent la démo */
 .v2-hero .tm { margin-top: clamp(72px, 9vw, 112px); }
@@ -354,7 +355,7 @@ html, body { overflow-x: clip; }
 .v2-method-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
 .v2-method-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: #b4562f; }
 .v2-method-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.v2-method-num { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: rgba(255, 255, 255, .4); }
+.v2-method-num { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: rgba(255, 255, 255, .6); } /* .4 donnait 3,8 de contraste (issue #64) */
 .v2-method h3 { font-size: 19px; margin: 0; }
 .v2-method p { color: rgba(255, 255, 255, .65); font-size: 15px; margin: 10px 0 0; }
 
@@ -408,6 +409,7 @@ html, body { overflow-x: clip; }
 
 /* Sur fond clair, le petit titre de section passe en terracotta foncé pour rester lisible */
 .v2-gray .v2-eyebrow { color: #b4562f; }
+#tarif .v2-eyebrow { color: #b4562f; } /* fond blanc : le terracotta clair donnait 2,9 de contraste (issue #64) */
 
 /* Titre : « Et les retiennent. » souligné d'un trait rouge à main levée, qui se dessine une fois au chargement */
 .v2-mark { position: relative; display: inline-block; white-space: nowrap; }
@@ -522,3 +524,8 @@ html, body { overflow-x: clip; }
 /* FAQ regroupée par thème : petit titre en majuscules au-dessus de chaque groupe */
 .v2-faq-group + .v2-faq-group { margin-top: 40px; }
 .v2-faq-group h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+
+/* Lien « Aller au contenu » (issue #64) : caché hors écran, apparaît en haut à gauche
+   quand on arrive dessus avec Tab, pour sauter le menu au clavier. */
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 10px 16px; border-radius: 10px; background: #0d0c0b; color: #fff; font: 500 14px var(--sans); text-decoration: none; }
+.skip-link:focus { top: 12px; }

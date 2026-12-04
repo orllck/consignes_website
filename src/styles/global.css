@@ -8,7 +8,7 @@
   --bg-soft: #f6f5f2;
   --ink: #0d0c0b;
   --ink-2: #3b3833;
-  --muted: #77736b;
+  --muted: #6e6a62;       /* gris des textes secondaires : 5 de contraste sur blanc (4,5 minimum, issue #64) */
   --line: rgba(13, 12, 11, .1);
   --accent: #b4562f;      /* terracotta Consignes, gardé de l'ancien site */
   --good: #2f7d4f;
@@ -338,7 +338,7 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 .mq-spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(180, 86, 47, .25); border-top-color: var(--accent); animation: mq-spin .8s linear infinite; flex: none; }
 @keyframes mq-spin { to { transform: rotate(360deg); } }
 .mq-expertise.mq-waiting { border-left-color: rgba(180, 86, 47, .35); }
-.mq-expertise.mq-waiting .mq-expertise-label { opacity: .6; }
+.mq-expertise.mq-waiting .mq-expertise-label { opacity: 1; } /* plus d'atténuation : le libellé restait illisible (contraste 2,4, issue #64) */
 .mq-dots { color: var(--muted); font-weight: 400; font-style: italic; }
 .mq-dots i { font-style: normal; animation: mq-dot 1.2s infinite; }
 .mq-dots i:nth-child(2) { animation-delay: .2s; }
