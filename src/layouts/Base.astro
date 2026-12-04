@@ -51,6 +51,8 @@ const imageUrl = new URL(image, site).href;
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="author" content="Loïck Orville" />
     <meta name="theme-color" content="#ffffff" />
+    <!-- Quand un visiteur clique vers un autre site, ce site ne voit que « consign.es », jamais l'adresse complète de la page (issue #65) -->
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <!-- Icônes de l'onglet et de l'écran d'accueil du téléphone -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

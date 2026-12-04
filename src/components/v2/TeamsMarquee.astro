@@ -165,10 +165,11 @@ const art: Record<string, Part[]> = {
           ))}
         </svg>
         {t.label}
-        <span class="v2-tip tm-tip" role="tooltip">
+        {/* div et non span : l'infobulle contient une liste <ul>, interdite dans un span (issue #65) */}
+        <div class="v2-tip tm-tip" role="tooltip">
           <b>{tr('Un document, une fiche vérifiée', 'One document, one verified record')}</b>
           <ul>{t.ex.map((e) => { const [doc, out] = e.split(' : '); return <li><strong>{doc}</strong>{tr(' : ', ': ')}{out}</li>; })}</ul>
-        </span>
+        </div>
       </li>
     ))}
   </ul>

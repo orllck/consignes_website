@@ -200,7 +200,7 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
               <>
                 <div className="mq-rule-label">{tr('Consigne retenue', 'Instruction saved')}</div>
                 <p className="mq-rule">{data.correction.regle_premiere}</p>
-                <button className="mq-btn" onClick={() => go('test1')}>{tr('Vérifier sur les documents déjà validés', 'Check against validated documents')}</button>
+                <button type="button" className="mq-btn" onClick={() => go('test1')}>{tr('Vérifier sur les documents déjà validés', 'Check against validated documents')}</button>
               </>
             )}
 
@@ -211,7 +211,7 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
                 <p className="mq-verdict is-bad">
                   {tr(`Consigne mise en attente : elle changerait ${broken} document déjà validé. Rien n’est appliqué.`, `Instruction on hold: it would change ${broken} document already validated. Nothing is applied.`)}
                 </p>
-                <button className="mq-btn" onClick={() => go('precision')}>{tr('Préciser la consigne', 'Refine the instruction')}</button>
+                <button type="button" className="mq-btn" onClick={() => go('precision')}>{tr('Préciser la consigne', 'Refine the instruction')}</button>
               </>
             )}
 
@@ -219,7 +219,7 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
               <>
                 <div className="mq-rule-label">{tr('Consigne précisée', 'Refined instruction')}</div>
                 <p className="mq-rule">{data.correction.regle_precisee}</p>
-                <button className="mq-btn" onClick={() => go('test2')}>{tr('Vérifier à nouveau', 'Check again')}</button>
+                <button type="button" className="mq-btn" onClick={() => go('test2')}>{tr('Vérifier à nouveau', 'Check again')}</button>
               </>
             )}
 
@@ -228,7 +228,7 @@ export default function DemoFlow({ data, autoplay = false, autoCorrect = false, 
                 <p className="mq-verdict is-good">
                   {tr(`Aucun document déjà validé ne change. La consigne s’applique désormais à ${data.documents}.`, `No validated document changes. The instruction now applies to ${data.documents}.`)}
                 </p>
-                <button className="mq-btn mq-btn-ghost" onClick={() => go('lecture')}>{tr('Revoir la démo', 'Replay the demo')}</button>
+                <button type="button" className="mq-btn mq-btn-ghost" onClick={() => go('lecture')}>{tr('Revoir la démo', 'Replay the demo')}</button>
               </>
             )}
           </div>

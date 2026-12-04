@@ -501,10 +501,10 @@ const frictions = tr([
             {tr('Lire la fiche sécurité', 'Read the security overview')}
             <span class="v2-mail-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path class="v2-lock-shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11" /><rect x="5" y="11" width="14" height="10" rx="2.5" /><path d="M12 15v2.5" /></svg></span>
             {/* Encart au survol ou au focus (comme les métiers) : les 5 points « En bref » de la fiche sécurité */}
-            <span class="v2-tip v2-sec-tip" role="tooltip">
+            <div class="v2-tip v2-sec-tip" role="tooltip">
               <b>{tr('En bref', 'In short')}</b>
               <ul>{securityBrief[lang].map((s) => <li>{s}</li>)}</ul>
-            </span>
+            </div>
           </a>
         </div>
       </div>

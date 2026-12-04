@@ -40,6 +40,7 @@ export default function UseCaseCarousel({ cases, lang = 'fr' }: { cases: UseCase
       <div className="uc-tabs" role="tablist" aria-label={tr("Cas d'usage", 'Use cases')}>
         {cases.map((c, i) => (
           <button
+            type="button"
             role="tab"
             aria-selected={i === index}
             key={i === index ? `${c.id}-on` : c.id}
@@ -60,9 +61,9 @@ export default function UseCaseCarousel({ cases, lang = 'fr' }: { cases: UseCase
       <div className="uc-intro uc-enter" key={`intro-${current.id}`}>
         <p>{current.intro}</p>
         <div className="uc-arrows">
-          <button aria-label={tr('Cas précédent', 'Previous case')} onClick={() => move(-1)}>←</button>
+          <button type="button" aria-label={tr('Cas précédent', 'Previous case')} onClick={() => move(-1)}>←</button>
           <span>{index + 1} / {cases.length}</span>
-          <button aria-label={tr('Cas suivant', 'Next case')} onClick={() => move(1)}>→</button>
+          <button type="button" aria-label={tr('Cas suivant', 'Next case')} onClick={() => move(1)}>→</button>
         </div>
       </div>
 
