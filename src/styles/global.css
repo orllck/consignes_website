@@ -13,7 +13,7 @@
   --accent: #b4562f;      /* terracotta Consignes, gardé de l'ancien site */
   --good: #2f7d4f;
   --bad: #b8322a;
-  --sans: 'Inter Tight', Helvetica, Arial, sans-serif;
+  --sans: 'Inter Tight', 'Inter Tight Fallback', Helvetica, Arial, sans-serif;
   --mono: 'IBM Plex Mono', Menlo, monospace;
   --radius: 22px;
 }

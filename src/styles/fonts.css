@@ -102,3 +102,38 @@
   src: url(/fonts/inter-tight-600-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* Police de secours calée sur Inter Tight (issue #67 du vault).
+   Pendant le chargement, le navigateur affiche le texte en Arial, puis le
+   remplace par Inter Tight. Arial étant plus large, le texte changeait de
+   taille et la page sautait (CLS de 0,2 sur ordinateur).
+   Ici on déclare une « fausse » police, Arial réduite aux dimensions
+   d'Inter Tight : le remplacement ne fait plus bouger la page.
+   - size-adjust : réduit la largeur des lettres (mesuré : Inter Tight fait
+     95 % d'Arial en normal, 93 % en gras).
+   - ascent/descent-override : hauteur au-dessus et au-dessous de la ligne
+     (0,97 et 0,24 pour Inter Tight), divisées par size-adjust car celui-ci
+     s'applique aussi à ces valeurs.
+   Si on change de police un jour, refaire la mesure. */
+
+/* Texte normal et medium (400, 500) : Arial normal */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  font-weight: 100 549;
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  size-adjust: 95.5%;
+  ascent-override: 101.6%;
+  descent-override: 25.1%;
+  line-gap-override: 0%;
+}
+
+/* Texte gras (600, 650, 700) : Arial gras */
+@font-face {
+  font-family: 'Inter Tight Fallback';
+  font-weight: 550 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold');
+  size-adjust: 93.4%;
+  ascent-override: 103.9%;
+  descent-override: 25.7%;
+  line-gap-override: 0%;
+}
