@@ -26,8 +26,9 @@ interface Props {
 const {
   title,
   description,
-  image = '/og-image.png',
   lang = 'fr',
+  // Image de partage dans la langue de la page (issue #66) ; lang doit être lu avant
+  image = lang === 'en' ? '/og-image-en.png' : '/og-image.png',
   page,
   imageAlt = lang === 'en'
     ? 'consignes. AI agents that follow your instructions. And remember them.'
