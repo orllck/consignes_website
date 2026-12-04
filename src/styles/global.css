@@ -155,7 +155,7 @@ h3 { font-size: 21px; letter-spacing: -.015em; }
 /* Champs de sortie */
 .mq-fields { display: grid; gap: 6px; }
 .mq-field { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; align-items: center; padding: 7px 10px; border-radius: 8px; border: 1px solid transparent; }
-.mq-field-label { color: var(--muted); font-size: 12.5px; }
+.mq-field-label { color: #5f5a52; font-size: 12.5px; } /* plus foncé que --muted : reste lisible sur le fond rose d'une ligne signalée (4,7, issue #64) */
 .mq-field-value { font-weight: 500; overflow-wrap: anywhere; }
 .mq-empty { color: var(--muted); font-weight: 400; font-style: italic; }
 .mq-field.is-wrong { border-color: var(--bad); background: #fdf1ef; }
