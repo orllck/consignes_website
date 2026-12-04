@@ -1,0 +1,24 @@
+# Consignes
+
+> Consignes met en place des agents IA dédiés aux tâches métier des entreprises (comptabilité, juridique, finance, ressources humaines, achats, logistique, etc.). Un agent par tâche prépare le travail, les équipes valident ; chaque correction devient une consigne que l'agent retient, sans défaire ce qui marchait déjà.
+
+Service proposé par Loïck Orville, AI Product Engineer, depuis la France. Le site existe en français et en anglais.
+
+Points clés :
+
+- Mise en place à partir de 3 420 € HT : étude de la tâche avec les équipes, savoir-faire mis par écrit (il appartient au client), connexion aux outils, mise au point sur les vrais documents, formation, mise en service.
+- Puis un abonnement mensuel : suivi de l'agent, support, évolutions, veille IA sur mesure. L'IA est payée directement par le client à son fournisseur, sans marge.
+- Démonstration gratuite avant signature, en direct sur les vrais documents du client, sous accord de confidentialité.
+- Données : IA européenne par défaut (Mistral AI), serveurs dans l'Union européenne, contrat de sous-traitance RGPD (article 28), aucun entraînement d'IA sur les documents des clients.
+
+## Pages
+
+- [Accueil](https://consign.es/) : l'offre, les métiers couverts, la méthode, le tarif, la FAQ
+- [Fiche sécurité](https://consign.es/securite/) : trajet d'un document, ce que l'IA voit, hébergement, durées de conservation, garanties du contrat
+- [Home page (English)](https://consign.es/en/) : the same offer in English
+- [Security overview (English)](https://consign.es/en/security/)
+
+## Optional
+
+- [Mentions légales](https://consign.es/mentions-legales/)
+- [Politique de confidentialité](https://consign.es/confidentialite/)
