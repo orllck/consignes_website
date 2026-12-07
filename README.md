@@ -26,6 +26,8 @@ Adresse en ligne : https://consign.es
   - Logo « c. » : `favicon.svg` est la source (le « c » est un tracé de la lettre en Inter Tight graisse 600, fond `#fbf6f1`, point `#b4562f`).
     Les autres fichiers en sont tirés : `favicon-32.png` (onglet, anciens navigateurs), `favicon.ico` (16, 32 et 48 px),
     `apple-touch-icon.png` (écran d'accueil de l'iPhone, 180 px), `logo.png` (512 px, données pour Google). Changer le logo = refaire ces quatre fichiers.
+- `scripts/og-image.mjs` : refait les images de partage `og-image.png` (français) et `og-image-en.png` (anglais) : tuiles, nom « consignes. », slogan souligné.
+  Lancer `node scripts/og-image.mjs` (Playwright requis) après tout changement de slogan.
 - `archives/site-2026-09/` : l'ancien site (offre de cadrage), gardé pour mémoire, non publié.
 
 ## Deux langues (français et anglais)

@@ -1,6 +1,8 @@
 # Consignes
 
-> Consignes met en place des agents IA dédiés aux tâches métier des entreprises (comptabilité, juridique, finance, ressources humaines, achats, logistique, etc.). Un agent par tâche prépare le travail, les équipes valident ; chaque correction devient une consigne que l'agent retient, sans défaire ce qui marchait déjà.
+> L'IA au travail, l'humain aux commandes. Consignes met en place des agents IA dédiés aux tâches métier des entreprises (comptabilité, juridique, finance, ressources humaines, achats, logistique, etc.). Vos équipes corrigent, l'agent apprend, jusqu'à traiter vos documents comme votre meilleur collaborateur. On s'occupe de toute la technique.
+
+Un agent par tâche prépare le travail, les équipes valident : rien ne part sans leur validation. Chaque correction devient une consigne, testée sur tous les cas déjà validés avant de s'appliquer.
 
 Service proposé par Loïck Orville, AI Product Engineer, depuis la France. Le site existe en français et en anglais.
 
