@@ -1,4 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <rect x=".5" y=".5" width="127" height="127" rx="28" fill="#efede7" stroke="#221f1b" stroke-opacity=".14"/>
-  <circle cx="64" cy="64" r="13" fill="#b4562f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <!-- Logo Consignes : « c » en Inter Tight graisse 600 (tracé, sans police à charger) et point orange du site -->
+  <rect width="300" height="300" fill="#fbf6f1"/>
+  <path fill="#0d0c0b" d="M127 217Q109.3 217 96.5 209.1Q83.7 201.3 76.9 187.5Q70 173.6 70 155.6Q70 137.4 76.9 123.5Q83.9 109.6 96.7 101.8Q109.4 94 126.9 94Q141.4 94 152.6 99.3Q163.7 104.6 170.4 114.3Q177.1 123.9 178 136.8H151.2Q150.1 131.1 147.1 126.5Q144 121.9 139 119.3Q134 116.6 127.2 116.6Q118.6 116.6 112.1 121.2Q105.7 125.8 102.1 134.5Q98.5 143.1 98.5 155.2Q98.5 167.3 102 176.1Q105.5 184.9 112 189.6Q118.5 194.4 127.2 194.4Q136.5 194.4 143 188.9Q149.4 183.5 151.2 173.9H178Q177.1 186.5 170.6 196.3Q164.1 206 153.1 211.5Q142 217 127 217Z"/>
+  <circle cx="209.5" cy="189" r="26" fill="#b4562f"/>
 </svg>

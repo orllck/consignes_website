@@ -23,6 +23,9 @@ Adresse en ligne : https://consign.es
 - `src/data/demo-cas.json` : les données fictives des cas de la démo.
 - `src/styles/` : `global.css` (bases communes), `v2.css` (mise en page et animations du site), `fonts.css` (polices).
 - `public/` : fichiers servis tels quels (photo, icônes, image de partage `og-image.png`, pages légales, `robots.txt`, `sitemap.xml`, `CNAME` du domaine).
+  - Logo « c. » : `favicon.svg` est la source (le « c » est un tracé de la lettre en Inter Tight graisse 600, fond `#fbf6f1`, point `#b4562f`).
+    Les autres fichiers en sont tirés : `favicon-32.png` (onglet, anciens navigateurs), `favicon.ico` (16, 32 et 48 px),
+    `apple-touch-icon.png` (écran d'accueil de l'iPhone, 180 px), `logo.png` (512 px, données pour Google). Changer le logo = refaire ces quatre fichiers.
 - `archives/site-2026-09/` : l'ancien site (offre de cadrage), gardé pour mémoire, non publié.
 
 ## Deux langues (français et anglais)
