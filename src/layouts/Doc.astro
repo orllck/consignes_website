@@ -7,6 +7,7 @@
 // <span class="doc-todo">...</span>. Elle s'affiche en orange : impossible de l'oublier.
 // Avant la mise en ligne définitive, chercher « doc-todo » dans src/pages/ : il ne doit plus en rester.
 import Base from './Base.astro';
+import { RDV_URL } from '../data/contact';
 import Footer from '../components/v2/Footer.astro';
 import LangSwitch from '../components/LangSwitch.astro';
 import { pages, makeTr, type Lang, type PageKey } from '../i18n';
@@ -41,7 +42,7 @@ const home = pages.home[lang];
         </nav>
         <LangSwitch lang={lang} page={page} />
       </div>
-      <a class="v2-btn v2-btn-dark v2-btn-sm" href={`${home}#contact`}>{tr('Prendre rendez-vous', 'Book a call')}</a>
+      <a class="v2-btn v2-btn-dark v2-btn-sm" href={RDV_URL || `${home}#contact`}>{tr('Prendre rendez-vous', 'Book a call')}</a>
     </div>
   </header>
 

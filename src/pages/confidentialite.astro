@@ -7,6 +7,7 @@
 // À METTRE À JOUR si un outil est ajouté au site (mesure d'audience, prise de rendez-vous...). Aucun aujourd'hui.
 // Outils des échanges avec les prospects : Google Workspace seul (mail, agenda, rendez-vous, Meet, notes), choix du 2026-12-02.
 import Doc from '../layouts/Doc.astro';
+import { CONTACT_EMAIL } from '../data/contact'; // adresse de contact (src/data/contact.ts)
 ---
 <Doc
   title="Politique de confidentialité | Consignes"
@@ -28,7 +29,7 @@ import Doc from '../layouts/Doc.astro';
   <p>
     Le responsable du traitement est Loïck Orville, éditeur du site consign.es (Consignes),
     dont les coordonnées figurent dans les <a href="/mentions-legales/">mentions légales</a>.
-    Pour toute question : <a href="mailto:contact@consign.es">contact@consign.es</a>.
+    Pour toute question : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
   </p>
 
   <h2>Ce que nous recueillons</h2>
@@ -90,7 +91,7 @@ import Doc from '../layouts/Doc.astro';
   <h2>Vos droits</h2>
   <p>
     Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, leur
-    portabilité, ou vous opposer à leur utilisation. Écrivez à <a href="mailto:contact@consign.es">contact@consign.es</a> : nous répondons sous un mois au plus.
+    portabilité, ou vous opposer à leur utilisation. Écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> : nous répondons sous un mois au plus.
     En cas de désaccord, vous pouvez saisir la <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>.
   </p>
 

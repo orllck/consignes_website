@@ -3,6 +3,7 @@
 // Traduction de src/pages/securite.astro : toute modification de l'une se reporte dans l'autre.
 // Les 5 points « In short » viennent de src/data/securite.ts (version anglaise).
 import Doc from '../../layouts/Doc.astro';
+import { CONTACT_EMAIL, RDV_URL } from '../../data/contact'; // adresse de contact (src/data/contact.ts)
 import { securityBrief } from '../../data/securite';
 import { pages } from '../../i18n';
 
@@ -122,7 +123,7 @@ const steps = [
 
   <h2>Any questions?</h2>
   <p>
-    If your IT lead, DPO or lawyer wants to know more, email us at <a href="mailto:contact@consign.es">contact@consign.es</a> or <a href={`${pages.home.en}#contact`}>book a call</a>.
+    If your IT lead, DPO or lawyer wants to know more, email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or <a href={RDV_URL}>book a call</a>.
     We answer point by point.
   </p>
 </Doc>

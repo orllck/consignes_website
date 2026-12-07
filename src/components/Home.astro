@@ -15,6 +15,7 @@ import TeamsMarquee from './v2/TeamsMarquee.astro';
 import Footer from './v2/Footer.astro';
 import LangSwitch from './LangSwitch.astro';
 import { securityBrief } from '../data/securite';
+import { RDV_URL, CONTACT_EMAIL } from '../data/contact';
 import demoFr from '../data/demo-cas.json';
 import demoEn from '../data/demo-cas.en.json';
 import { pages, makeTr, type Lang } from '../i18n';
@@ -26,13 +27,10 @@ const tr = makeTr(lang);
 // Données de la démo : interface traduite, documents d'origine en français (demo-cas.en.json)
 const demo = lang === 'en' ? demoEn : demoFr;
 
-// À RENSEIGNER par Loïck : lien de prise de rendez-vous (Calendly ou autre)
-// et adresse de contact. Tant qu'ils sont vides, le bouton renvoie vers #contact.
-const RDV_URL = '';
-const CONTACT_EMAIL = 'contact@consign.es'; // adresse de contact de Consignes (décision du 2026-12-02)
-// Icône e-mail sous la photo de Loïck : masquée tant que la messagerie n'est pas en place (issues #19 et #22).
-// Passer à true quand contact@consign.es reçoit bien les e-mails.
-const SHOW_EMAIL_ICON = false;
+// Lien de rendez-vous et adresse e-mail : src/data/contact.ts (un seul endroit pour tout le site).
+// Si RDV_URL est vide, les boutons de rendez-vous renvoient vers #contact.
+// Icône e-mail sous la photo de Loïck : affichée depuis que loick@consign.es reçoit les e-mails (issue #22).
+const SHOW_EMAIL_ICON = true;
 
 // Questions fréquentes, regroupées par thème dans l'ordre où un dirigeant se les pose :
 // comprendre le service, démarrer, l'usage au quotidien, puis ses données.
@@ -583,8 +581,7 @@ const frictions = tr([
         <h2 class="v2-center">{tr('Donnez la consigne une fois.', 'Give the instruction once.')}<br />{tr("L'agent s'en souvient.", 'The agent remembers it.')}</h2>
         <p class="v2-center v2-muted">{tr("Trente minutes pour voir si vos documents s'y prêtent. Nous vous disons franchement si un agent peut aider, et sinon pourquoi.", "Thirty minutes to see whether your documents are a good fit. We'll tell you honestly whether an agent can help, and if not, why.")}</p>
         <div class="v2-ctas">
-          {/* TODO Loïck : renseigner RDV_URL et CONTACT_EMAIL en haut du fichier.
-              En attendant le lien de rendez-vous, le bouton ouvre un e-mail. */}
+          {/* Lien de rendez-vous (src/data/contact.ts) ; sans lien, le bouton ouvre un e-mail */}
           <a class="v2-btn v2-btn-dark v2-cta" href={RDV_URL || `mailto:${CONTACT_EMAIL}?subject=${tr('Rendez-vous%20Consignes', 'Consignes%20call')}`} data-todo={RDV_URL ? undefined : 'lien de rendez-vous'}>
             {/* Au survol : fond terracotta, photo de Loïck qui apparaît, texte qui change, icône visio */}
             <img class="v2-cta-face" src="/photo-loick-portrait.webp" alt="" width="28" height="28" />

@@ -3,6 +3,7 @@
 // Traduction de src/pages/confidentialite.astro : toute modification de l'une se reporte dans l'autre.
 // En cas d'écart, la version française fait foi (dit en fin de page).
 import Doc from '../../layouts/Doc.astro';
+import { CONTACT_EMAIL } from '../../data/contact'; // adresse de contact (src/data/contact.ts)
 import { pages } from '../../i18n';
 ---
 <Doc
@@ -25,7 +26,7 @@ import { pages } from '../../i18n';
   <p>
     The data controller is Loïck Orville, publisher of the consign.es website (Consignes), whose
     contact details are given in the <a href={pages.legal.en}>legal notice</a>.
-    For any question: <a href="mailto:contact@consign.es">contact@consign.es</a>.
+    For any question: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
   </p>
 
   <h2>What we collect</h2>
@@ -84,7 +85,7 @@ import { pages } from '../../i18n';
 
   <h2>Your rights</h2>
   <p>
-    You can ask to access, correct, erase or port your data, or object to its use. Email <a href="mailto:contact@consign.es">contact@consign.es</a>: we reply within one month at most.
+    You can ask to access, correct, erase or port your data, or object to its use. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>: we reply within one month at most.
     If you are not satisfied with our answer, you can lodge a complaint with the <a href="https://www.cnil.fr/en/complaints" rel="noopener">CNIL</a>.
   </p>
 

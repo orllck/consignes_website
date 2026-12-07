@@ -5,6 +5,7 @@
 // Rappel : Consignes est un nom commercial. L'éditeur est Loïck, en entreprise individuelle,
 // tant que la société n'est pas créée. À mettre à jour le jour où elle l'est.
 import Doc from '../layouts/Doc.astro';
+import { CONTACT_EMAIL } from '../data/contact'; // adresse de contact (src/data/contact.ts)
 ---
 <Doc
   title="Mentions légales | Consignes"
@@ -30,7 +31,7 @@ import Doc from '../layouts/Doc.astro';
     <div><dt>Immatriculation</dt><dd>Registre national des entreprises (RNE)</dd></div>
     <div><dt>Code APE</dt><dd>62.09Z, autres activités informatiques</dd></div>
     <div><dt>Adresse</dt><dd>3 rue Ampère, 91300 Massy</dd></div>
-    <div><dt>E-mail</dt><dd><a href="mailto:contact@consign.es">contact@consign.es</a></dd></div>
+    <div><dt>E-mail</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
     <!-- Loïck facture la TVA (confirmé le 2026-12-02). Numéro calculé depuis le SIREN : le comparer à une facture. -->
     <div><dt>TVA intracommunautaire</dt><dd>FR91 887945657</dd></div>
     <div><dt>Directeur de la publication</dt><dd>Loïck Orville</dd></div>
@@ -75,6 +76,6 @@ import Doc from '../layouts/Doc.astro';
 
   <h2>Nous contacter</h2>
   <p>
-    Pour toute question sur ce site, écrivez à <a href="mailto:contact@consign.es">contact@consign.es</a>.
+    Pour toute question sur ce site, écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
   </p>
 </Doc>

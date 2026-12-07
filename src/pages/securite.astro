@@ -9,6 +9,7 @@
 // Deux fournisseurs de modèles branchés sur la passerelle : Mistral AI en direct, et Scaleway (modèles servis à Paris).
 // Contrairement aux pages légales, cette page est indexée par Google : c'est un argument de vente.
 import Doc from '../layouts/Doc.astro';
+import { CONTACT_EMAIL, RDV_URL } from '../data/contact'; // adresse de contact (src/data/contact.ts)
 import { securityBrief } from '../data/securite'; // les 5 points « En bref »
 
 // Trajet d'un document, en 4 étapes volontairement simples : [étape, notre engagement].
@@ -131,7 +132,7 @@ const steps = [
 
   <h2>Une question ?</h2>
   <p>
-    Votre DSI, votre DPO ou votre avocat veut en savoir plus : écrivez à <a href="mailto:contact@consign.es">contact@consign.es</a>, ou <a href="/#contact">prenons rendez-vous</a>.
+    Votre DSI, votre DPO ou votre avocat veut en savoir plus : écrivez à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, ou <a href={RDV_URL}>prenons rendez-vous</a>.
     Nous répondons point par point.
   </p>
 </Doc>

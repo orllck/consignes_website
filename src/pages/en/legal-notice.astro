@@ -3,6 +3,7 @@
 // Traduction de src/pages/mentions-legales.astro : toute modification de l'une se reporte dans l'autre.
 // En cas d'écart, la version française fait foi (dit en fin de page).
 import Doc from '../../layouts/Doc.astro';
+import { CONTACT_EMAIL } from '../../data/contact'; // adresse de contact (src/data/contact.ts)
 import { pages } from '../../i18n';
 ---
 <Doc
@@ -29,7 +30,7 @@ import { pages } from '../../i18n';
     <div><dt>Registration</dt><dd>French National Business Register (Registre national des entreprises, RNE)</dd></div>
     <div><dt>Activity code (APE)</dt><dd>62.09Z, other information technology activities</dd></div>
     <div><dt>Address</dt><dd>3 rue Ampère, 91300 Massy, France</dd></div>
-    <div><dt>Email</dt><dd><a href="mailto:contact@consign.es">contact@consign.es</a></dd></div>
+    <div><dt>Email</dt><dd><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></dd></div>
     <div><dt>EU VAT number</dt><dd>FR91 887945657</dd></div>
     <div><dt>Publication director</dt><dd>Loïck Orville</dd></div>
   </dl>
@@ -70,7 +71,7 @@ import { pages } from '../../i18n';
 
   <h2>Contact us</h2>
   <p>
-    For any question about this website, email <a href="mailto:contact@consign.es">contact@consign.es</a>.
+    For any question about this website, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
   </p>
   <p>
     This English version is provided for convenience. In case of any discrepancy, the <a href={pages.legal.fr} hreflang="fr">French version</a> prevails.

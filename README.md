@@ -8,8 +8,9 @@ Adresse en ligne : https://consign.es
 ## Où lire quoi
 
 - `src/pages/index.astro` : la page d'accueil, section par section, avec tous les textes.
-  En haut du fichier : lien de rendez-vous (`RDV_URL`), adresse e-mail (`CONTACT_EMAIL`), FAQ,
+  En haut du fichier : FAQ,
   agents par métier, étapes de la méthode, données pour Google.
+- `src/data/contact.ts` : lien de prise de rendez-vous (`RDV_URL`, Google Agenda) et adresse e-mail (`CONTACT_EMAIL`), lus par toutes les pages. Les changer ici seulement.
 - `src/layouts/Base.astro` : balises de la page (titre, description, partage sur LinkedIn et X, données pour Google).
 - `src/components/v2/` : les blocs du site.
   - `TeamsMarquee.astro` : les métiers, avec des exemples de tâches au survol.
