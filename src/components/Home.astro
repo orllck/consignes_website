@@ -211,8 +211,8 @@ const jsonLd = [
     // Logo « c. » (public/logo.png, 512 x 512) : Google peut l'afficher à côté du nom dans ses résultats
     logo: 'https://consign.es/logo.png',
     image: tr('https://consign.es/og-image.png', 'https://consign.es/og-image-en.png'),
-    description: tr("L'IA au travail, l'humain aux commandes : des agents IA dédiés aux tâches métier des entreprises. Les équipes corrigent, l'agent apprend, et rien ne part sans leur validation. Audit du métier, mise en place, connexion aux outils et formation inclus.",
-      'AI at work, humans in charge: AI agents dedicated to business tasks. Teams correct, the agent learns, and nothing goes out without their sign-off. Business audit, setup, tool integration and training included.'),
+    description: tr("L'IA au travail, l'humain aux commandes : des agents IA dédiés aux tâches métier des entreprises. L'agent prépare, les équipes jugent ; rien ne part sans leur accord, et l'agent n'apprend que les consignes qu'elles ont approuvées. Audit du métier, mise en place, connexion aux outils et formation inclus.",
+      'AI at work, humans in charge: AI agents dedicated to business tasks. The agent prepares, teams decide; nothing goes out without their sign-off, and the agent only learns the instructions they have approved. Business audit, setup, tool integration and training included.'),
     areaServed: 'FR',
     knowsLanguage: ['fr', 'en'],
     founder: { '@type': 'Person', name: 'Loïck Orville', jobTitle: 'AI Product Engineer', sameAs: ['https://www.linkedin.com/in/loickorville/'] },
@@ -243,8 +243,8 @@ const frictions = tr([
 ---
 <Base
   title={tr("Consignes | L'IA au travail, l'humain aux commandes", 'Consignes | AI at work, humans in charge')}
-  description={tr("Vos équipes corrigent, l'agent apprend, jusqu'à traiter vos documents comme votre meilleur collaborateur. On s'occupe de toute la technique.",
-    'Your team corrects, the agent learns, until the agent handles your documents like your best colleague. We take care of all the tech.')}
+  description={tr("L'agent prépare, vos équipes jugent. Rien ne part sans leur accord, et l'agent n'apprend que les consignes qu'elles ont approuvées. On s'occupe de toute la technique.",
+    'The agent prepares, your team decides. Nothing goes out without their sign-off, and the agent only learns the instructions they have approved. We take care of all the tech.')}
   jsonLd={jsonLd}
   lang={lang}
   page="home"
@@ -314,13 +314,14 @@ const frictions = tr([
             </li>
           ))}
         </ul>
-        {/* Promesse validée le 2026-11-26 (issue #1 du vault), juste sous le slogan.
+        {/* Promesse, juste sous le slogan (décision du 2026-12-07, issue #83 du vault ; remplace celle du 2026-11-26).
+             Elle montre le rôle de l'humain : il juge, rien ne part sans son accord, il approuve ce que l'agent apprend.
              La variante sans le mot « agent » est testée en prospection seulement, pas ici.
-             En anglais, « the agent » est répété exprès : jamais « it » pour désigner l'agent. */}
+             En anglais, « the agent » est écrit en toutes lettres : jamais « it » pour désigner l'agent. */}
         <p class="v2-sub">
-          {tr("Vos équipes corrigent, l'agent apprend, ", 'Your team corrects, the agent learns, ')}<br />
-          {tr('jusqu’à traiter vos documents comme votre meilleur collaborateur. ', 'until the agent handles your documents like your best colleague. ')}<br />
-          {tr('On s’occupe de toute la technique.', 'We take care of all the tech.')}
+          {tr("L'agent prépare, vos équipes jugent. Rien ne part sans leur accord, ", 'The agent prepares, your team decides. Nothing goes out without their sign-off, ')}<br />
+          {tr("et l'agent n'apprend que les consignes qu'elles ont approuvées. ", 'and the agent only learns the instructions they have approved. ')}<br />
+          {tr("On s'occupe de toute la technique.", 'We take care of all the tech.')}
         </p>
         <div class="v2-ctas">
           <a class="v2-btn v2-btn-dark v2-cta" href={rdvHref}>
