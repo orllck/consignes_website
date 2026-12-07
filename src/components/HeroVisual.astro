@@ -2,7 +2,8 @@
 // Visuel animé de l'en-tête : le cycle d'apprentissage d'un agent dédié à une
 // tâche. Cinq étapes autour de l'agent s'allument tour à tour : le document
 // arrive, l'agent remplit, l'équipe corrige, l'agent vérifie sur les documents
-// déjà validés, il retient.
+// déjà validés, un autre collègue que l'auteur approuve, puis la consigne s'applique
+// (une consigne n'est jamais approuvée par son auteur : issue #83 du vault).
 // À chaque nouveau tour, on change d'agent (factures, notes de frais, contrats,
 // baux, messages clients) : le visiteur comprend qu'il y a un agent par tâche.
 // Tout est en SVG et en CSS : aucun script. Les animations s'arrêtent si le
@@ -56,18 +57,24 @@ const steps = [
   { title: tr("L'agent remplit", 'The agent fills in'), sub: tr('toute la fiche, seul', 'the whole record, on its own') },
   { title: tr('Votre équipe corrige', 'Your team corrects'), sub: tr('avec son expertise métier', 'with its business expertise') },
   { title: tr("L'agent vérifie", 'The agent checks'), sub: 'valides', varySub: true },
-  { title: tr("L'agent retient", 'The agent remembers'), sub: tr('la consigne s’applique', 'the instruction applies') },
+  { title: tr('Un autre collègue approuve', 'A second colleague approves'), sub: tr("puis la consigne s'applique", 'then the instruction applies') },
 ];
 
 // Position de chaque étape : on part du haut et on tourne dans le sens horaire
+const W = 196; // taille d'une carte d'étape
+const H = 52;
+// L'étape 5 (« Un autre collègue approuve ») a un titre plus long : sa carte est plus large,
+// et s'agrandit vers la gauche (vers l'extérieur du cycle) pour ne pas toucher le rond du centre.
+const WIDE = 240;
 const placed = steps.map((s, i) => {
   const a = (-90 + i * 72) * (Math.PI / 180);
   // Les étapes 3 et 4 (en bas) sont écartées un peu plus, pour ne pas se toucher
   const dx = i === 2 ? 24 : i === 3 ? -24 : 0;
-  return { ...s, i, x: CX + R * Math.cos(a) + dx, y: CY + R * Math.sin(a) };
+  const x = CX + R * Math.cos(a) + dx;
+  const w = i === 4 ? WIDE : W;
+  // left = bord gauche de la carte ; le bord droit reste celui d'une carte normale
+  return { ...s, i, x, y: CY + R * Math.sin(a), w, left: x + W / 2 - w };
 });
-const W = 196; // taille d'une carte d'étape
-const H = 52;
 ---
 <div class="hv" aria-hidden="true" style={`--cycle:${CYCLE}s; --total:${TOTAL}s`}>
   <!-- Titre : le cas d'usage en cours (métier + icône), change avec l'agent -->
@@ -80,7 +87,8 @@ const H = 52;
       </div>
     ))}
   </div>
-  <svg viewBox="-10 -5 540 430" role="none">
+  {/* Zone de dessin élargie à gauche (-40 au lieu de -10) pour la carte 5, plus large */}
+  <svg viewBox="-40 -5 570 430" role="none">
     <defs>
       <pattern id="hv-dots" width="16" height="16" patternUnits="userSpaceOnUse">
         <circle cx="2" cy="2" r="1.1" fill="#0d0c0b" opacity=".11" />
@@ -125,27 +133,27 @@ const H = 52;
     <!-- Les cinq étapes : chacune s'allume à son tour -->
     {placed.map((p) => (
       <g class="hv-step" style={`--d:${(p.i * CYCLE) / 5}s`}>
-        <rect class="hv-step-bg" x={p.x - W / 2} y={p.y - H / 2} width={W} height={H} rx="12" />
-        <circle class="hv-step-num-bg" cx={p.x - W / 2 + 20} cy={p.y} r="11" />
-        <text class="hv-step-num" x={p.x - W / 2 + 20} y={p.y + 4} text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace">{p.i + 1}</text>
+        <rect class="hv-step-bg" x={p.left} y={p.y - H / 2} width={p.w} height={H} rx="12" />
+        <circle class="hv-step-num-bg" cx={p.left + 20} cy={p.y} r="11" />
+        <text class="hv-step-num" x={p.left + 20} y={p.y + 4} text-anchor="middle" font-size="11" font-family="IBM Plex Mono, monospace">{p.i + 1}</text>
 
         {/* Titre : fixe, ou un par agent */}
         {p.vary
           ? agents.map((ag, k) => (
               <g class="hv-var" data-k={k} style={`--k-delay:${agentDelay(k)}s`}>
-                <text class="hv-step-title" x={p.x - W / 2 + 38} y={p.y - 3} font-size="14" font-weight="600" font-family="Inter Tight, sans-serif">{ag.arrive}</text>
+                <text class="hv-step-title" x={p.left + 38} y={p.y - 3} font-size="14" font-weight="600" font-family="Inter Tight, sans-serif">{ag.arrive}</text>
               </g>
             ))
-          : <text class="hv-step-title" x={p.x - W / 2 + 38} y={p.y - 3} font-size="14" font-weight="600" font-family="Inter Tight, sans-serif">{p.title}</text>}
+          : <text class="hv-step-title" x={p.left + 38} y={p.y - 3} font-size="14" font-weight="600" font-family="Inter Tight, sans-serif">{p.title}</text>}
 
         {/* Sous-titre : fixe, ou un par agent */}
         {p.vary || p.varySub
           ? agents.map((ag, k) => (
               <g class="hv-var" data-k={k} style={`--k-delay:${agentDelay(k)}s`}>
-                <text class="hv-step-sub" x={p.x - W / 2 + 38} y={p.y + 15} font-size="11.5" font-family="Inter Tight, sans-serif">{p.vary ? ag.source : ag.valides}</text>
+                <text class="hv-step-sub" x={p.left + 38} y={p.y + 15} font-size="11.5" font-family="Inter Tight, sans-serif">{p.vary ? ag.source : ag.valides}</text>
               </g>
             ))
-          : <text class="hv-step-sub" x={p.x - W / 2 + 38} y={p.y + 15} font-size="11.5" font-family="Inter Tight, sans-serif">{p.sub}</text>}
+          : <text class="hv-step-sub" x={p.left + 38} y={p.y + 15} font-size="11.5" font-family="Inter Tight, sans-serif">{p.sub}</text>}
       </g>
     ))}
   </svg>
