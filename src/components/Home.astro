@@ -78,8 +78,8 @@ const faq = [
     items: [
       {
         q: tr('Comment l’agent apprend de nos corrections ?', 'How does the agent learn from our corrections?'),
-        r: tr("Chaque correction devient une consigne écrite. Avant de l'appliquer, l'agent la vérifie sur tous les documents que vos équipes ont déjà validés. Si un seul de ces documents changerait, la consigne est mise en attente et vous la précisez.",
-          'Every correction becomes a written instruction. Before applying it, the agent checks it against every document your team has already validated. If even one of those documents would change, the instruction is put on hold and you refine it.'),
+        r: tr("Chaque correction devient une consigne écrite. Avant de l'appliquer, l'agent la vérifie sur tous les documents que vos équipes ont déjà validés. Si un seul de ces documents changerait, la consigne est mise en attente et vous la précisez. Une fois vérifiée, la consigne est approuvée par une autre personne de votre équipe que celle qui l'a écrite.",
+          'Every correction becomes a written instruction. Before applying it, the agent checks it against every document your team has already validated. If even one of those documents would change, the instruction is put on hold and you refine it. Once checked, the instruction is approved by someone on your team other than the person who wrote it.'),
       },
       {
         q: tr("Et si l'agent se trompe ?", 'What if the agent makes a mistake?'),
@@ -409,13 +409,16 @@ const frictions = tr([
         <div>
           <h2>{tr("Chaque correction est vérifiée avant de s'appliquer.", 'Every correction is checked before it applies.')}</h2>
           <p class="v2-muted">
-            {tr("Quand votre équipe corrige l'agent, la correction devient une consigne. Avant de l'appliquer, l'agent la vérifie sur tous les documents déjà validés. Si un seul changerait, la consigne est mise en attente, et votre équipe la précise.",
-              'When your team corrects the agent, the correction becomes an instruction. Before applying it, the agent checks it against every document already validated. If even one would change, the instruction is put on hold and your team refines it.')}
+            {tr("Quand votre équipe corrige l'agent, la correction devient une consigne. Avant de l'appliquer, l'agent la vérifie sur tous les documents déjà validés. Si un seul changerait, la consigne est mise en attente, et votre équipe la précise. Une fois vérifiée, la consigne est approuvée par une autre personne de votre équipe que celle qui l'a écrite.",
+              'When your team corrects the agent, the correction becomes an instruction. Before applying it, the agent checks it against every document already validated. If even one would change, the instruction is put on hold and your team refines it. Once checked, the instruction is approved by someone on your team other than the person who wrote it.')}
           </p>
           <ul class="v2-checks">
             <li>{tr("L'agent sait déjà faire l'essentiel dès le premier jour", 'The agent handles the essentials from day one')}</li>
             <li>{tr("L'agent apprend de l'expertise de vos équipes", "The agent learns from your team's expertise")}</li>
-            <li>{tr('Ce qui était juste reste juste', 'What was right stays right')}</li>
+            {/* « L'humain aux commandes » (issue #83 du vault) : pas de promesse absolue (« reste juste »),
+                 et une consigne n'est jamais approuvée par son auteur (décision du 2026-12-05, issue #69) */}
+            <li>{tr('Chaque correction est testée sur tous les cas déjà validés', 'Every correction is tested against every case already validated')}</li>
+            <li>{tr("Aucune consigne ne s'applique sur la décision d'une seule personne", "No instruction applies on one person's say-so")}</li>
           </ul>
         </div>
         <div class="v2-visual"><HeroVisual lang={lang} /></div>
