@@ -278,7 +278,9 @@ const frictions = tr([
              Animation légère sur les icônes elles-mêmes, à tour de rôle : le crayon écrit,
              le rond Consignes pulse, la coche se dessine. -->
         <div class="v2-tiles v2-tiles-anim"><Tile kind="pen" /><Tile kind="consignes" /><Tile kind="check" /></div>
-        <h1>{tr('Des agents IA qui suivent ', 'AI agents that follow ')}<br />{tr('vos consignes', 'your instructions')}<span class="v2-dot">.</span> <span class="v2-mark">{tr('Et les retiennent', 'And remember them')}<span class="v2-dot">.</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 60 4, 120 12, 180 7 S 270 5, 297 8" /></svg></span></h1>
+        {/* Slogan (décision du 2026-12-07, issue #83 du vault) : l'IA fait le travail, l'humain décide.
+             Le trait rouge souligne la seconde moitié, celle de l'humain. */}
+        <h1>{tr("L'IA au travail,", 'AI at work,')}<br /> <span class="v2-mark">{tr("l'humain aux commandes", 'humans in charge')}<span class="v2-dot">.</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 60 4, 120 12, 180 7 S 270 5, 297 8" /></svg></span></h1>
         <!-- Engagements, présentés comme des badges (ce ne sont pas des certifications).
              Les deux derniers décrivent le service tel qu'il sera livré au premier client :
              ils doivent être vrais et prouvés avant toute mise en production (issue « Fiche sécurité »). -->
@@ -310,10 +312,13 @@ const frictions = tr([
             </li>
           ))}
         </ul>
+        {/* Promesse validée le 2026-11-26 (issue #1 du vault), juste sous le slogan.
+             La variante sans le mot « agent » est testée en prospection seulement, pas ici.
+             En anglais, « the agent » est répété exprès : jamais « it » pour désigner l'agent. */}
         <p class="v2-sub">
-          {tr('Un agent IA par tâche prépare le travail, vos équipes valident. ', 'One AI agent per task does the groundwork, your team signs off. ')}<br />
-          {tr("Chaque correction devient une consigne que l'agent retient, ", 'Every correction becomes an instruction the agent remembers, ')}<br />
-          {tr('sans défaire ce qui marchait déjà.', 'without undoing what already worked.')}
+          {tr("Vos équipes corrigent, l'agent apprend, ", 'Your team corrects, the agent learns, ')}<br />
+          {tr('jusqu’à traiter vos documents comme votre meilleur collaborateur. ', 'until the agent handles your documents like your best colleague. ')}<br />
+          {tr('On s’occupe de toute la technique.', 'We take care of all the tech.')}
         </p>
         <div class="v2-ctas">
           <a class="v2-btn v2-btn-dark v2-cta" href={rdvHref}>

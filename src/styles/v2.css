@@ -44,6 +44,10 @@ h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.05; }
 .v2-hero h1 { font-size: clamp(36px, 5.8vw, 66px); line-height: 1.04; }
 .v2-sub { color: var(--v2-text-2); font-size: clamp(17px, 2vw, 20px); margin: 28px auto 0; max-width: 780px; }
 @media (max-width: 640px) { .v2-hero h1 br, .v2-sub br { display: none; } }
+/* Sur téléphone, « l'humain aux commandes. » ne se coupe pas (trait rouge d'un seul tenant) :
+   on réduit le titre pour que cette ligne tienne dans la largeur de l'écran (issue #83).
+   11.2 = largeur de la ligne divisée par la taille de police, mesurée ; 32px = marges de .v2-wrap. */
+@media (max-width: 640px) { .v2-hero h1 { font-size: min(36px, calc((100vw - 32px) / 11.2)); } }
 
 /* Grand cadre produit gris qui contient la démo */
 .v2-frame { margin-top: clamp(48px, 8vw, 88px); background: var(--v2-gray); border-radius: 32px; padding: clamp(14px, 3vw, 40px); text-align: left; scroll-margin-top: 90px; }
@@ -411,7 +415,7 @@ html, body { overflow-x: clip; }
 .v2-gray .v2-eyebrow { color: #b4562f; }
 #tarif .v2-eyebrow { color: #b4562f; } /* fond blanc : le terracotta clair donnait 2,9 de contraste (issue #64) */
 
-/* Titre : « Et les retiennent. » souligné d'un trait rouge à main levée, qui se dessine une fois au chargement */
+/* Titre : « l'humain aux commandes. » souligné d'un trait rouge à main levée, qui se dessine une fois au chargement */
 .v2-mark { position: relative; display: inline-block; white-space: nowrap; }
 .v2-mark svg { position: absolute; left: -2%; bottom: -.12em; width: 104%; height: .22em; overflow: visible; }
 .v2-mark path { fill: none; stroke: #b8322a; stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: v2-underline .9s cubic-bezier(.6, 0, .3, 1) .5s forwards; }
