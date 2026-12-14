@@ -13,9 +13,9 @@ export const securityBrief = {
   ],
   en: [
     'Your data is never used to train any AI, neither ours nor a provider’s.',
-    'The AI never sees personal data: it is masked before anything is sent.',
-    'The engine is hosted wherever you decide; if you need it European, hosting in Europe and Mistral AI, a French company.',
-    'Your instructions and validated examples belong to you, and you can retrieve them at any time.',
+    'The AI never sees personal data, it is masked before anything is sent.',
+    'The engine is installed wherever you decide. If you need it European, hosting in Europe and Mistral AI, a French company.',
+    'Your instructions and validated examples stay with you, during and after the mission.',
     'A data processing agreement (Article 28 of the GDPR) puts all of this in writing.',
   ],
 };

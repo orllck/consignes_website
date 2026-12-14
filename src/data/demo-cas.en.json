@@ -7,7 +7,7 @@
       "equipe": "Accounting",
       "tache": "Purchase invoices",
       "documents": "your invoices",
-      "intro": "The agent reads an invoice from a German printer and fills in the accounting record on its own, foreign VAT and reverse charge included. What it can't guess is a habit specific to your company: your team points it out once.",
+      "intro": "The agent reads an invoice from a German printer and fills in the accounting record unaided, foreign VAT and reverse charge included. What the agent can't guess is a habit specific to your company, and your team points it out once.",
       "document": {
         "fichier": "facture-kessler-2026-0418.pdf",
         "titre": "Kessler Druck GmbH",
@@ -152,7 +152,7 @@
       "equipe": "Finance and HR",
       "tache": "Expense reports",
       "documents": "your expense reports",
-      "intro": "The agent reads a restaurant receipt and fills in the expense report on its own: amount, VAT, attendees. At your company, a meal with a client isn't filed like an ordinary meal: your team tells the agent once.",
+      "intro": "The agent reads a restaurant receipt and fills in the expense report unaided (amount, VAT, attendees). At your company, a meal with a client isn't filed like an ordinary meal, so your team tells the agent once.",
       "document": {
         "fichier": "ticket-brasserie-du-parc.jpg",
         "titre": "Brasserie du Parc",
@@ -283,7 +283,7 @@
       "equipe": "Legal",
       "tache": "Contract review",
       "documents": "your contracts",
-      "intro": "The agent reads a 30-page service contract and produces the summary sheet: term, notice period, renewal, liability. Your legal team has its own risk grid: it teaches it to the agent once.",
+      "intro": "The agent reads a 30-page service contract and produces the summary sheet (term, notice period, renewal, liability). Your legal team has its own risk grid and teaches it to the agent once.",
       "document": {
         "fichier": "contrat-prestation-nexalog.pdf",
         "titre": "Contrat de prestation de services",
@@ -408,7 +408,7 @@
       "equipe": "Real estate",
       "tache": "Lease tracking",
       "documents": "your leases",
-      "intro": "The agent reads a commercial lease and fills in the tracking sheet: rent, indexation, term, security deposit. Your team tracks key dates its own way: it tells the agent once.",
+      "intro": "The agent reads a commercial lease and fills in the tracking sheet (rent, indexation, term, security deposit). Your team tracks key dates its own way and tells the agent once.",
       "document": {
         "fichier": "bail-commercial-rue-merciere.pdf",
         "titre": "Bail commercial",
@@ -477,7 +477,7 @@
       "correction": {
         "champ_signale": "echeance",
         "agent_fait": "The agent picked out everything on its own, indexation included.",
-        "expertise": "Of all these dates, the one you track is the next possible exit: the end of the current three-year period, so you can decide in time whether to stay or leave.",
+        "expertise": "Of all these dates, the one you track is the next possible exit, meaning the end of the current three-year period, so you can decide in time whether to stay or leave.",
         "bouton": "Correct the key date",
         "champs": {
           "echeance": "31/03/2028, end of the 3-year period (notice before 30/09/2027)"
@@ -526,7 +526,7 @@
       "equipe": "Customer service",
       "tache": "Customer message triage",
       "documents": "your customer messages",
-      "intro": "The agent reads incoming messages, understands the request and prepares the record: customer, order, request type, urgency. Your customer service team has its own priorities: it teaches them to the agent once.",
+      "intro": "The agent reads incoming messages, understands the request and prepares the record (customer, order, request type, urgency). Your customer service team has its own priorities and teaches them to the agent once.",
       "document": {
         "fichier": "message-reçu-25-11-2026.eml",
         "titre": "Commande 4471, toujours rien",
