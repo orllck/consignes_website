@@ -560,3 +560,10 @@ html, body { overflow-x: clip; }
 .v2-eyebrow-left { text-align: left; }
 /* Preuves chiffrées sous la citation de Loïck */
 .v2-founder-proof { margin-top: 28px; font-size: 16px; }
+/* Preuves de Loïck : une icône par preuve à la place de la coche verte (demande de Loïck, 2026-12-14).
+   Tuile terracotta claire, icône au trait : mallette (parcours), immeuble (Parella), dossier validé (Nostrum Care). */
+.v2-founder-proof li { padding-left: 38px; }
+.v2-founder-proof li::before { width: 26px; height: 26px; top: -2px; border-radius: 8px; box-shadow: none; }
+.v2-founder-proof li:nth-child(1)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4562f' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='7' width='18' height='13' rx='2'/%3E%3Cpath d='M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2 M3 13h18'/%3E%3C/svg%3E") center / 62% no-repeat, rgba(180, 86, 47, .12); }
+.v2-founder-proof li:nth-child(2)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4562f' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21V5l8-2v18 M12 8l8 3v10 M2 21h20 M7 8h2 M7 12h2 M7 16h2 M15 14h2 M15 17h2'/%3E%3C/svg%3E") center / 62% no-repeat, rgba(180, 86, 47, .12); }
+.v2-founder-proof li:nth-child(3)::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b4562f' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 3h7l4 4v14H7z M14 3v4h4 M10 14l2 2 3.5-3.5'/%3E%3C/svg%3E") center / 62% no-repeat, rgba(180, 86, 47, .12); }
