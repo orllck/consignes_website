@@ -5,7 +5,8 @@
 // Modèle de mise en page : mobbin.com (titre centré avec des tuiles d'icônes,
 // grand cadre produit, grille de tuiles, sections alternées, appel final).
 // Version « Consignes, bagage de mission » (2026-12-14, plan-alignement-mission du vault) :
-// Loïck arrive en mission freelance avec son moteur d'agents, qui tourne dès le premier jour.
+// Loïck arrive en mission freelance avec son moteur d'agents déjà construit, qui accélère la mission
+// (promesse volontairement sobre : pas de « dès le premier jour », demande de Loïck du 2026-12-14).
 // Règles d'écriture : un seul prix (le TJM, section Travailler ensemble), langage métier, « je » pour Loïck,
 // « l'agent » en toutes lettres, aucun tiret cadratin.
 import Base from '../layouts/Base.astro';
@@ -43,8 +44,8 @@ const faq = [
     items: [
       {
         q: tr("Un freelance qui arrive avec son moteur, comment ça marche ?", 'A freelancer who brings their own engine: how does it work?'),
-        r: tr("Je rejoins votre équipe en freelance, au TJM. Consignes, mon moteur d'agents, est inclus : je l'installe le premier jour et nous nous en servons pour livrer vos tâches. Vous payez du temps de mission, pas un logiciel.",
-          'I join your team as a freelancer, at a day rate. Consignes, my agent engine, is included: I install it on day one and we use it to deliver your tasks. You pay for mission time, not for software.'),
+        r: tr("Je rejoins votre équipe en freelance, au TJM. Consignes, mon moteur d'agents, est inclus : je l'installe au démarrage et nous nous en servons pour livrer vos tâches. Vous payez du temps de mission, pas un logiciel.",
+          'I join your team as a freelancer, at a day rate. Consignes, my agent engine, is included: I install it at the start and we use it to deliver your tasks. You pay for mission time, not for software.'),
       },
       {
         q: tr('Faut-il une équipe technique chez nous ?', 'Do we need a technical team?'),
@@ -177,23 +178,23 @@ const agents = [
 // Chaque agent reçoit l'icône de son métier (même ordre que les cas de la démo)
 agents.forEach((a, i) => { (a as any).icon = demo.cas[i].icone; });
 
-// Section « Vos deux premières semaines » : le déroulé d'une mission, du premier jour à la fin.
-// Montre que le moteur tourne tout de suite : le cadrage se fait en construisant.
+// Section « Le déroulé d'une mission » : du démarrage à la fin, sans dates promises.
+// Montre qu'on ne part pas de zéro : la mise en place technique est déjà faite.
 // icon = tracé SVG de l'icône (trait, 24 x 24) ; parts = morceaux animés à part ; anim = nom de son animation (voir v2.css)
 const method = [
-  { anim: 'connexion', title: tr('Jour 1 : le moteur tourne', 'Day 1: the engine is running'),
-    text: tr("Installé là où vous le décidez, branché sur le modèle d'IA de votre choix. Pas de page blanche.",
-      'Installed wherever you decide, connected to the AI model of your choice. No blank page.'),
+  { anim: 'connexion', title: tr('Démarrage : pas de page blanche', 'Kick-off: no blank page'),
+    text: tr("Le moteur s'installe là où vous le décidez, sur le modèle d'IA de votre choix, pendant que je découvre votre contexte.",
+      'The engine is installed wherever you decide, on the AI model of your choice, while I get to know your context.'),
     icon: 'M9 7V3 M15 7V3 M6 7h12v4a6 6 0 0 1-12 0z M12 17v4' },
-  { anim: 'audit', title: tr('Jours 2 et 3 : un premier flow', 'Days 2 and 3: a first flow'),
+  { anim: 'audit', title: tr('Un premier flow sur vos documents', 'A first flow on your documents'),
     text: tr("Une tâche choisie avec l'équipe métier, une vingtaine de vrais documents, un premier résultat à juger.",
       'One task chosen with the business team, about twenty real documents, a first result to review.'),
     icon: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M16 16l4.5 4.5' },
-  { anim: 'etat', title: tr('Semaine 1 : les règles écrites', 'Week 1: the rules in writing'),
+  { anim: 'etat', title: tr('Les règles du métier écrites', 'The business rules in writing'),
     text: tr("Les corrections de l'équipe deviennent des consignes, chacune testée sur tous les cas déjà validés.",
       "The team's corrections become instructions, each one tested against every case already validated."),
     icon: 'M8 4h8v3H8z M6 5.5H5a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1 M8 12h8 M8 16h5' },
-  { anim: 'lancement', title: tr('Semaine 2 : une tâche livrée', 'Week 2: a task delivered'),
+  { anim: 'lancement', title: tr('Une première tâche livrée', 'A first task delivered'),
     text: tr("Branchée sur vos outils (messagerie, SharePoint, logiciel métier) et mesurée : temps gagné, part traitée sans correction.",
       'Connected to your tools (email, SharePoint, business software) and measured: time saved, share handled with no correction.'),
     icon: 'M4 7h16 M4 12h16 M4 17h16',
@@ -242,8 +243,8 @@ const jsonLd = [
     // Logo « c. » (public/logo.png, 512 x 512) : Google peut l'afficher à côté du nom dans ses résultats
     logo: 'https://consign.es/logo.png',
     image: tr('https://consign.es/og-image.png', 'https://consign.es/og-image-en.png'),
-    description: tr("Loïck Orville, freelance IA, arrive en mission avec Consignes, un moteur d'agents IA qui tourne dès le premier jour. Le flow est prêt (consignes, tests, rejeu), chaque brique s'adapte à la stack du client. L'agent prépare, les équipes jugent.",
-      'Loïck Orville, AI freelancer, joins missions with Consignes, an AI agent engine that runs from day one. The flow is ready (instructions, tests, replay), every building block adapts to the client stack. The agent prepares, teams decide.'),
+    description: tr("Loïck Orville, freelance IA, arrive en mission avec Consignes, un moteur d'agents IA déjà construit qui accélère la mission. Le flow est prêt (consignes, tests, rejeu), chaque brique s'adapte à la stack du client. L'agent prépare, les équipes jugent.",
+      'Loïck Orville, AI freelancer, joins missions with Consignes, an AI agent engine already built that speeds up the mission. The flow is ready (instructions, tests, replay), every building block adapts to the client stack. The agent prepares, teams decide.'),
     areaServed: 'FR',
     knowsLanguage: ['fr', 'en'],
     founder: { '@type': 'Person', name: 'Loïck Orville', jobTitle: tr('Product Builder IA & Automatisation', 'AI & Automation Product Builder'), sameAs: ['https://www.linkedin.com/in/loickorville/'] },
@@ -261,13 +262,13 @@ const jsonLd = [
 ];
 
 const frictions = tr([
-  { q: 'Deux semaines de cadrage, et toujours rien qui tourne.', p: "Le prestataire découvre le sujet, choisit ses outils, pose les bases. Le premier résultat arrive au bout d'un mois." },
+  { q: 'Des semaines de mise en place, et toujours rien qui tourne.', p: "Le prestataire découvre le sujet, choisit ses outils, pose les bases. Le premier résultat arrive au bout d'un mois." },
   { q: 'Le POC marchait en démo, pas en production.', p: "Sans tests ni rejeu, personne ne sait si l'agent tient sur les vrais documents." },
   { q: "Je l'ai corrigée, et la fois suivante elle s'est trompée ailleurs.", p: "Une consigne ajoutée pour un document en dérègle un autre, et personne ne le voit avant l'erreur." },
   { q: 'Le prestataire est parti, plus personne ne sait le modifier.', p: "Les réglages vivaient dans sa tête. Sans consignes écrites ni documentation, l'outil reste figé." },
   { q: "On est sur Claude, il voulait tout changer d'outil.", p: "Une architecture imposée par le prestataire, au lieu de s'adapter à votre stack." },
 ], [
-  { q: 'Two weeks of scoping, and still nothing running.', p: 'The contractor learns the subject, picks their tools, lays the groundwork. The first result shows up a month later.' },
+  { q: 'Weeks of set-up, and still nothing running.', p: 'The contractor learns the subject, picks their tools, lays the groundwork. The first result shows up a month later.' },
   { q: 'The POC worked in the demo, not in production.', p: 'Without tests or replay, nobody knows whether the agent holds up on real documents.' },
   { q: 'I corrected it, and next time it got something else wrong.', p: 'An instruction added for one document breaks another, and nobody notices until the mistake shows up.' },
   { q: 'The contractor left, and nobody knows how to change it.', p: 'The settings lived in their head. Without written instructions or documentation, the tool stays frozen.' },
@@ -275,9 +276,9 @@ const frictions = tr([
 ]);
 ---
 <Base
-  title={tr("Consignes | Des agents IA qui tournent dès le premier jour de mission", 'Consignes | AI agents running from day one of your mission')}
-  description={tr("Freelance IA, j'arrive en mission avec Consignes, un moteur d'agents déjà construit et testé. Premier jour : le moteur tourne. Deux semaines : une tâche livrée. Les outils s'adaptent à votre stack.",
-    'As an AI freelancer, I join your mission with Consignes, an agent engine already built and tested. Day one: the engine is running. Two weeks: a task delivered. The tools adapt to your stack.')}
+  title={tr("Consignes | Un moteur d'agents IA déjà construit, pour accélérer votre mission", 'Consignes | An AI agent engine already built, to speed up your mission')}
+  description={tr("Freelance IA, j'arrive en mission avec Consignes, un moteur d'agents déjà construit. On ne part pas de zéro, la mission va plus vite. Les outils s'adaptent à votre stack.",
+    "As an AI freelancer, I join your mission with Consignes, an agent engine already built. We don't start from scratch, so the mission moves faster. The tools adapt to your stack.")}
   jsonLd={jsonLd}
   lang={lang}
   page="home"
@@ -289,7 +290,7 @@ const frictions = tr([
         <a class="brand" href={pages.home[lang]}>consignes<i></i></a>
         <nav aria-label="Sections">
           <a href="#moteur">{tr('Le moteur', 'The engine')}</a>
-          <a href="#methode">{tr('Deux semaines', 'Two weeks')}</a>
+          <a href="#methode">{tr('La mission', 'The mission')}</a>
           <a href="#tarif">{tr('Travailler ensemble', 'Work together')}</a>
           <a href="#securite">{tr('Sécurité', 'Security')}</a>
           <a href="#faq">FAQ</a>
@@ -313,11 +314,11 @@ const frictions = tr([
              Animation légère sur les icônes elles-mêmes, à tour de rôle : le crayon écrit,
              le rond Consignes pulse, la coche se dessine. -->
         <div class="v2-tiles v2-tiles-anim"><Tile kind="pen" /><Tile kind="consignes" /><Tile kind="check" /></div>
-        {/* Promesse (2026-12-14, plan-alignement-mission du vault) : Loïck arrive en mission avec un moteur qui tourne.
+        {/* Promesse (2026-12-14, plan-alignement-mission du vault) : Loïck arrive en mission avec un moteur déjà construit.
              Même phrase que sa bannière LinkedIn. Le slogan « L'IA au travail, l'humain aux commandes »
-             reste celui de la marque (section du cycle, image de partage). Le trait rouge souligne le « premier jour ». */}
+             reste celui de la marque (section du cycle, image de partage). Le trait rouge souligne le bénéfice : accélérer la mission. */}
         <p class="v2-eyebrow">{tr('Freelance IA · Moteur Consignes inclus', 'AI freelancer · Consignes engine included')}</p>
-        <h1>{tr('Des agents IA qui tournent', 'AI agents running')}<br /> <span class="v2-mark">{tr('dès le premier jour de mission', 'from day one of your mission')}<span class="v2-dot">.</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 60 4, 120 12, 180 7 S 270 5, 297 8" /></svg></span></h1>
+        <h1>{tr("Un moteur d'agents IA déjà construit,", 'An AI agent engine already built,')}<br /> <span class="v2-mark">{tr('pour accélérer votre mission', 'to speed up your mission')}<span class="v2-dot">.</span><svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 9 C 60 4, 120 12, 180 7 S 270 5, 297 8" /></svg></span></h1>
         <!-- Engagements, présentés comme des badges (ce ne sont pas des certifications).
              Les deux derniers décrivent le service tel qu'il sera livré au premier client :
              ils doivent être vrais et prouvés avant toute mise en production (issue « Fiche sécurité »). -->
@@ -349,12 +350,12 @@ const frictions = tr([
             </li>
           ))}
         </ul>
-        {/* Sous-titre : qui (un freelance), avec quoi (un moteur déjà construit), le rythme (jour 1, semaine 2),
+        {/* Sous-titre : qui (un freelance), avec quoi (un moteur déjà construit), le bénéfice (on ne part pas de zéro),
              et le rôle de l'humain, gardé de la promesse du 2026-12-07.
              En anglais, « the agent » est écrit en toutes lettres : jamais « it » pour désigner l'agent. */}
         <p class="v2-sub">
-          {tr("Je rejoins votre mission avec Consignes, un moteur d'agents déjà construit et testé. ", 'I join your mission with Consignes, an agent engine already built and tested. ')}<br />
-          {tr('Premier jour : le moteur tourne chez vous. Deuxième semaine : une tâche livrée. ', 'Day one: the engine runs on your side. Week two: a task delivered. ')}<br />
+          {tr("Je rejoins votre mission avec Consignes, une architecture d'agents que j'ai construite. ", 'I join your mission with Consignes, an agent architecture I built. ')}<br />
+          {tr('On ne part pas de zéro : le temps de la mission va à votre métier et à vos tâches. ', "We don't start from scratch: mission time goes to your business and your tasks. ")}<br />
           {tr("Et vos équipes gardent la main : l'agent n'apprend que les consignes qu'elles approuvent.", 'And your team stays in control: the agent only learns the instructions they approve.')}
         </p>
         <div class="v2-ctas">
@@ -384,7 +385,7 @@ const frictions = tr([
     <section class="v2-section">
       <div class="v2-wrap">
         <h2 class="v2-statement">
-          {tr('Une mission IA commence souvent', 'An AI mission often starts')}<br />{tr('par deux semaines de cadrage.', 'with two weeks of scoping.')}
+          {tr('Une mission IA commence souvent', 'An AI mission often starts')}<br />{tr('par des semaines de mise en place.', 'with weeks of set-up.')}
           <span>{tr('Des ateliers, des slides, un POC.', 'Workshops, slides, a POC.')}<br />{tr('Puis un agent qui oublie ses corrections.', 'Then an agent that forgets its corrections.')}<br />{tr("Et quelqu'un finit par tout relire.", 'And someone ends up checking everything.')}</span>
           {/* Juron censuré « Suis les consignes, #@$%&! » retiré le 2026-12-14 (Loïck) : hors sujet pour une mission */}
         </h2>
@@ -428,7 +429,7 @@ const frictions = tr([
     <!-- 3. Un agent par tâche : grille de tuiles -->
     <section id="agents" class="v2-section v2-gray">
       <div class="v2-wrap">
-        <h2 class="v2-center">{tr('Ce que le moteur sait déjà faire,', 'What the engine can already do,')}<br />{tr('à adapter dès la première semaine.', 'ready to adapt in week one.')}</h2>
+        <h2 class="v2-center">{tr('Ce que le moteur sait déjà faire,', 'What the engine can already do,')}<br />{tr('à adapter à votre mission.', 'ready to adapt to your mission.')}</h2>
         <p class="v2-center v2-muted">{tr("Un agent par tâche. L'agent sait déjà lire vos documents et remplit seul l'essentiel. Vos équipes corrigent ce qui relève de leur expertise.", 'One agent per task. The agent already knows how to read your documents and fills in most of the work on its own. Your team corrects what calls for its expertise.')}</p>
         <div class="v2-bento">
           {agents.map((a) => (
@@ -468,7 +469,7 @@ const frictions = tr([
               'When your team corrects the agent, the correction becomes an instruction. Before applying it, the agent checks it against every document already validated. If even one would change, the instruction is put on hold and your team refines it. Once checked, the instruction is approved by someone on your team other than the person who wrote it.')}
           </p>
           <ul class="v2-checks">
-            <li>{tr("L'agent sait déjà faire l'essentiel dès le premier jour", 'The agent handles the essentials from day one')}</li>
+            <li>{tr("L'agent sait déjà lire vos documents avant d'être adapté", 'The agent can already read your documents before it is tailored')}</li>
             <li>{tr("L'agent apprend de l'expertise de vos équipes", "The agent learns from your team's expertise")}</li>
             {/* « L'humain aux commandes » (issue #83 du vault) : pas de promesse absolue (« reste juste »),
                  et une consigne n'est jamais approuvée par son auteur (décision du 2026-12-05, issue #69) */}
@@ -483,9 +484,9 @@ const frictions = tr([
     <!-- 5. Comment ça marche : le service complet, étape par étape (fond noir pour trancher) -->
     <section id="methode" class="v2-section v2-dark">
       <div class="v2-wrap">
-        <p class="v2-eyebrow">{tr('Vos deux premières semaines', 'Your first two weeks')}</p>
-        <h2 class="v2-center">{tr('Pas deux semaines de cadrage.', 'Not two weeks of scoping.')}<br />{tr('Deux semaines pour livrer.', 'Two weeks to deliver.')}</h2>
-        <p class="v2-center v2-muted">{tr("Le cadrage se fait en construisant : chaque échange avec le métier produit une consigne testée, pas une slide.", 'Scoping happens while building: every exchange with the business team produces a tested instruction, not a slide.')}</p>
+        <p class="v2-eyebrow">{tr("Le déroulé d'une mission", 'How a mission runs')}</p>
+        <h2 class="v2-center">{tr('Pas de page blanche.', 'No blank page.')}<br />{tr('Plus de temps pour livrer.', 'More time to deliver.')}</h2>
+        <p class="v2-center v2-muted">{tr("La mise en place technique est déjà faite. Le cadrage se fait en construisant : chaque échange avec le métier produit une consigne, pas une slide.", 'The technical set-up is already done. Scoping happens while building: every exchange with the business team produces an instruction, not a slide.')}</p>
         <ol class="v2-method">
           {method.map((m, i) => (
             <li class={`m-${m.anim}`} style={`--i:${i}`}>
@@ -514,7 +515,7 @@ const frictions = tr([
             <p class="v2-price-amount">{tr('800 € HT', '€800 excl. VAT')} <span>{tr('par jour', 'per day')}</span></p>
             <ul>
               <li>{tr("Consignes inclus pendant toute la mission, sans licence à payer", 'Consignes included for the whole mission, no licence to pay')}</li>
-              <li>{tr('Le moteur installé dès le premier jour, là où vous le décidez', 'The engine installed on day one, wherever you decide')}</li>
+              <li>{tr('Le moteur installé au démarrage, là où vous le décidez', 'The engine installed at kick-off, wherever you decide')}</li>
               <li>{tr('Vos tâches construites avec vos équipes, testées, mises en production', 'Your tasks built with your team, tested, put into production')}</li>
               <li>{tr('La documentation et la formation de vos équipes', 'Documentation and training for your team')}</li>
               {/* L'IA est payée par le client sur son propre compte (décision du 2026-12-02, issue #26) */}
@@ -635,7 +636,7 @@ const frictions = tr([
     <!-- 9. Appel final, centré -->
     <section id="contact" class="v2-section v2-final">
       <div class="v2-wrap">
-        <h2 class="v2-center">{tr('Votre prochaine mission IA', 'Your next AI mission')}<br />{tr('peut démarrer avec un moteur qui tourne.', 'can start with an engine that runs.')}</h2>
+        <h2 class="v2-center">{tr('Votre prochaine mission IA', 'Your next AI mission')}<br />{tr('peut démarrer avec un moteur déjà construit.', 'can start with an engine already built.')}</h2>
         <p class="v2-center v2-muted">{tr("Trente minutes pour parler de votre mission. Je vous dis franchement si le moteur peut aider, et sinon pourquoi.", "Thirty minutes to talk about your mission. I'll tell you honestly whether the engine can help, and if not, why.")}</p>
         <div class="v2-ctas">
           {/* Lien de rendez-vous (src/data/contact.ts) ; sans lien, le bouton ouvre un e-mail */}
