@@ -231,6 +231,24 @@ const bricks = [
     icon: 'M9 7V3 M15 7V3 M6 7h12v4a6 6 0 0 1-12 0z M12 17v4' },
 ];
 
+// Sites officiels des outils cités dans les briques : chaque nom devient un lien
+// (nouvel onglet). Demande de Loïck du 2026-12-14 sur la maquette.
+const toolLinks: Record<string, string> = {
+  'Claude': 'https://www.anthropic.com/claude',
+  'Mistral': 'https://mistral.ai',
+  'GPT': 'https://openai.com/api/',
+  'OpenRouter': 'https://openrouter.ai',
+  'LiteLLM': 'https://docs.litellm.ai',
+  'Docling': 'https://github.com/docling-project/docling',
+  'Unstructured': 'https://unstructured.io',
+  'SharePoint': 'https://www.microsoft.com/microsoft-365/sharepoint',
+  'Drive': 'https://www.google.com/drive/',
+};
+// Remplace chaque nom d'outil (mot entier) par un lien vers son site
+const linkTools = (text: string) => text.replace(
+  new RegExp('\\b(' + Object.keys(toolLinks).join('|') + ')\\b', 'g'),
+  (name) => `<a href="${toolLinks[name]}" target="_blank" rel="noopener">${name}</a>`);
+
 // Données structurées pour Google (schema.org) :
 // - le service : qui le propose, quoi, où ;
 // - la FAQ : Google peut afficher les questions et réponses directement dans ses résultats.
@@ -417,7 +435,7 @@ const frictions = tr([
               <div class="v2-card-text">
                 {/* Étiquette : le cœur fixe, ou une brique remplaçable */}
                 <p class="v2-card-tag">{b.fixed ? tr('Le cœur, fixe', 'The fixed core') : tr('Brique remplaçable', 'Swappable block')}</p>
-                <h3>{b.title}</h3><p>{b.text}</p>
+                <h3>{b.title}</h3><p set:html={linkTools(b.text)} />
               </div>
             </div>
           ))}
