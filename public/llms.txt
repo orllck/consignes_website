@@ -1,26 +1,27 @@
 # Consignes
 
-> L'IA au travail, l'humain aux commandes. Consignes met en place des agents IA dédiés aux tâches métier des entreprises (comptabilité, juridique, finance, ressources humaines, achats, logistique, etc.). L'agent prépare, vos équipes jugent. Rien ne part sans leur accord, et l'agent n'apprend que les consignes qu'elles ont approuvées. On s'occupe de toute la technique.
+> Un moteur d'agents IA déjà construit, pour accélérer votre projet IA. Loïck Orville, freelance IA (Product Builder IA & Automatisation), rejoint le projet IA de ses clients en apportant Consignes, une architecture d'agents IA qu'il a construite. On ne part pas de zéro, le temps de la mission va au métier et aux tâches du client.
 
-Un agent par tâche prépare le travail. Chaque correction des équipes devient une consigne, testée sur tous les cas déjà validés, puis approuvée par une autre personne que son auteur avant de s'appliquer.
+L'agent lit les documents (contrats, factures, baux, e-mails) et remplit la fiche attendue. Les experts du client corrigent. Chaque correction devient une consigne écrite, vérifiée sur tous les cas déjà validés avant d'être appliquée. Rien n'est écrit dans les outils du client sans validation.
 
-Service proposé par Loïck Orville, AI Product Engineer, depuis la France. Le site existe en français et en anglais.
+Chaque brique s'adapte à la stack du client, le modèle d'IA (Claude, Mistral, GPT), la passerelle, la lecture des documents (Docling, Unstructured) et les outils (SharePoint, Drive, messagerie). Le moteur s'installe là où le client le décide.
 
-Contact : loick@consign.es. Rendez-vous de 30 minutes en visio : https://calendar.app.google/9vYXsFohMq1EnA3u5
+Consignes est inclus pendant la mission. En fin de mission, tout reste chez le client, documenté. Le site existe en français et en anglais.
 
-Points clés :
-
-- Mise en place à partir de 3 420 € HT : étude de la tâche avec les équipes, savoir-faire mis par écrit (il appartient au client), connexion aux outils, mise au point sur les vrais documents, formation, mise en service.
-- Puis un abonnement mensuel : suivi de l'agent, support, évolutions, veille IA sur mesure. L'IA est payée directement par le client à son fournisseur, sans marge.
-- Démonstration gratuite avant signature, en direct sur les vrais documents du client, sous accord de confidentialité.
-- Données : IA européenne par défaut (Mistral AI), serveurs dans l'Union européenne, contrat de sous-traitance RGPD (article 28), aucun entraînement d'IA sur les documents des clients.
+Contact loick@consign.es. Rendez-vous de 30 minutes en visio https://calendar.app.google/9vYXsFohMq1EnA3u5
 
 ## Pages
 
-- [Accueil](https://consign.es/) : l'offre, les métiers couverts, la méthode, le tarif, la FAQ
-- [Fiche sécurité](https://consign.es/securite/) : trajet d'un document, ce que l'IA voit, hébergement, durées de conservation, garanties du contrat
-- [Home page (English)](https://consign.es/en/) : the same offer in English
+- [Accueil](https://consign.es/) : le moteur, la mission, les agents, des exemples, la FAQ
+- [Fiche sécurité](https://consign.es/securite/) : trajet d'un document, ce que l'IA voit, hébergement, durées de conservation
+- [Home page (English)](https://consign.es/en/) : the same page in English
 - [Security overview (English)](https://consign.es/en/security/)
+
+## Profils
+
+- [LinkedIn](https://www.linkedin.com/in/loickorville/)
+- [Malt](https://www.malt.fr/profile/loickorville)
+- [Collective](https://www.collective.work/profile/loick-orville-yco)
 
 ## Optional
 
