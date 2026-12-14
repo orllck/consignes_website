@@ -5,7 +5,7 @@
 // Lancer : node scripts/og-image.mjs   (nécessite Playwright et Chromium installés ;
 // Playwright global : NODE_PATH=$(npm root -g) node scripts/og-image.mjs)
 // Mise en page : les trois tuiles du haut de page (crayon, rond Consignes, coche),
-// le nom « consignes. », puis le slogan, seconde moitié soulignée du trait rouge du site.
+// le nom « consignes. », puis la promesse du site sur deux lignes, la seconde soulignée du trait rouge.
 // Pour changer le texte : modifier `texts` ci-dessous, relancer, vérifier les deux images.
 // require (et non import) : trouve aussi un Playwright installé globalement, via NODE_PATH
 import { createRequire } from 'node:module';
@@ -18,10 +18,11 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Polices intégrées dans la page (data:) : une page ouverte par setContent ne peut pas lire de fichier local
 const font = (f) => 'data:font/woff2;base64,' + readFileSync(path.join(root, 'public/fonts', f)).toString('base64');
 
-// Slogan (décision du 2026-12-07, issue #83 du vault) : [début, partie soulignée]
+// Promesse du site (titre de la page d'accueil, 2026-12-14) : [première ligne, seconde ligne soulignée]
+// Remplace le slogan « L'IA au travail, l'humain aux commandes » (2026-12-07), qui ne parlait pas de mission.
 const texts = {
-  fr: ["L'IA au travail,", "l'humain aux commandes."],
-  en: ['AI at work,', 'humans in charge.'],
+  fr: ["Un moteur d'agents IA déjà construit,", 'pour accélérer votre projet IA.'],
+  en: ['An AI agent engine already built,', 'to speed up your AI project.'],
 };
 
 const html = (lang) => `<!doctype html><html lang="${lang}"><head><meta charset="utf-8"><style>
@@ -39,9 +40,9 @@ body { width: 1200px; height: 630px; background: #fff; color: #0d0c0b; font-fami
 .con { background: #f3ece6; }
 .dot { width: 46%; height: 46%; border-radius: 50%; background: #b4562f; }
 .chk { background: linear-gradient(160deg, #46a06a, #2f7d4f); }
-.name { font-size: 150px; letter-spacing: -.045em; line-height: 1; margin-bottom: 37px; }
+.name { font-size: 132px; letter-spacing: -.045em; line-height: 1; margin-bottom: 34px; }
 .name i { font-style: normal; color: #b4562f; }
-.line { font-size: 40px; letter-spacing: -.02em; line-height: 1.2; }
+.line { font-size: 46px; letter-spacing: -.02em; line-height: 1.3; }
 /* Trait rouge à main levée : même tracé que .v2-mark dans src/styles/v2.css */
 .mark { position: relative; display: inline-block; }
 .mark svg { position: absolute; left: -2%; bottom: -.18em; width: 104%; height: .22em; overflow: visible; }
@@ -53,7 +54,7 @@ body { width: 1200px; height: 630px; background: #fff; color: #0d0c0b; font-fami
   <span class="tile chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </div>
 <div class="name">consignes<i>.</i></div>
-<div class="line">${texts[lang][0]} <span class="mark">${texts[lang][1]}<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M3 9 C 60 4, 120 12, 180 7 S 270 5, 297 8"/></svg></span></div>
+<div class="line">${texts[lang][0]}<br><span class="mark">${texts[lang][1]}<svg viewBox="0 0 300 14" preserveAspectRatio="none"><path d="M3 9 C 60 4, 120 12, 180 7 S 270 5, 297 8"/></svg></span></div>
 </body></html>`;
 
 const browser = await chromium.launch();
