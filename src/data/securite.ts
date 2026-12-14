@@ -7,14 +7,14 @@ export const securityBrief = {
   fr: [
     "Vos données ne servent à entraîner aucune IA, ni la nôtre, ni celle d'un fournisseur.",
     "L'IA ne voit pas les données personnelles : elles sont masquées avant l'envoi.",
-    'Tout est hébergé en Europe, avec une IA européenne par défaut : actuellement Mistral AI, une entreprise française.',
+    'Le moteur est hébergé là où vous le décidez ; pour une exigence européenne, hébergement en Europe et Mistral AI, une entreprise française.',
     'Vos consignes et exemples validés vous appartiennent, récupérables à tout moment.',
     'Un contrat de sous-traitance (article 28 du RGPD) écrit tout cela noir sur blanc.',
   ],
   en: [
     'Your data is never used to train any AI, neither ours nor a provider’s.',
     'The AI never sees personal data: it is masked before anything is sent.',
-    'Everything is hosted in Europe, with European AI by default: currently Mistral AI, a French company.',
+    'The engine is hosted wherever you decide; if you need it European, hosting in Europe and Mistral AI, a French company.',
     'Your instructions and validated examples belong to you, and you can retrieve them at any time.',
     'A data processing agreement (Article 28 of the GDPR) puts all of this in writing.',
   ],
