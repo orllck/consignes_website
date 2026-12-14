@@ -44,7 +44,7 @@ const faq = [
     items: [
       {
         q: tr("Un freelance qui arrive avec son moteur, comment ça marche ?", 'A freelancer who brings their own engine: how does it work?'),
-        r: tr("Je rejoins votre équipe en freelance, au TJM. Consignes, mon moteur d'agents, est inclus : je l'installe au démarrage et nous nous en servons pour livrer vos tâches. Vous payez du temps de mission, pas un logiciel.",
+        r: tr("Je rejoins votre équipe en freelance, au TJM. Consignes, mon moteur d'agents, est inclus. Je l'installe au démarrage et nous nous en servons pour livrer vos tâches. Vous payez du temps de mission, pas un logiciel.",
           'I join your team as a freelancer, at a day rate. Consignes, my agent engine, is included: I install it at the start and we use it to deliver your tasks. You pay for mission time, not for software.'),
       },
       {
@@ -64,12 +64,12 @@ const faq = [
     items: [
       {
         q: tr('Et si nous utilisons déjà Claude, OpenAI ou un autre outil ?', 'What if we already use Claude, OpenAI or another tool?'),
-        r: tr("Tant mieux. Chaque brique du moteur se remplace : le modèle d'IA, la passerelle, la lecture des documents, les connecteurs. Le moteur s'adapte à votre stack, pas l'inverse.",
+        r: tr("Tant mieux. Chaque brique du moteur se remplace, qu'il s'agisse du modèle d'IA, de la passerelle, de la lecture des documents ou des connecteurs. Le moteur s'adapte à votre stack, pas l'inverse.",
           'All the better. Every building block of the engine can be swapped: the AI model, the gateway, the document parser, the connectors. The engine adapts to your stack, not the other way round.'),
       },
       {
         q: tr('Où tourne le moteur ?', 'Where does the engine run?'),
-        r: tr("Là où vous le décidez : votre cloud, votre serveur, ou un serveur en Europe. Pour une exigence 100 % européenne : Mistral AI, une entreprise française, et un hébergement en Europe.",
+        r: tr("Là où vous le décidez, dans votre cloud, sur votre serveur ou sur un serveur en Europe. Pour une exigence 100 % européenne, Mistral AI (une entreprise française) et un hébergement en Europe.",
           'Wherever you decide: your cloud, your server, or a server in Europe. If you need it 100% European: Mistral AI, a French company, and hosting in Europe.'),
       },
       {
@@ -94,7 +94,7 @@ const faq = [
       },
       {
         q: tr('Combien de documents faut-il pour démarrer ?', 'How many documents do we need to get started?'),
-        r: tr("Une vingtaine de vrais documents, avec ce que vous attendez en sortie. Dès le départ, l'agent sait lire une facture ou un contrat : ces exemples servent à transmettre à l'agent l'expertise de vos équipes.",
+        r: tr("Une vingtaine de vrais documents, avec ce que vous attendez en sortie. Dès le départ, l'agent sait lire une facture ou un contrat. Ces exemples servent à transmettre à l'agent l'expertise de vos équipes.",
           'About twenty real documents, along with the output you expect. The agent can read an invoice or a contract from day one: these examples are how your team passes its expertise on to the agent.'),
       },
     ],
@@ -109,7 +109,7 @@ const faq = [
       },
       {
         q: tr('Que se passe-t-il à la fin de la mission ?', 'What happens when the mission ends?'),
-        r: tr("Tout reste chez vous : le moteur installé, les consignes, les exemples validés, l'historique des corrections et la documentation. Si vous continuez à utiliser le moteur sans moi, une licence l'encadre. Si vous arrêtez, je supprime ce que je détiens et vous le confirme par écrit.",
+        r: tr("Tout reste chez vous (le moteur installé, les consignes, les exemples validés, l'historique des corrections et la documentation). Si vous continuez à utiliser le moteur sans moi, une licence l'encadre. Si vous arrêtez, je supprime ce que je détiens et vous le confirme par écrit.",
           'Everything stays with you: the installed engine, the instructions, the validated examples, the history of corrections and the documentation. If you keep using the engine without me, a licence covers it. If you stop, I delete what I hold and confirm it in writing.'),
       },
     ],
@@ -195,15 +195,15 @@ const method = [
       "The team's corrections become instructions, each one tested against every case already validated."),
     icon: 'M8 4h8v3H8z M6 5.5H5a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1 M8 12h8 M8 16h5' },
   { anim: 'lancement', title: tr('Une première tâche livrée', 'A first task delivered'),
-    text: tr("Branchée sur vos outils (messagerie, SharePoint, logiciel métier) et mesurée : temps gagné, part traitée sans correction.",
+    text: tr("Branchée sur vos outils (messagerie, SharePoint, logiciel métier) et mesurée en temps gagné et en part traitée sans correction.",
       'Connected to your tools (email, SharePoint, business software) and measured: time saved, share handled with no correction.'),
     icon: 'M4 7h16 M4 12h16 M4 17h16',
     parts: [{ cls: 'm-knob m-knob-1', d: 'M9 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' }, { cls: 'm-knob m-knob-2', d: 'M15 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' }, { cls: 'm-knob m-knob-3', d: 'M7 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z' }] },
-  { anim: 'agent', title: tr('Ensuite : les tâches suivantes', 'Then: the next tasks'),
-    text: tr("La tâche suivante réutilise le même moteur et les mêmes contrôles : elle va plus vite.",
+  { anim: 'agent', title: tr('Ensuite, les tâches suivantes', 'Then: the next tasks'),
+    text: tr("La tâche suivante réutilise le même moteur et les mêmes contrôles, elle va donc plus vite.",
       'The next task reuses the same engine and the same checks: it goes faster.'),
     icon: 'M4 6h10 M4 12h7 M4 18h10 M16 10l2.5 2.5L23 8' },
-  { anim: 'formation', title: tr('Fin de mission : tout reste chez vous', 'End of the mission: everything stays with you'),
+  { anim: 'formation', title: tr('Fin de mission, tout reste chez vous', 'End of the mission: everything stays with you'),
     text: tr("Moteur, consignes, cas de test et documentation. Vos équipes sont formées pour garder la main.",
       'Engine, instructions, test cases and documentation. Your team is trained to stay in control.'),
     icon: 'M3 9l9-4 9 4-9 4z M7 11v4c0 1.5 2.5 3 5 3s5-1.5 5-3v-4',
@@ -222,11 +222,11 @@ const bricks = [
       'Claude, Mistral, GPT or an open-source model, called directly or through OpenRouter or LiteLLM.'),
     icon: 'M12 3l8 4.5v9L12 21l-8-4.5v-9z M12 12l8-4.5 M12 12v9 M12 12L4 7.5' },
   { title: tr('La lecture des documents', 'Document parsing'),
-    text: tr('PDF, scans, e-mails, Word, Excel : Docling, Unstructured ou la reconnaissance de texte qui convient.',
+    text: tr('PDF, scans, e-mails, Word, Excel, lus avec Docling, Unstructured ou la reconnaissance de texte qui convient.',
       'PDFs, scans, emails, Word, Excel: Docling, Unstructured or whichever text recognition fits.'),
     icon: 'M7 3h7l4 4v14H7z M14 3v4h4 M10 12h5 M10 16h5' },
   { title: tr('Vos outils', 'Your tools'),
-    text: tr('Messagerie, SharePoint, Drive, logiciel métier : le moteur lit et écrit là où vos équipes travaillent.',
+    text: tr('Messagerie, SharePoint, Drive, logiciel métier. Le moteur lit et écrit là où vos équipes travaillent.',
       'Email, SharePoint, Drive, business software: the engine reads and writes where your team works.'),
     icon: 'M9 7V3 M15 7V3 M6 7h12v4a6 6 0 0 1-12 0z M12 17v4' },
 ];
@@ -342,16 +342,16 @@ const frictions = tr([
         <ul class="v2-badges" aria-label={tr('Nos engagements', 'Our commitments')}>
           {[
             { label: tr('Contrat RGPD', 'GDPR agreement'), theme: 'rgpd',
-              tip: tr("Un contrat de sous-traitance (article 28 du RGPD) encadre vos données : à quoi elles servent, comment elles sont protégées, et leur effacement en fin de contrat.",
+              tip: tr("Un contrat de sous-traitance (article 28 du RGPD) encadre l'usage de vos données, leur protection et leur effacement en fin de contrat.",
                 'A data processing agreement (Article 28 of the GDPR) governs your data: what it is used for, how it is protected, and how it is erased when the contract ends.') },
             { label: tr('Votre modèle d’IA', 'Your AI model'), theme: 'mistral',
-              tip: tr("Claude, Mistral, GPT ou un modèle open source : l'agent utilise celui que vous avez déjà, ou celui qui convient.",
+              tip: tr("Claude, Mistral, GPT ou un modèle open source. L'agent utilise celui que vous avez déjà, ou celui qui convient.",
                 'Claude, Mistral, GPT or an open-source model: the agent uses the one you already have, or the one that fits.') },
             { label: tr('100 % européen possible', '100% European if needed'), theme: 'europe',
-              tip: tr("Si vous l'exigez : Mistral AI, une entreprise française, et un hébergement dans l'Union européenne.",
+              tip: tr("Si vous l'exigez, Mistral AI (une entreprise française) et un hébergement dans l'Union européenne.",
                 'If you require it: Mistral AI, a French company, and hosting in the European Union.') },
             { label: tr('Sans dépendance', 'No lock-in'), theme: 'access',
-              tip: tr("Moteur installé, consignes, exemples validés, historique des corrections et documentation : tout reste chez vous à la fin de la mission.",
+              tip: tr("Moteur installé, consignes, exemples validés, historique des corrections et documentation restent chez vous à la fin de la mission.",
                 'Installed engine, instructions, validated examples, history of corrections and documentation: everything stays with you when the mission ends.') },
           ].map((b) => (
             <li class={`v2-badge v2-badge-${b.theme}`} tabindex="0">
@@ -427,7 +427,7 @@ const frictions = tr([
       <div class="v2-wrap">
         <p class="v2-eyebrow">{tr('Le moteur', 'The engine')}</p>
         <h2 class="v2-center">{tr('Je maîtrise le flow.', 'I own the flow.')}<br />{tr("Les briques s'adaptent à votre stack.", 'The building blocks adapt to your stack.')}</h2>
-        <p class="v2-center v2-muted">{tr("Faire progresser un agent avec les corrections du métier, c'est toujours le même mécanisme. Inutile de le reconstruire à chaque mission : je l'ai déjà construit, c'est le cœur de Consignes. Autour, chaque brique se remplace, selon vos outils, vos contrats et vos contraintes.", "Improving an agent with the business team's corrections always takes the same mechanism. No need to rebuild it for every mission: I have already built it, it is the core of Consignes. Around it, every building block can be swapped to match your tools, your contracts and your constraints.")}</p>
+        <p class="v2-center v2-muted">{tr("Faire progresser un agent avec les corrections du métier, c'est toujours le même mécanisme. Inutile de le reconstruire à chaque mission, je l'ai déjà construit. C'est le cœur de Consignes. Autour, chaque brique se remplace, selon vos outils, vos contrats et vos contraintes.", "Improving an agent with the business team's corrections always takes the same mechanism. No need to rebuild it for every mission: I have already built it, it is the core of Consignes. Around it, every building block can be swapped to match your tools, your contracts and your constraints.")}</p>
         <div class="v2-grid4">
           {bricks.map((b) => (
             <div class={`v2-card${b.fixed ? ' v2-card-core' : ''}`}>
@@ -461,7 +461,7 @@ const frictions = tr([
             <span class="v2-tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14 M5 12h14" /></svg></span>
             <div class="v2-tile-head"><strong>{tr('Votre agent', 'Your agent')}</strong><span>{tr('À définir ensemble', 'Defined together')}</span></div>
             <div class="v2-tile-body v2-tile-cta">
-              <p>{tr("Bons de commande, dossiers clients, tickets, sinistres : si quelqu'un relit déjà ces documents chez vous, le moteur peut s'en charger.", 'Purchase orders, client files, tickets, claims: if someone at your company already reviews these documents, the engine can take them on.')}</p>
+              <p>{tr("Bons de commande, dossiers clients, tickets, sinistres. Si quelqu'un relit déjà ces documents chez vous, le moteur peut s'en charger.", 'Purchase orders, client files, tickets, claims: if someone at your company already reviews these documents, the engine can take them on.')}</p>
               <a class="v2-btn v2-btn-light v2-cta" href={rdvHref}>
                 {/* Même survol que les autres boutons de rendez-vous : photo, texte qui change, icône visio */}
                 <img class="v2-cta-face" src="/photo-loick-portrait.webp" alt="" width="28" height="28" />
@@ -503,7 +503,7 @@ const frictions = tr([
       <div class="v2-wrap">
         <p class="v2-eyebrow">{tr("Le déroulé d'une mission", 'How a mission runs')}</p>
         <h2 class="v2-center">{tr('Pas de page blanche.', 'No blank page.')}<br />{tr('Plus de temps pour livrer.', 'More time to deliver.')}</h2>
-        <p class="v2-center v2-muted">{tr("La mise en place technique est déjà faite. Le cadrage se fait en construisant : chaque échange avec le métier produit une consigne, pas une slide.", 'The technical set-up is already done. Scoping happens while building: every exchange with the business team produces an instruction, not a slide.')}</p>
+        <p class="v2-center v2-muted">{tr("La mise en place technique est déjà faite. Le cadrage se fait en construisant. Chaque échange avec le métier produit une consigne, pas une slide.", 'The technical set-up is already done. Scoping happens while building: every exchange with the business team produces an instruction, not a slide.')}</p>
         <ol class="v2-method">
           {method.map((m, i) => (
             <li class={`m-${m.anim}`} style={`--i:${i}`}>
@@ -529,7 +529,7 @@ const frictions = tr([
         <p class="v2-eyebrow">{tr('Sécurité', 'Security')}</p>
         <h2 class="v2-center">{tr('Vos documents restent les vôtres.', 'Your documents stay yours.')}</h2>
         <div class="v2-grid4">
-          <div class="v2-card"><div class="v2-card-art"><span class="sec-icon sec-eu"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sec-ring"><path class="sec-star" style="--s:0" d="M12.00 1.60 L12.56 3.03 L14.09 3.12 L12.90 4.09 L13.29 5.58 L12.00 4.75 L10.71 5.58 L11.10 4.09 L9.91 3.12 L11.44 3.03z"/><path class="sec-star" style="--s:1" d="M16.10 2.70 L16.66 4.13 L18.19 4.22 L17.00 5.19 L17.39 6.68 L16.10 5.85 L14.81 6.68 L15.20 5.19 L14.01 4.22 L15.54 4.13z"/><path class="sec-star" style="--s:2" d="M19.10 5.70 L19.66 7.13 L21.19 7.22 L20.00 8.19 L20.39 9.68 L19.10 8.85 L17.81 9.68 L18.20 8.19 L17.01 7.22 L18.54 7.13z"/><path class="sec-star" style="--s:3" d="M20.20 9.80 L20.76 11.23 L22.29 11.32 L21.10 12.29 L21.49 13.78 L20.20 12.95 L18.91 13.78 L19.30 12.29 L18.11 11.32 L19.64 11.23z"/><path class="sec-star" style="--s:4" d="M19.10 13.90 L19.66 15.33 L21.19 15.42 L20.00 16.39 L20.39 17.88 L19.10 17.05 L17.81 17.88 L18.20 16.39 L17.01 15.42 L18.54 15.33z"/><path class="sec-star" style="--s:5" d="M16.10 16.90 L16.66 18.33 L18.19 18.42 L17.00 19.39 L17.39 20.88 L16.10 20.05 L14.81 20.88 L15.20 19.39 L14.01 18.42 L15.54 18.33z"/><path class="sec-star" style="--s:6" d="M12.00 18.00 L12.56 19.43 L14.09 19.52 L12.90 20.49 L13.29 21.98 L12.00 21.15 L10.71 21.98 L11.10 20.49 L9.91 19.52 L11.44 19.43z"/><path class="sec-star" style="--s:7" d="M7.90 16.90 L8.46 18.33 L9.99 18.42 L8.80 19.39 L9.19 20.88 L7.90 20.05 L6.61 20.88 L7.00 19.39 L5.81 18.42 L7.34 18.33z"/><path class="sec-star" style="--s:8" d="M4.90 13.90 L5.46 15.33 L6.99 15.42 L5.80 16.39 L6.19 17.88 L4.90 17.05 L3.61 17.88 L4.00 16.39 L2.81 15.42 L4.34 15.33z"/><path class="sec-star" style="--s:9" d="M3.80 9.80 L4.36 11.23 L5.89 11.32 L4.70 12.29 L5.09 13.78 L3.80 12.95 L2.51 13.78 L2.90 12.29 L1.71 11.32 L3.24 11.23z"/><path class="sec-star" style="--s:10" d="M4.90 5.70 L5.46 7.13 L6.99 7.22 L5.80 8.19 L6.19 9.68 L4.90 8.85 L3.61 9.68 L4.00 8.19 L2.81 7.22 L4.34 7.13z"/><path class="sec-star" style="--s:11" d="M7.90 2.70 L8.46 4.13 L9.99 4.22 L8.80 5.19 L9.19 6.68 L7.90 5.85 L6.61 6.68 L7.00 5.19 L5.81 4.22 L7.34 4.13z"/></g></svg></span></div><div class="v2-card-text"><h3>{tr('Européen si vous le voulez', 'European if you want it')}</h3><p>{tr("Pour une exigence européenne : Mistral AI, une entreprise française, et un hébergement en Europe. Sinon, le modèle que vous utilisez déjà.", 'If you need it European: Mistral AI, a French company, and hosting in Europe. Otherwise, the model you already use.')}</p></div></div>
+          <div class="v2-card"><div class="v2-card-art"><span class="sec-icon sec-eu"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sec-ring"><path class="sec-star" style="--s:0" d="M12.00 1.60 L12.56 3.03 L14.09 3.12 L12.90 4.09 L13.29 5.58 L12.00 4.75 L10.71 5.58 L11.10 4.09 L9.91 3.12 L11.44 3.03z"/><path class="sec-star" style="--s:1" d="M16.10 2.70 L16.66 4.13 L18.19 4.22 L17.00 5.19 L17.39 6.68 L16.10 5.85 L14.81 6.68 L15.20 5.19 L14.01 4.22 L15.54 4.13z"/><path class="sec-star" style="--s:2" d="M19.10 5.70 L19.66 7.13 L21.19 7.22 L20.00 8.19 L20.39 9.68 L19.10 8.85 L17.81 9.68 L18.20 8.19 L17.01 7.22 L18.54 7.13z"/><path class="sec-star" style="--s:3" d="M20.20 9.80 L20.76 11.23 L22.29 11.32 L21.10 12.29 L21.49 13.78 L20.20 12.95 L18.91 13.78 L19.30 12.29 L18.11 11.32 L19.64 11.23z"/><path class="sec-star" style="--s:4" d="M19.10 13.90 L19.66 15.33 L21.19 15.42 L20.00 16.39 L20.39 17.88 L19.10 17.05 L17.81 17.88 L18.20 16.39 L17.01 15.42 L18.54 15.33z"/><path class="sec-star" style="--s:5" d="M16.10 16.90 L16.66 18.33 L18.19 18.42 L17.00 19.39 L17.39 20.88 L16.10 20.05 L14.81 20.88 L15.20 19.39 L14.01 18.42 L15.54 18.33z"/><path class="sec-star" style="--s:6" d="M12.00 18.00 L12.56 19.43 L14.09 19.52 L12.90 20.49 L13.29 21.98 L12.00 21.15 L10.71 21.98 L11.10 20.49 L9.91 19.52 L11.44 19.43z"/><path class="sec-star" style="--s:7" d="M7.90 16.90 L8.46 18.33 L9.99 18.42 L8.80 19.39 L9.19 20.88 L7.90 20.05 L6.61 20.88 L7.00 19.39 L5.81 18.42 L7.34 18.33z"/><path class="sec-star" style="--s:8" d="M4.90 13.90 L5.46 15.33 L6.99 15.42 L5.80 16.39 L6.19 17.88 L4.90 17.05 L3.61 17.88 L4.00 16.39 L2.81 15.42 L4.34 15.33z"/><path class="sec-star" style="--s:9" d="M3.80 9.80 L4.36 11.23 L5.89 11.32 L4.70 12.29 L5.09 13.78 L3.80 12.95 L2.51 13.78 L2.90 12.29 L1.71 11.32 L3.24 11.23z"/><path class="sec-star" style="--s:10" d="M4.90 5.70 L5.46 7.13 L6.99 7.22 L5.80 8.19 L6.19 9.68 L4.90 8.85 L3.61 9.68 L4.00 8.19 L2.81 7.22 L4.34 7.13z"/><path class="sec-star" style="--s:11" d="M7.90 2.70 L8.46 4.13 L9.99 4.22 L8.80 5.19 L9.19 6.68 L7.90 5.85 L6.61 6.68 L7.00 5.19 L5.81 4.22 L7.34 4.13z"/></g></svg></span></div><div class="v2-card-text"><h3>{tr('Européen si vous le voulez', 'European if you want it')}</h3><p>{tr("Pour une exigence européenne, Mistral AI (une entreprise française) et un hébergement en Europe. Sinon, le modèle que vous utilisez déjà.", 'If you need it European: Mistral AI, a French company, and hosting in Europe. Otherwise, the model you already use.')}</p></div></div>
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3 M15 3v3 M9 18v3 M15 18v3 M3 9h3 M3 15h3 M18 9h3 M18 15h3"/><path class="sec-strike" pathLength="1" d="M4 4l16 16"/></svg></span></div><div class="v2-card-text"><h3>{tr('Aucun entraînement', 'No training')}</h3><p>{tr("Vos documents ne servent pas à entraîner l'IA. Ils sont utilisés uniquement pour traiter votre tâche, et ne sont jamais partagés avec d'autres clients.", 'Your documents are never used to train AI. They are used only to process your task, and never shared with other clients.')}</p></div></div>
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="15" rx="2.5"/><path d="M6.5 18.5v2 M17.5 18.5v2 M3.5 8h1.5 M3.5 14h1.5"/><g class="sec-dial"><circle cx="13" cy="11" r="3.5"/><path d="M13 7.5v1.6 M13 12.9v1.6 M9.5 11h1.6 M14.9 11h1.6"/></g></svg></span></div><div class="v2-card-text"><h3>{tr('Vos fichiers chez vous', 'Your files stay with you')}</h3><p>{tr("Le moteur lit vos documents là où ils sont rangés et ne conserve pas les fichiers d'origine.", "The engine reads your documents where they're stored and doesn't keep the original files.")}</p></div></div>
           <div class="v2-card"><div class="v2-card-art"><span class="sec-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sec-arrow" d="M12 3.5v11 M7.5 10l4.5 4.5 4.5-4.5"/><path class="sec-tray" d="M4 15.5v2.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2.5"/></svg></span></div><div class="v2-card-text"><h3>{tr('Tout vous appartient', 'Everything belongs to you')}</h3><p>{tr('Les consignes, les exemples validés et la documentation sont à vous, pendant et après la mission.', 'The instructions, validated examples and documentation are yours, during and after the mission.')}</p></div></div>
@@ -560,8 +560,8 @@ const frictions = tr([
         {/* Preuves chiffrées (chiffres donnés par Loïck le 2026-12-13, profil du vault) */}
         <ul class="v2-checks v2-founder-proof">
           <li>{tr('10 ans de product management', '10 years of product management')}</li>
-          <li>{tr('Immobilier : environ 4 h gagnées par fiche de bail, 200 fiches immeubles produites en 30 min', 'Real estate: about 4 hours saved per lease summary, 200 building sheets produced in 30 minutes')}</li>
-          <li>{tr('Assurance : dossiers traités 70 % plus vite', 'Insurance: files processed 70% faster')}</li>
+          <li>{tr('En immobilier, environ 4 h gagnées par fiche de bail et 200 fiches immeubles produites en 30 min', 'Real estate: about 4 hours saved per lease summary, 200 building sheets produced in 30 minutes')}</li>
+          <li>{tr('En assurance, dossiers traités 70 % plus vite', 'Insurance: files processed 70% faster')}</li>
         </ul>
         <div class="v2-founder-who">
           <img src="/photo-loick-portrait.webp" alt={tr('Loïck Orville, Product Builder IA et Automatisation', 'Loïck Orville, AI and Automation Product Builder')} width="56" height="56" loading="lazy" />

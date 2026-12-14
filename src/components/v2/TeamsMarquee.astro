@@ -168,7 +168,7 @@ const art: Record<string, Part[]> = {
         {/* div et non span : l'infobulle contient une liste <ul>, interdite dans un span (issue #65) */}
         <div class="v2-tip tm-tip" role="tooltip">
           <b>{tr('Un document, une fiche vérifiée', 'One document, one verified record')}</b>
-          <ul>{t.ex.map((e) => { const [doc, out] = e.split(' : '); return <li><strong>{doc}</strong>{tr(' : ', ': ')}{out}</li>; })}</ul>
+          <ul>{t.ex.map((e) => { const [doc, out] = e.split(' : '); return <li><strong>{doc}</strong>{out}</li>; })}</ul>
         </div>
       </li>
     ))}
@@ -213,7 +213,8 @@ const art: Record<string, Part[]> = {
   .tm-tip b { display: block; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6a07f; margin-bottom: 6px; }
   .tm-tip ul { margin: 0; padding-left: 16px; display: grid; gap: 4px; }
   .tm-tip li { white-space: normal; }
-  .tm-tip strong { font-weight: 650; }
+  /* Document en gras sur sa ligne, contenu de la fiche dessous : pas de deux-points affiché (consigne du 2026-12-14) */
+  .tm-tip strong { font-weight: 650; display: block; }
   /* Animation propre à chaque icône, à tour de rôle : cycle de 7 s, chaque métier décalé de 0,5 s (--i).
      Seuls les morceaux du dessin bougent, le carré de fond reste fixe. */
   .tm-pill path { transform-box: fill-box; animation-duration: 7s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; animation-delay: calc(var(--i) * .5s); }
