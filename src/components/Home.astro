@@ -291,7 +291,6 @@ const frictions = tr([
         <nav aria-label="Sections">
           <a href="#moteur">{tr('Le moteur', 'The engine')}</a>
           <a href="#methode">{tr('La mission', 'The mission')}</a>
-          <a href="#tarif">{tr('Travailler ensemble', 'Work together')}</a>
           <a href="#securite">{tr('Sécurité', 'Security')}</a>
           <a href="#faq">FAQ</a>
         </nav>
@@ -502,50 +501,9 @@ const frictions = tr([
       </div>
     </section>
 
-    <!-- 5 bis. Travailler ensemble (décisions du 2026-12-13 dans le vault) : UN SEUL chiffre, le TJM de 800 € HT,
-         Consignes inclus pendant la mission ; après, le client garde tout, licence s'il continue sans Loïck.
-         Remplace l'offre « mise en place à partir de 3 420 € HT puis abonnement ». -->
-    <section id="tarif" class="v2-section">
-      <div class="v2-wrap">
-        <p class="v2-eyebrow">{tr('Travailler ensemble', 'Working together')}</p>
-        <h2 class="v2-center">{tr('Vous payez une mission.', 'You pay for a mission.')}<br />{tr('Le moteur est inclus.', 'The engine is included.')}</h2>
-        <div class="v2-price">
-          <div class="v2-price-card v2-price-main">
-            <p class="v2-price-label">{tr('Mission freelance', 'Freelance mission')}</p>
-            <p class="v2-price-amount">{tr('800 € HT', '€800 excl. VAT')} <span>{tr('par jour', 'per day')}</span></p>
-            <ul>
-              <li>{tr("Consignes inclus pendant toute la mission, sans licence à payer", 'Consignes included for the whole mission, no licence to pay')}</li>
-              <li>{tr('Le moteur installé au démarrage, là où vous le décidez', 'The engine installed at kick-off, wherever you decide')}</li>
-              <li>{tr('Vos tâches construites avec vos équipes, testées, mises en production', 'Your tasks built with your team, tested, put into production')}</li>
-              <li>{tr('La documentation et la formation de vos équipes', 'Documentation and training for your team')}</li>
-              {/* L'IA est payée par le client sur son propre compte (décision du 2026-12-02, issue #26) */}
-              <li>{tr("L'IA sur votre propre compte : vous la payez directement au fournisseur, sans marge", 'AI on your own account: you pay the provider directly, with no markup')}</li>
-            </ul>
-          </div>
-          <div class="v2-price-card">
-            <p class="v2-price-label">{tr('Après la mission', 'After the mission')}</p>
-            <p class="v2-price-amount v2-price-sub">{tr('vous gardez tout', 'you keep everything')}</p>
-            <ul>
-              <li>{tr('Le moteur, les consignes et les cas de test restent chez vous', 'The engine, the instructions and the test cases stay with you')}</li>
-              <li>{tr('Une licence si vous continuez à utiliser le moteur sans moi', 'A licence if you keep using the engine without me')}</li>
-              <li>{tr('Ou un suivi à la carte pour les nouvelles tâches', 'Or on-demand support for new tasks')}</li>
-            </ul>
-          </div>
-        </div>
-        <p class="v2-center v2-muted v2-price-demo">
-          {tr('Avant de démarrer, une démonstration en direct sur vos vrais documents, sous accord de confidentialité.',
-            'Before we start, a live demo on your real documents, under a non-disclosure agreement.')}
-        </p>
-        <div class="v2-ctas">
-          {/* Même bouton que l'en-tête et l'appel final : au survol, photo de Loïck, « 30 min en visio avec Loïck », icône visio */}
-          <a class="v2-btn v2-btn-dark v2-cta" href={rdvHref}>
-            <img class="v2-cta-face" src="/photo-loick-portrait.webp" alt="" width="28" height="28" />
-            <span class="v2-cta-labels"><span class="v2-cta-a">{tr('Parler de votre mission', 'Talk about your mission')}</span><span class="v2-cta-b" aria-hidden="true">{tr('30 min en visio avec Loïck', '30-min video call with Loïck')}</span></span>
-            <svg class="v2-cta-cam" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3" /><path d="M16 10.5l5-3v9l-5-3z" /><circle class="v2-cta-rec" cx="27.5" cy="12" r="2" /></svg>
-          </a>
-        </div>
-      </div>
-    </section>
+    <!-- 5 bis. Section prix retirée le 2026-12-14 (demande de Loïck, plan-alignement-mission du vault) :
+         aucun prix sur le site. Le TJM se donne en rendez-vous ou sur Malt et Collective ;
+         « Consignes inclus » et « après la mission, tout vous reste » sont dans la FAQ. -->
 
     <!-- 6. Sécurité : quatre tuiles (même ordre que le menu) -->
     <section id="securite" class="v2-section v2-gray">
