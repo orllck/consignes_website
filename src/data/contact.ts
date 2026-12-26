@@ -7,3 +7,7 @@ export const RDV_URL = 'https://calendar.app.google/9vYXsFohMq1EnA3u5';
 
 // Adresse e-mail de contact (boîte Google Workspace de Loïck)
 export const CONTACT_EMAIL = 'loick@consign.es';
+
+// Plateforme Consignes (service au document traité) : création de compte et connexion.
+// Décision du 2026-12-27 : le site renvoie vers la plateforme pour essayer avec ses propres documents.
+export const APP_URL = 'https://consignes-plateforme.pages.dev';
