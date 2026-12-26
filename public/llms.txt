@@ -1,18 +1,20 @@
 # Consignes
 
-> Un moteur d'agents IA déjà construit, pour accélérer votre projet IA. Loïck Orville, freelance IA (Product Builder IA & Automatisation), rejoint le projet IA de ses clients en apportant Consignes, une architecture d'agents IA qu'il a construite. On ne part pas de zéro, le temps de la mission va au métier et aux tâches du client.
+> Envoyez vos documents, récupérez le travail fait. Consignes est un service IA payé au document traité, créé par Loïck Orville (Product Builder IA & Automatisation). Le client définit sa tâche sur la plateforme, envoie ses documents et reçoit les données extraites et contrôlées. Les échecs et les doublons ne sont pas facturés.
 
 L'agent lit les documents (contrats, factures, baux, e-mails) et remplit la fiche attendue. Les experts du client corrigent. Chaque correction devient une consigne écrite, vérifiée sur tous les cas déjà validés avant d'être appliquée. Rien n'est écrit dans les outils du client sans validation.
 
-Chaque brique s'adapte à la stack du client, le modèle d'IA (Claude, Mistral, GPT), la passerelle, la lecture des documents (Docling, Unstructured) et les outils (SharePoint, Drive, messagerie). Le moteur s'installe là où le client le décide.
+Chaque brique s'adapte aux contraintes du client, le modèle d'IA (Claude, Mistral, GPT), la passerelle, la lecture des documents (Docling, Unstructured) et les outils (SharePoint, Drive, messagerie).
 
-Consignes est inclus pendant la mission. En fin de mission, tout reste chez le client, documenté. Le site existe en français et en anglais.
+Les consignes, les exemples validés et les résultats appartiennent au client et s'exportent à tout moment. Le site existe en français et en anglais.
+
+Plateforme (essai et connexion) https://consignes-plateforme.pages.dev
 
 Contact loick@consign.es. Rendez-vous de 30 minutes en visio https://calendar.app.google/9vYXsFohMq1EnA3u5
 
 ## Pages
 
-- [Accueil](https://consign.es/) : le moteur, la mission, les agents, des exemples, la FAQ
+- [Accueil](https://consign.es/) : le service, le moteur, les agents, des exemples, la FAQ
 - [Fiche sécurité](https://consign.es/securite/) : trajet d'un document, ce que l'IA voit, hébergement, durées de conservation
 - [Home page (English)](https://consign.es/en/) : the same page in English
 - [Security overview (English)](https://consign.es/en/security/)
